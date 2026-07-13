@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Content\CivitalismeContentProvider;
 use App\Entity\ContactMessage;
 use App\Entity\ProfileLink;
+use App\Entity\Work;
 use App\Enum\LinkCategory;
 use App\Enum\ProjectAudience;
 use App\Form\CivitalismeContactType;
@@ -52,10 +53,29 @@ class PageController extends AbstractController
     #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => '[a-z]{2}'], methods: ['GET'])]
     public function home(
         WorkRepository $workRepository,
-        ProjectUpdateRepository $projectUpdateRepository,
         ProfileLinkRepository $profileLinkRepository,
         TestimonialRepository $testimonialRepository,
     ): Response {
+        $publishedWorks = $workRepository->findPublished();
+        $featuredWorks = array_values(array_filter(
+            $publishedWorks,
+            static fn (Work $work): bool => $work->isFeatured()
+        ));
+
+        if ([] === $featuredWorks) {
+            $featuredWorks = $publishedWorks;
+        }
+        $featuredWorks = array_slice($featuredWorks, 0, 2);
+
+        $featuredIds = array_map(
+            static fn (Work $work): ?int => $work->getId(),
+            $featuredWorks
+        );
+        $otherWorks = array_values(array_filter(
+            $publishedWorks,
+            static fn (Work $work): bool => !in_array($work->getId(), $featuredIds, true)
+        ));
+
         $networkLinks = $this->withDefaultNetworkLinks(
             $this->formatProfileLinks(
                 $profileLinkRepository->findPublishedByCategory(LinkCategory::Network, 2),
@@ -65,9 +85,9 @@ class PageController extends AbstractController
         );
 
         return $this->render('page/home.html.twig', [
-            'featuredWorks' => $workRepository->findPublished(6),
-            'publicHighlights' => $projectUpdateRepository->findPublishedByAudience(ProjectAudience::Public, 2),
-            'institutionalHighlights' => $projectUpdateRepository->findPublishedByAudience(ProjectAudience::Institutional, 2),
+            'featuredWorks' => $featuredWorks,
+            'otherWorks' => $otherWorks,
+            'publishedWorkCount' => count($publishedWorks),
             'contactLinks' => $networkLinks,
             'testimonials' => $testimonialRepository->findPublished(3),
         ]);

@@ -1,17 +1,29 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Portfolio | Portfolio + Civitalisme
+{% block title %}Frédéric Fribel — Développeur Symfony & projets de transformation
 {% endblock %}
-{% block meta_description %}Portfolio de Fred : travaux, intention créative, stack Symfony et aperçu du projet Civitalisme.
+{% block meta_description %}Portfolio de Frédéric Fribel : applications Symfony, produits numériques sur mesure et projet de transformation sociale Civitalisme.
 {% endblock %}
 {% block body_class %}theme-portfolio page-home
+{% endblock %}
+
+{% block extra_head %}
+    <script type="application/ld+json">{{ {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        'name': 'Frédéric Fribel',
+        'url': absolute_url(path('app_home', {'_locale': app.request.locale})),
+        'jobTitle': 'Développeur web Symfony',
+        'knowsAbout': ['Symfony', 'PHP', 'Docker', 'UX', 'administration éditoriale', 'innovation sociale'],
+        'sameAs': ['https://github.com/FredFreeb', 'https://www.linkedin.com/in/FredFreeb']
+    }|json_encode(constant('JSON_UNESCAPED_SLASHES'))|raw }}</script>
 {% endblock %}
 
 {% block body %}
 	<section class="hero hero--home hero--immersive hero--spotlight hero--fullbleed" data-controller="parallax" data-parallax-intensity-value="16">
 		<div class="hero-home__media" aria-hidden="true">
-			<video class="hero-home__video" data-parallax-target="layer" data-parallax-depth="-0.45" autoplay muted loop playsinline preload="metadata" aria-label="Animation immersive d'un futur européen créatif">
-				<source src="{{ asset('images/home/task_01knf9nff8fyfvjmb71z2h54hk_task_01knf9nff8fyfvjmb71z2h54hk_genid_8733ee21-cc40-462b-8f2f-11c74b0a2f81_26_04_05_17_06_871926_videos_00000_351871939_source.mp4') }}" type="video/mp4">
+			<video class="hero-home__video" data-parallax-target="layer" data-parallax-depth="-0.45" autoplay muted loop playsinline preload="none" poster="{{ asset('images/home/hero-future-hope-v1.jpg') }}">
+				<source media="(min-width: 769px)" src="{{ asset('images/home/task_01knf9nff8fyfvjmb71z2h54hk_task_01knf9nff8fyfvjmb71z2h54hk_genid_8733ee21-cc40-462b-8f2f-11c74b0a2f81_26_04_05_17_06_871926_videos_00000_351871939_source.mp4') }}" type="video/mp4">
 			</video>
 			<div class="hero-home__veil"></div>
 			<div class="hero-home__halo hero-home__halo--one" data-parallax-target="layer" data-parallax-depth="0.4"></div>
@@ -21,7 +33,7 @@
 
 		<div class="hero__copy">
 			<p class="eyebrow hero__eyebrow-band">{{ 'home.hero.eyebrow'|trans }}</p>
-			<h1 class="hero__title hero__title--glow hero__title--typed" data-controller="typewriter" data-typewriter-speed-value="34" data-typewriter-start-delay-value="280">
+			<h1 class="hero__title hero__title--glow">
 				{{ 'home.hero.title'|trans }}
 			</h1>
 			<p class="hero__lead">{{ 'home.hero.lead'|trans }}</p>
@@ -36,52 +48,42 @@
 	</section>
 
 	<section class="section section--panel section--panel-sun section--work-showcase">
-		<div class="section-heading">
-			<div>
+		<div class="section-heading section-heading--portfolio">
+			<div class="section-heading__copy">
 				<p class="eyebrow">{{ 'home.works.eyebrow'|trans }}</p>
 				<h2>{{ 'home.works.heading'|trans }}</h2>
+				<p class="section-intro">{{ 'home.works.intro'|trans }}</p>
 			</div>
-			<a class="section-link" href="{{ path('app_contact', {'_locale': app.request.locale}) }}">{{ 'home.works.cta'|trans }}</a>
+			<p class="portfolio-count"><strong>{{ publishedWorkCount }}</strong> {{ 'home.works.count_label'|trans }}</p>
 		</div>
 
-		<div class="card-grid card-grid--works">
+		<div class="work-grid work-grid--featured">
 			{% for work in featuredWorks %}
-				<article class="work-card surface-card">
-					<div class="work-card__cover {{ work.imagePath ? '' : 'work-card__cover--placeholder' }}">
-						{% if work.imagePath %}
-							<img src="{{ asset(work.imagePath) }}" alt="{{ work.title }}" loading="lazy" decoding="async">
-						{% else %}
-							<span>{{ work.title|slice(0, 2)|upper }}</span>
-						{% endif %}
-					</div>
-
-					<div class="work-card__body">
-                        <h3>{{ work.title }}</h3>
-						<div class="meta-row">
-							<span>{{ work.clientName ?: ('home.works.client_fallback'|trans) }}</span>
-							{% if work.roleLabel %}
-								<span>{{ work.roleLabel }}</span>
-							{% endif %}
-						</div>
-                        <p class="work-card__excerpt">{{ work.excerpt }}</p>
-						<div class="work-card__stack">
-							<p class="stack-line">{{ work.stackSummary }}</p>
-							{% if work.toolsUsed %}
-								<p class="stack-line">{{ 'home.works.tools_label'|trans }} {{ work.toolsUsed }}</p>
-							{% endif %}
-						</div>
-                    </div>
-
-					<div class="work-card__actions">
-						{% if work.projectUrl %}
-							<a class="button button--ghost" href="{{ work.projectUrl }}" target="_blank" rel="noreferrer">{{ 'home.works.cta_view'|trans }}</a>
-						{% endif %}
-						{% if work.repositoryUrl %}
-							<a class="button button--subtle" href="{{ work.repositoryUrl }}" target="_blank" rel="noreferrer">{{ 'home.works.cta_code'|trans }}</a>
-						{% endif %}
-					</div>
-				</article>
+				{% include 'page/_work_card.html.twig' with {work: work, variant: 'featured', index: loop.index} only %}
 			{% endfor %}
+		</div>
+
+		{% if otherWorks is not empty %}
+			<div class="portfolio-archive">
+				<div class="portfolio-archive__heading">
+					<div>
+						<p class="eyebrow">{{ 'home.works.all_eyebrow'|trans }}</p>
+						<h3>{{ 'home.works.all_heading'|trans }}</h3>
+					</div>
+					<p>{{ 'home.works.all_intro'|trans }}</p>
+				</div>
+
+				<div class="work-grid work-grid--archive">
+					{% for work in otherWorks %}
+						{% include 'page/_work_card.html.twig' with {work: work, variant: 'archive'} only %}
+					{% endfor %}
+				</div>
+			</div>
+		{% endif %}
+
+		<div class="portfolio-contact-row">
+			<p>{{ 'home.works.contact_prompt'|trans }}</p>
+			<a class="button" href="{{ path('app_contact', {'_locale': app.request.locale}) }}">{{ 'home.works.cta'|trans }}</a>
 		</div>
 	</section>
 
@@ -94,20 +96,18 @@
 			<a class="section-link" href="{{ path('app_civitalisme') }}">{{ 'home.civitalisme_section.cta'|trans }}</a>
 		</div>
 
-		<div class="dual-grid">
+		<div class="civitalisme-feature surface-card">
+			<div class="civitalisme-feature__statement">
+				<p class="panel-label">{{ 'home.civitalisme_section.public_label'|trans }} + {{ 'home.civitalisme_section.institutional_label'|trans }}</p>
+				<h3>{{ 'home.civitalisme_section.feature_title'|trans }}</h3>
+				<p>{{ 'home.civitalisme_section.feature_desc'|trans }}</p>
+			</div>
+
+			<div class="civitalisme-feature__paths">
 			<article class="surface-card audience-card">
 				<p class="panel-label">{{ 'home.civitalisme_section.public_label'|trans }}</p>
 				<h3>{{ 'home.civitalisme_section.public_title'|trans }}</h3>
 				<p>{{ 'home.civitalisme_section.public_desc'|trans }}</p>
-
-				<div class="stacked-snippets">
-					{% for update in publicHighlights %}
-						<div class="snippet">
-							<strong>{{ update.title }}</strong>
-							<span>{{ update.summary|raw }}</span>
-						</div>
-					{% endfor %}
-				</div>
 
 				<a class="button" href="{{ path('app_civitalisme') }}">{{ 'home.civitalisme_section.public_cta'|trans }}</a>
 			</article>
@@ -117,17 +117,9 @@
 				<h3>{{ 'home.civitalisme_section.institutional_title'|trans }}</h3>
 				<p>{{ 'home.civitalisme_section.institutional_desc'|trans }}</p>
 
-				<div class="stacked-snippets">
-					{% for update in institutionalHighlights %}
-						<div class="snippet">
-							<strong>{{ update.title }}</strong>
-							<span>{{ update.summary|raw }}</span>
-						</div>
-					{% endfor %}
-				</div>
-
 				<a class="button" href="{{ path('app_civitalisme_technical') }}">{{ 'home.civitalisme_section.institutional_cta'|trans }}</a>
 			</article>
+			</div>
 		</div>
     </section>
 

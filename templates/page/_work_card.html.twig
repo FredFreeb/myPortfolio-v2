@@ -1,0 +1,45 @@
+{% set variant = variant|default('archive') %}
+{% set repositoryIsPublicCode = work.repositoryUrl
+    and work.repositoryUrl != work.projectUrl
+    and work.repositoryUrl != 'https://github.com/FredFreeb/summerscreen'
+    and (work.repositoryUrl matches '#^https://(www[.])?(github[.]com|gitlab[.]com|codeberg[.]org)/#i')
+%}
+
+<article class="work-card work-card--{{ variant }} surface-card">
+    <div class="work-card__cover {{ work.imagePath ? '' : 'work-card__cover--placeholder' }}">
+        {% if work.imagePath %}
+            <img src="{{ asset(work.imagePath) }}" alt="Aperçu du projet {{ work.title }}" loading="lazy" decoding="async">
+        {% else %}
+            <span>{{ work.title|slice(0, 2)|upper }}</span>
+        {% endif %}
+        {% if variant == 'featured' %}
+            <span class="work-card__index" aria-hidden="true">0{{ index|default(1) }}</span>
+        {% endif %}
+    </div>
+
+    <div class="work-card__body">
+        <div class="work-card__heading">
+            <p class="work-card__client">{{ work.clientName ?: ('home.works.client_fallback'|trans) }}</p>
+            <h3>{{ work.title }}</h3>
+        </div>
+
+        {% if work.roleLabel %}
+            <p class="work-card__role">{{ work.roleLabel }}</p>
+        {% endif %}
+
+        <p class="work-card__excerpt">{{ work.excerpt }}</p>
+
+        {% if work.stackSummary %}
+            <p class="work-card__stack-summary">{{ work.stackSummary }}</p>
+        {% endif %}
+
+        <div class="work-card__actions">
+            {% if work.projectUrl %}
+                <a class="button button--ghost" href="{{ work.projectUrl }}" target="_blank" rel="noreferrer">{{ 'home.works.cta_view'|trans }}</a>
+            {% endif %}
+            {% if repositoryIsPublicCode %}
+                <a class="work-card__code-link" href="{{ work.repositoryUrl }}" target="_blank" rel="noreferrer">{{ 'home.works.cta_code'|trans }} <span aria-hidden="true">↗</span></a>
+            {% endif %}
+        </div>
+    </div>
+</article>
