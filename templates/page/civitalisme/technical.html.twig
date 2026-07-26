@@ -155,11 +155,22 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-form
     .inst-ped-schema .ped-step::after { display: none; }
     .inst-ped-schema .ped-body   { padding: 1rem; }
 }
-/* Dark mode — couverture complète des utilitaires */
-html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-navy-lt   { background: rgba(66,102,184,.20); }
-html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-gold-soft { background: rgba(255,204,0,.10); }
-html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-grey-lt   { background: rgba(255,255,255,.06); }
-html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-green-lt  { background: rgba(26,122,94,.16); }
+/* Dark mode — couverture complète des utilitaires.
+   Ces classes portent aussi une couleur de TEXTE foncée en mode jour :
+   sans redéfinition de `color`, le texte reste illisible sur fond sombre. */
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-navy-lt   { background: rgba(66,102,184,.20); color: #cfe0ff; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-gold-soft { background: rgba(255,204,0,.10); color: #ffe6a3; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-grey-lt   { background: rgba(255,255,255,.06); color: #b5bec9; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-green-lt  { background: rgba(26,122,94,.16); color: #9fe3c7; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-white     { color: var(--text); }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-point span,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-node-sub,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-node-title { color: inherit; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-node-sub.c-navy,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-node-title.c-navy { color: #cfe0ff; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-node-sub.c-gold,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-node-title.c-gold { color: #ffe6a3; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-node-sub.c-grey { color: #b5bec9; }
 html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .c-navy  { color: #96b0e8; }
 html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .c-gold  { color: #ffd75e; }
 html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .c-green { color: #5fd0a5; }
