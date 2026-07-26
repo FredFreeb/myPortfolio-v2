@@ -5,12 +5,16 @@ import { Controller } from '@hotwired/stimulus';
  *
  * Formule officielle Civitalisme :
  *   SVG(h,t) = max{ 0 ; LW₀ × Eq(h) × Zone(h) × IndexHICP(t)
- *                   − [ Pension(h,t−1) + max(0 ; RevenuActif(h,t−1) − 300 × Actifs(h,t−1)) ] }
+ *                   − [ Pension(h,t−1) + τ × max(0 ; RevenuActif(h,t−1) − 300 × Actifs(h,t−1)) ] }
+ *
+ * τ = taux de retrait (0,70) : au-delà de la franchise, chaque euro gagné
+ * ne retire que 70 centimes au SVG — le gain net du travail est toujours positif.
  *
  * Terminologie :
  *  - Civitalisme = le think tank / umbrella
- *  - SVG (Socle Vital Garanti) = la politique
- *  - EuroE = l'outil monétaire
+ *  - SVG (Socle Vital Garanti) = la politique (le droit)
+ *  - CDC (Compte de Dépenses Conditionnées) = le compte
+ *  - EuroE = la monnaie contenue dans le CDC
  */
 
 const CONFIG = {
@@ -27,6 +31,7 @@ const CONFIG = {
     },
     HICP_ANNUAL: 0.021,
     FRANCHISE:   300,
+    TAPER:       0.70,  // τ — taux de retrait au-delà de la franchise
     BASE_YEAR:   2026,
 };
 
@@ -56,11 +61,13 @@ export default class extends Controller {
         const hicp       = this._computeHICP(year);
         const base       = CONFIG.LW0 * eq * zoneFactor * hicp;
         // Franchise = 300 € × nombre d'actifs déclarés (0 actif → pas de franchise)
-        const franchiseCap = CONFIG.FRANCHISE * activeWorkers;
-        const franchise    = Math.max(0, activeIncome - franchiseCap);
-        const deduction    = pension + franchise;
-        const svg          = Math.max(0, base - deduction);
-        const total        = activeIncome + svg;
+        const franchiseCap  = CONFIG.FRANCHISE * activeWorkers;
+        const aboveFranch   = Math.max(0, activeIncome - franchiseCap);
+        // Taux de retrait τ : seuls 70 % du revenu au-delà de la franchise sont déduits
+        const franchise     = CONFIG.TAPER * aboveFranch;
+        const deduction     = pension + franchise;
+        const svg           = Math.max(0, base - deduction);
+        const total         = activeIncome + svg;
 
         // Mettre à jour les affichages des sliders
         this._syncSliderOutput('pensionOutput',      pension);
@@ -123,14 +130,14 @@ export default class extends Controller {
                 ]);
                 if (franchise > 0) {
                     franchiseRows.push([
-                        '− Revenu actif net (au-delà franchise)',
+                        '− Retrait 70 % du revenu au-delà de la franchise',
                         `− ${this._fmt(franchise)}`,
                     ]);
                 }
             } else if (activeIncome > 0) {
                 franchiseRows.push([
-                    '− Revenu actif (0 actif déclaré → franchise nulle)',
-                    `− ${this._fmt(activeIncome)}`,
+                    '− Retrait 70 % du revenu (0 actif déclaré → franchise nulle)',
+                    `− ${this._fmt(franchise)}`,
                 ]);
             }
 

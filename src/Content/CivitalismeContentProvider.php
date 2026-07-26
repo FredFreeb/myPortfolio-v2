@@ -15,7 +15,7 @@ namespace App\Content;
  *  - SVG-Partie-Technique.pdf       (plateforme web3 CDC)
  *  - SVG-Partie-Politique.pdf       (gouvernance et cadre institutionnel)
  *  - SVG-Partie-Juridique.pdf       (base legale et conformite)
- *  - SVG-Parite-Sociologie.pdf      (impact social et dignite)
+ *  - SVG-Partie-Sociologie.pdf      (impact social et dignite)
  *  - SVG-Partie-Entrepreneuriale.pdf (PME, reconversion, impact sectoriel)
  *  - SVG-Partie-Syndicale.pdf       (dialogue social, conventions collectives, nouveau role syndical)
  *
@@ -37,13 +37,13 @@ namespace App\Content;
  * Sections in technicalPage()
  * ----------------------------
  *  hero          - Cadrage institutionnel
- *  executive     - Synthese executive + 7 rapports documentaires
+ *  executive     - Synthese executive + 8 rapports documentaires
  *  doctrine      - Double circuit de depenses (euro / CDC)
  *  architecture  - Plateforme CDC (8 couches + cycle de vie)
  *  formula       - Formule SVG et parametres
  *  legal         - Conformite AI Act / RGPD / DSP2 / MiCA / DORA + risques
  *  roadmap       - Quatre phases 2026-2029
- *  downloads     - Telechargement des 7 rapports PDF
+ *  downloads     - Telechargement des 8 rapports PDF
  *  cta           - Contact institutionnel
  */
 final class CivitalismeContentProvider
@@ -65,7 +65,7 @@ final class CivitalismeContentProvider
                 'eyebrow'    => 'Civitalisme — Le projet en 3 minutes',
                 'title'      => 'Et si personne ne pouvait plus tomber ?',
                 'subtitle'   => 'Le Socle Vital Garanti : un droit automatique aux besoins essentiels',
-                'lead'       => 'L\'IA automatise des métiers, les fins de mois deviennent plus serrées, les aides plus compliquées. Le Civitalisme propose une réponse simple : un complément mensuel calculé automatiquement, utilisable uniquement pour les dépenses vitales — sans formulaire, sans dossier.',
+                'lead'       => 'L\'IA automatise des métiers, les fins de mois se tendent, les aides restent compliquées. Le Civitalisme propose une réponse simple : chaque mois, si vos revenus ne suffisent pas pour vivre dignement, la différence est versée automatiquement sur un compte dédié aux dépenses du quotidien. Pas de formulaire. Pas de dossier. Un droit, calculé pour vous.',
                 'stats'      => [
                     ['value' => '93 M', 'label' => 'de personnes sous le seuil de pauvreté en Europe'],
                     ['value' => '40 %', 'label' => 'des emplois exposés à l\'automatisation d\'ici 2030'],
@@ -84,26 +84,27 @@ final class CivitalismeContentProvider
             // ── 2. "En 30 secondes" strip ────────────────────────────────────────
             'brief' => [
                 'eyebrow' => 'L\'essentiel en 30 secondes',
+                'note'    => 'Retenez deux mots : le <strong>CDC</strong>, c\'est votre compte ; l\'<strong>EuroE</strong>, c\'est la monnaie qu\'il contient.',
                 'steps'   => [
                     [
                         'icon'  => 'calc',
-                        'title' => 'Calculé automatiquement',
-                        'body'  => 'Chaque mois, votre banque compare vos ressources à un panier vital. L\'écart devient votre complément.',
+                        'title' => 'Calculé pour vous, sans rien demander',
+                        'body'  => 'Une agence publique européenne compare chaque mois vos revenus au coût réel de la vie. Si ça ne suffit pas, la différence devient votre complément.',
                     ],
                     [
                         'icon'  => 'card',
-                        'title' => 'Versé sur un compte dédié',
-                        'body'  => 'Un Compte de Dépenses Conditionnées (CDC) est crédité. Il fonctionne comme une carte bancaire normale.',
+                        'title' => 'Versé sur un compte dédié : le CDC',
+                        'body'  => 'Le Compte de Dépenses Conditionnées reçoit votre complément en EuroE, la monnaie européenne des besoins essentiels. Sa carte ressemble à n\'importe quelle carte bancaire.',
                     ],
                     [
                         'icon'  => 'shop',
-                        'title' => 'Dépensé normalement',
-                        'body'  => 'Loyer, courses, énergie, transport — partout où ces dépenses vitales sont acceptées. Sans étiquette.',
+                        'title' => 'Dépensé librement pour le quotidien',
+                        'body'  => 'Loyer, courses, énergie, transport, pharmacie, abonnement téléphone : partout dans le réseau de commerçants agréés. Personne ne voit la différence en caisse.',
                     ],
                     [
                         'icon'  => 'loop',
-                        'title' => 'L\'argent reste en Europe',
-                        'body'  => 'Le CDC ne peut circuler qu\'auprès d\'entreprises européennes agréées. Il génère de la TVA et soutient l\'économie locale.',
+                        'title' => 'Utilisé chaque mois, jamais stocké',
+                        'body'  => 'L\'EuroE ne peut être ni retiré en liquide, ni épargné, ni dépensé en luxe. Ce qui reste en fin de mois expire, et votre droit est recalculé. L\'argent circule — en Europe.',
                     ],
                 ],
             ],
@@ -148,40 +149,40 @@ final class CivitalismeContentProvider
                 'formula'  => [
                     'label' => 'La formule est simple',
                     'text'  => 'SVG = Panier vital estimé − Vos ressources du mois',
-                    'note'  => 'Le panier vital est défini démocratiquement chaque année par le Parlement européen. Il couvre les 6 postes de dépenses incontournables.',
+                    'note'  => 'Le panier vital est voté chaque année par le Parlement européen. Vos 300 premiers euros de salaire ne comptent pas, et au-delà chaque euro gagné n\'en retire que 70 centimes au complément : travailler augmente toujours votre revenu total.',
                 ],
-                'subtext'  => 'Le montant s\'adapte chaque mois à votre situation réelle. Il ne peut pas être retiré en liquide ni transféré.',
+                'subtext'  => 'Le montant s\'adapte chaque mois à votre situation réelle. L\'EuroE ne peut être ni retiré en liquide, ni transféré, ni épargné : ce qui n\'est pas dépensé en fin de mois expire, et le droit est recalculé.',
                 'closedLoop' => [
                     'title' => 'Ce n\'est pas un impôt de plus — c\'est une boucle fermée',
-                    'body'  => 'Le CDC ne peut être dépensé qu\'auprès d\'entreprises européennes agréées. Les commerçants convertissent ensuite le CDC en euros classiques. Cette circulation génère de la TVA et de l\'activité locale. Le coût net pour la collectivité est bien inférieur au montant distribué.',
+                    'body'  => 'L\'EuroE ne peut être dépensé qu\'auprès de commerçants européens agréés, qui le convertissent ensuite en euros classiques. Cette circulation génère de la TVA et de l\'activité locale. Le coût net pour la collectivité est bien inférieur au montant distribué.',
                 ],
                 'needs' => [
-                    ['icon' => 'home',          'label' => 'Logement'],
-                    ['icon' => 'food',          'label' => 'Alimentation'],
-                    ['icon' => 'energy',        'label' => 'Énergie'],
-                    ['icon' => 'transport',     'label' => 'Transport'],
-                    ['icon' => 'communication', 'label' => 'Communication'],
-                    ['icon' => 'education',     'label' => 'Éducation'],
+                    ['icon' => 'home',      'label' => 'Logement'],
+                    ['icon' => 'food',      'label' => 'Alimentation'],
+                    ['icon' => 'energy',    'label' => 'Énergie'],
+                    ['icon' => 'transport', 'label' => 'Transport'],
+                    ['icon' => 'health',    'label' => 'Santé'],
+                    ['icon' => 'education', 'label' => 'Éducation'],
                 ],
             ],
 
             // ── 5. How it works ──────────────────────────────────────────────────
             'howItWorks' => [
                 'eyebrow' => 'En pratique',
-                'title'   => 'Trois étapes. Zéro démarche.',
-                'lead'    => 'Le SVG fonctionne en arrière-plan, comme un abonnement à votre dignité.',
+                'title'   => 'Trois acteurs. Zéro démarche.',
+                'lead'    => 'Chaque institution reste dans son rôle — et vous n\'avez rien à remplir.',
                 'steps'   => [
                     [
                         'number'       => '1',
                         'illustration' => 'phone-app',
-                        'title'        => 'Votre banque calcule automatiquement',
-                        'body'         => 'Chaque mois, un algorithme certifié par la BCE compare vos revenus réels au panier vital de votre zone géographique. Aucune démarche de votre part.',
+                        'title'        => 'Une agence publique calcule vos droits',
+                        'body'         => 'L\'Agence européenne du Socle Vital compare vos revenus au panier vital de votre zone, à partir des données fiscales et sociales que l\'administration possède déjà — comme le prélèvement à la source. Aucune démarche de votre part.',
                     ],
                     [
                         'number'       => '2',
                         'illustration' => 'payment-card',
-                        'title'        => 'Le CDC est crédité sur votre compte',
-                        'body'         => 'Le Compte de Dépenses Conditionnées (CDC) reçoit le complément calculé. Il ressemble à une carte bancaire ordinaire — aucun signe distinctif visible.',
+                        'title'        => 'La BCE émet, votre banque crédite',
+                        'body'         => 'La Banque centrale européenne crée les EuroE correspondants — elle fabrique la monnaie, elle ne décide pas qui la reçoit. Votre banque, simple canal de distribution, crédite votre CDC le 1er du mois.',
                     ],
                     [
                         'number'       => '3',
@@ -196,41 +197,41 @@ final class CivitalismeContentProvider
             'workIncentive' => [
                 'eyebrow'       => 'Et si je travaille ?',
                 'title'         => 'Le SVG est un tremplin, pas un frein',
-                'lead'          => 'Chaque euro de salaire gagné vous enrichit. Le complément diminue progressivement — mais le gain net est toujours positif. Toujours.',
-                'trampolineNote'=> 'Les 300 premiers euros de salaire ne réduisent pas votre complément. Au-delà, chaque euro de salaire supplémentaire vous rapporte plus qu\'il ne retire au SVG.',
+                'lead'          => 'Le complément diminue quand votre salaire augmente — mais votre revenu total, lui, augmente toujours.',
+                'trampolineNote'=> 'Vos 300 premiers euros de salaire ne réduisent pas votre complément. Au-delà, chaque euro gagné n\'en retire que 70 centimes : il vous reste toujours un gain net.',
                 'chart'         => [
-                    'caption' => 'Exemple — adulte seul en grande ville européenne (Eurostat 2024 + Numbeo)',
+                    'caption' => 'Exemple illustratif — adulte seul, zone médiane (calibrage de référence LW₀ = 1 650 €)',
                     'bars'    => [
                         [
                             'label'     => 'Sans emploi',
-                            'total'     => 1488,
+                            'total'     => 1650,
                             'breakdown' => [
-                                ['label' => 'Socle vital', 'amount' => 1488, 'kind' => 'svg'],
+                                ['label' => 'Socle vital', 'amount' => 1650, 'kind' => 'svg'],
                             ],
                         ],
                         [
                             'label'     => 'Mi-temps à 850 €',
-                            'total'     => 1938,
+                            'total'     => 2115,
                             'breakdown' => [
                                 ['label' => 'Salaire', 'amount' => 850,  'kind' => 'work'],
-                                ['label' => 'Complément', 'amount' => 1088, 'kind' => 'svg'],
+                                ['label' => 'Complément', 'amount' => 1265, 'kind' => 'svg'],
                             ],
                         ],
                         [
                             'label'     => 'Temps plein à 1 700 €',
-                            'total'     => 2201,
+                            'total'     => 2370,
                             'breakdown' => [
                                 ['label' => 'Salaire', 'amount' => 1700, 'kind' => 'work'],
-                                ['label' => 'Complément', 'amount' => 501,  'kind' => 'svg'],
+                                ['label' => 'Complément', 'amount' => 670,  'kind' => 'svg'],
                             ],
                         ],
                     ],
                     'gain'    => [
                         'label' => 'Gain entre sans-emploi et temps plein',
-                        'value' => '+713 € / mois',
+                        'value' => '+720 € / mois',
                     ],
                 ],
-                'note' => 'Source : seuil de pauvreté Eurostat (60 % du revenu médian national) ajusté au coût réel du logement en zone urbaine dense.',
+                'note' => 'Le montant réel est calibré pays par pays — seuil de pauvreté Eurostat (60 % du revenu médian national) ajusté au coût réel du logement. Détail dans le cadre institutionnel.',
             ],
 
             // ── 7. Personas ──────────────────────────────────────────────────────
@@ -258,7 +259,7 @@ final class CivitalismeContentProvider
                         'name'         => 'Fatima, 68 ans',
                         'situation'    => 'Retraitée · petite pension',
                         'svg_amount'   => '380 €/mois',
-                        'body'         => 'Sa retraite est insuffisante pour les fin de mois. Le SVG complète sans qu\'elle ait à contacter une assistante sociale ou remplir un dossier.',
+                        'body'         => 'Sa retraite est insuffisante pour les fins de mois. Le SVG complète sans qu\'elle ait à contacter une assistante sociale ou remplir un dossier.',
                     ],
                     [
                         'illustration' => 'persona-thomas',
@@ -270,6 +271,50 @@ final class CivitalismeContentProvider
                 ],
             ],
 
+            // ── 7b. Avant / Après ────────────────────────────────────────────────
+            'beforeAfter' => [
+                'eyebrow'  => 'Concrètement',
+                'title'    => 'Le même mois, deux mondes',
+                'lead'     => 'Marie, 34 ans, mère seule, deux enfants. Son contrat passe de 35 h à 24 h : −430 € par mois.',
+                'without'  => [
+                    'label'  => 'Aujourd\'hui, sans SVG',
+                    'points' => [
+                        'Elle découvre les aides possibles… si elle les connaît.',
+                        'Dossier CAF : formulaires, justificatifs, 6 à 10 semaines de délai — pendant lesquelles le loyer tombe quand même.',
+                        '40 % des personnes éligibles aux aides n\'y recourent jamais.',
+                        'Marie arbitre : chauffage ou activités des enfants.',
+                    ],
+                ],
+                'with'     => [
+                    'label'  => 'Demain, avec le SVG',
+                    'points' => [
+                        'Le mois suivant, son complément est recalculé automatiquement : +620 € en EuroE sur son CDC.',
+                        'Le loyer et les courses sont couverts, sans un seul papier rempli.',
+                        'Personne ne le sait : sa carte ressemble à toutes les autres.',
+                        'Elle garde son énergie pour négocier ses heures — pas pour survivre.',
+                    ],
+                ],
+            ],
+
+            // ── 7c. Transparence : apports et limites ────────────────────────────
+            'honest' => [
+                'eyebrow' => 'Transparence',
+                'title'   => 'Ce que le SVG apporte — et ce qu\'on assume',
+                'lead'    => 'Un projet crédible assume ses limites autant que ses promesses.',
+                'pros'    => [
+                    ['title' => 'La fin du non-recours', 'body' => '40 % des ayants droit actuels renoncent aux aides. Le SVG est automatique : personne ne passe entre les mailles.'],
+                    ['title' => 'Un plancher pour tous', 'body' => 'Personne ne tombe sous le seuil de dignité, quelle que soit la transition traversée — licenciement, reconversion, séparation.'],
+                    ['title' => 'Une économie locale soutenue', 'body' => 'Demande garantie pour les commerces, argent qui reste en Europe, TVA récupérée à chaque achat.'],
+                    ['title' => 'La dignité préservée', 'body' => 'Une carte comme les autres, aucun guichet, aucun justificatif, aucune étiquette sociale.'],
+                ],
+                'cons'    => [
+                    ['title' => 'Un complément dégressif', 'body' => 'Quand vos revenus montent, le complément baisse. Le gain net reste toujours positif, mais il est modeste dans la zone de sortie du dispositif. C\'est un arbitrage assumé entre coût et incitation.'],
+                    ['title' => 'L\'expiration mensuelle', 'body' => 'L\'EuroE ne permet pas de mettre de côté pour une grosse dépense — c\'est le rôle de l\'euro classique. Un mécanisme d\'avance exceptionnelle est à l\'étude.'],
+                    ['title' => 'Des frontières à tracer', 'body' => 'Quel commerce est agréé, quel rayon est exclu : il y aura des cas limites. Une liste publique et un comité de révision annuel trancheront.'],
+                    ['title' => 'Un coût budgétaire réel', 'body' => 'Environ 1,2 % du PIB européen en coût net estimé. Le projet ne prétend pas être gratuit — il prétend coûter moins cher que la pauvreté qu\'il évite. Détail dans le rapport Économie.'],
+                ],
+            ],
+
             // ── 8. FAQ / objections ──────────────────────────────────────────────
             'faq' => [
                 'eyebrow' => 'Vos questions',
@@ -278,7 +323,7 @@ final class CivitalismeContentProvider
                 'items'   => [
                     [
                         'q' => 'C\'est un revenu universel ?',
-                        'a' => 'Non. Le SVG n\'est pas un revenu universel indifférencié. Il ne verse pas d\'argent libre : le Compte de Dépenses Conditionnées (CDC) ne fonctionne que pour les dépenses vitales (loyer, courses, énergie, transport, santé, éducation). Impossible de le retirer en liquide, de l\'utiliser pour du luxe ou de s\'en servir comme porte de sortie du marché du travail. C\'est même l\'inverse : l\'argent circule exclusivement auprès d\'entreprises européennes agréées, génère de la TVA et stimule l\'activité locale. Le SVG est un dopant économique, pas une trappe à l\'inactivité.',
+                        'a' => 'Non. Le SVG ne verse pas d\'argent libre et ne s\'épargne pas : l\'EuroE se dépense librement dans le réseau agréé du quotidien — loyer, courses, énergie, transport, santé, éducation — et expire en fin de mois. Impossible de le retirer en liquide, de le placer ou de le dépenser en luxe. C\'est même l\'inverse d\'une trappe : l\'argent circule exclusivement auprès d\'entreprises européennes agréées, génère de la TVA et stimule l\'activité locale. Le SVG est un dopant économique, pas une porte de sortie du marché du travail.',
                     ],
                     [
                         'q' => 'Qui paie ?',
@@ -293,8 +338,16 @@ final class CivitalismeContentProvider
                         'a' => 'Elles ne disparaissent pas du jour au lendemain. Le SVG s\'intègre progressivement au système existant. À terme, il simplifie et remplace certaines aides fragmentées par un droit unique et automatique — plus de dossier à renouveler, plus de rupture de droits.',
                     ],
                     [
+                        'q' => 'Pourquoi ça expire à la fin du mois ?',
+                        'a' => 'Parce que le SVG n\'est pas une épargne : c\'est un droit mensuel, recalculé sur votre situation réelle. Si vos besoins persistent, le complément revient le mois suivant. L\'expiration garantit que la monnaie circule dans l\'économie locale au lieu de dormir — l\'épargne, elle, reste le rôle de vos euros classiques. Un mécanisme d\'avance exceptionnelle pour les grosses dépenses (caution, équipement) est à l\'étude.',
+                    ],
+                    [
+                        'q' => 'Qui décide qu\'un commerce est agréé ?',
+                        'a' => 'Les commerces du quotidien sont agréés par secteur : alimentation, logement, énergie, transport, santé, éducation, télécoms de base. Les grandes enseignes généralistes le sont aussi, avec exclusion de certains rayons (high-tech loisir, jeux d\'argent, alcool fort). La liste est publique, définie par la Charte SVG et révisée chaque année par le Parlement européen.',
+                    ],
+                    [
                         'q' => 'N\'est-ce pas inflationniste ?',
-                        'a' => 'Le CDC est conditionné : il ne peut pas être utilisé en dehors du panier vital. Il ne s\'injecte pas dans l\'économie générale comme de la monnaie libre. La demande générée concerne uniquement des biens de première nécessité — secteurs où les marges sont contrôlées et la concurrence forte. Les simulations macroéconomiques montrent un effet inflationniste marginal (< 0,3 % selon notre rapport économique).',
+                        'a' => 'L\'EuroE est conditionné : il ne circule que dans le réseau agréé du quotidien et ne s\'injecte pas dans l\'économie générale comme de la monnaie libre. La demande générée concerne des biens et services de première nécessité — secteurs où les marges sont contrôlées et la concurrence forte. Les simulations macroéconomiques montrent un effet inflationniste marginal (< 0,3 % selon notre rapport économique).',
                     ],
                     [
                         'q' => 'C\'est réaliste ? Qui le porte politiquement ?',
@@ -330,6 +383,22 @@ final class CivitalismeContentProvider
                 ],
             ],
 
+            // ── 10b. Glossaire ────────────────────────────────────────────────────
+            'glossary' => [
+                'eyebrow' => 'Lexique',
+                'title'   => 'Huit mots pour tout comprendre',
+                'items'   => [
+                    ['term' => 'SVG', 'def' => 'Socle Vital Garanti : le droit — un complément mensuel automatique quand vos revenus ne couvrent pas le coût d\'une vie digne.'],
+                    ['term' => 'CDC', 'def' => 'Compte de Dépenses Conditionnées : le compte qui reçoit votre complément. Sa carte fonctionne comme n\'importe quelle carte bancaire.'],
+                    ['term' => 'EuroE', 'def' => 'La monnaie contenue dans le CDC. Dépensable librement dans le réseau agréé, jamais épargnable, expire en fin de mois.'],
+                    ['term' => 'Réseau agréé', 'def' => 'L\'ensemble des commerces où l\'EuroE fonctionne : les dépenses du quotidien. Exclus : luxe, jeux d\'argent, rayons loisirs, retrait cash.'],
+                    ['term' => 'Panier vital', 'def' => 'Le coût mensuel d\'une vie digne dans votre zone, voté chaque année par le Parlement européen. C\'est la référence du calcul.'],
+                    ['term' => 'Franchise de travail', 'def' => 'Vos 300 premiers euros de salaire ne réduisent pas le complément. Au-delà, chaque euro gagné n\'en retire que 70 centimes.'],
+                    ['term' => 'Agence européenne du Socle Vital', 'def' => 'L\'organisme public qui calcule vos droits chaque mois à partir des données fiscales — comme le prélèvement à la source.'],
+                    ['term' => 'TIPS / Wero', 'def' => 'Les rails de paiement publics européens sur lesquels circule l\'EuroE — indépendants des réseaux américains Visa et Mastercard.'],
+                ],
+            ],
+
             // ── 11. CTA ───────────────────────────────────────────────────────────
             'cta' => [
                 'eyebrow' => 'Envie d\'aller plus loin ?',
@@ -347,7 +416,7 @@ final class CivitalismeContentProvider
      * Content for the institutional / technical page (cadre institutionnel).
      *
      * Audience: économistes, juristes, décideurs politiques, entrepreneurs et partenaires techniques.
-     * Cette page est dense, structurée autour de la preuve documentaire (7 rapports),
+     * Cette page est dense, structurée autour de la preuve documentaire (8 rapports),
      * de l\'architecture CDC, du cadre juridique européen et de la feuille de route.
      *
      * @return array<string, mixed>
@@ -360,23 +429,24 @@ final class CivitalismeContentProvider
                 'eyebrow' => 'Cadre institutionnel',
                 'title' => 'Socle Vital Garanti européen : architecture, droit, gouvernance',
                 'subtitle' => 'Un projet de Civitalisme, documenté, testable, européen.',
-                'lead' => 'Le Socle Vital Garanti (SVG) européen est l’un des projets portés par le Civitalisme. Il vise à garantir, via le Compte de Dépenses Conditionnelles (CDC), l’accès aux besoins vitaux — logement, alimentation, énergie, transport, santé, éducation — sans déstabiliser l’euro, sans remplacer les retraites, sans concurrencer la sphère marchande. Cette page réunit la doctrine, l’architecture technique, le cadre juridique et la feuille de route à l’attention des institutions et des professionnels.',
+                'lead' => 'Le Socle Vital Garanti (SVG) européen est l’un des projets portés par le Civitalisme. Il garantit l’accès aux dépenses du quotidien — logement, alimentation, énergie, transport, santé, éducation — via le Compte de Dépenses Conditionnées (CDC) et la monnaie qu’il contient, l’EuroE : sans déstabiliser l’euro, sans remplacer les retraites, sans concurrencer la sphère marchande. Cette page réunit la doctrine, l’architecture technique, le cadre juridique et la feuille de route à l’attention des institutions et des professionnels.',
                 'highlights' => [
-                    'Doctrine documentée en 7 rapports thématiques',
+                    'Doctrine documentée en 8 rapports thématiques',
                     'Compatible AI Act, RGPD, DSP2, MiCA et DORA',
-                    'Double circuit de dépenses CDC / euro classique, retraites et revenus du travail préservés',
+                    'Trois fonctions séparées : l’Agence européenne du Socle Vital calcule, la BCE émet, les banques distribuent',
+                    'Double circuit EuroE / euro classique, retraites et revenus du travail préservés',
                 ],
             ],
 
-            // -- 2. Synthèse exécutive + 7 rapports ----------------------------------
+            // -- 2. Synthèse exécutive + 8 rapports ----------------------------------
             'executive' => [
                 'eyebrow' => 'Synthèse exécutive',
                 'title' => 'Ce que dit la doctrine, en quelques lignes',
-                'lead' => 'Le Civitalisme propose de distinguer la sphère vitale (besoins de dignité) de la sphère de progression (marché, épargne, investissement). Le SVG européen instaure un filet de sécurité ciblé, monétisé par le CDC, un euro numérique permissionné dédié aux dépenses vitales. L’euro classique conserve l’intégralité de son périmètre actuel.',
+                'lead' => 'Le Civitalisme propose de distinguer la sphère vitale (besoins de dignité) de la sphère de progression (marché, épargne, investissement). Le SVG européen instaure un filet de sécurité ciblé, monétisé par l’EuroE — un euro numérique permissionné, non thésaurisable, versé sur le Compte de Dépenses Conditionnées (CDC) de chaque foyer éligible. L’euro classique conserve l’intégralité de son périmètre actuel.',
                 'pillars' => [
-                    ['title' => 'Ciblage des besoins vitaux', 'body' => 'Le SVG ne verse pas un revenu universel indifférencié : il finance un panier vital (logement, alimentation, énergie, transport, santé, éducation) encadré par la norme démocratique.'],
-                    ['title' => 'Outil monétaire dédié', 'body' => 'Le CDC est une monnaie numérique européenne, permissionnée, émise par la BCE sous mandat, convertible vers l’euro uniquement par les commerçants agréés au panier vital.'],
-                    ['title' => 'Compatibilité démocratique', 'body' => 'Le cadre est progressif, réversible, audité et gouverné par les institutions démocratiques existantes (Parlement européen, Conseil, Cour des comptes, BCE).'],
+                    ['title' => 'Ciblage des dépenses du quotidien', 'body' => 'Le SVG ne verse pas un revenu universel indifférencié : l’EuroE se dépense librement, mais uniquement dans le réseau de prestataires agréés par la Charte SVG (logement, alimentation, énergie, transport, santé, éducation). Les exclusions sont par nature : luxe, jeux d’argent, épargne, retrait, transfert.'],
+                    ['title' => 'Trois fonctions institutionnelles séparées', 'body' => 'L’Agence européenne du Socle Vital établit les droits à partir des données fiscales et sociales des États membres ; la BCE émet l’EuroE sur instruction agrégée, sans étendre son mandat (art. 127 TFUE) ; les banques commerciales distribuent, sans accès au calcul ni aux données fiscales.'],
+                    ['title' => 'Compatibilité démocratique', 'body' => 'Le cadre est progressif, réversible, audité et gouverné par les institutions démocratiques existantes (Parlement européen, Conseil, Cour des comptes, BCE). La création de l’Agence exige une base légale dédiée — traitée dans le rapport Juridique.'],
                 ],
                 'reports' => [
                     [
@@ -419,7 +489,7 @@ final class CivitalismeContentProvider
                         'theme' => 'Sociologie',
                         'title' => 'Impact social et dignité',
                         'body' => 'Effets attendus sur la pauvreté, la précarité, la cohésion sociale et la perception du travail.',
-                        'href' => '/documents/SVG-Parite-Sociologie.pdf',
+                        'href' => '/documents/SVG-Partie-Sociologie.pdf',
                     ],
                     [
                         'index' => '07',
@@ -457,10 +527,10 @@ final class CivitalismeContentProvider
                             'limits' => 'Régulation actuelle (BCE, DORA, MiCA, CRR/CRD) maintenue telle quelle.',
                         ],
                         [
-                            'instrument' => 'CDC',
-                            'scope' => 'Panier vital : logement, alimentation, énergie, transport, santé, éducation (défini par la Charte SVG).',
-                            'role' => 'Compte de Dépenses Conditionnées, ciblé, non spéculatif, non thésaurisable — pas une monnaie.',
-                            'limits' => 'Permissionné, audité, utilisable uniquement chez des prestataires agréés Charte SVG, volume encadré par la BCE.',
+                            'instrument' => 'EuroE (sur compte CDC)',
+                            'scope' => 'Réseau agréé du quotidien : logement, alimentation, énergie, transport, santé, éducation (défini par la Charte SVG). Exclusions par nature : luxe, jeux, loisirs, épargne.',
+                            'role' => 'Monnaie de la sphère vitale, ciblée, non spéculative, non thésaurisable : le solde non dépensé expire en fin de mois.',
+                            'limits' => 'Permissionnée, auditée, dépensable uniquement chez les prestataires agréés Charte SVG, volume encadré par la BCE.',
                         ],
                     ],
                 ],
@@ -470,22 +540,23 @@ final class CivitalismeContentProvider
             'architecture' => [
                 'eyebrow' => 'Architecture',
                 'title' => 'Plateforme CDC — 8 couches, permissionnée, auditée',
-                'lead' => 'La plateforme CDC s’appuie sur une infrastructure de paiement permissionnée (non publique), opérée sous la responsabilité de la BCE et des autorités de supervision. Chaque couche est conçue pour être auditable, interopérable et conforme aux exigences DORA et RGPD.',
+                'lead' => 'La plateforme s’appuie sur une infrastructure de paiement permissionnée (non publique), avec trois fonctions séparées : l’Agence européenne du Socle Vital calcule les droits, la BCE émet l’EuroE, les banques distribuent. Chaque couche est conçue pour être auditable, interopérable et conforme aux exigences DORA et RGPD.',
                 'layers' => [
                     ['index' => '01', 'title' => 'Identité souveraine', 'body' => 'Wallet européen (EUDI) rattaché à l’état civil, preuve de résidence et de situation familiale (hors données sensibles).'],
                     ['index' => '02', 'title' => 'Registre permissionné', 'body' => 'Ledger distribué contrôlé par la BCE et les banques centrales nationales ; pas de minage, pas de spéculation, pas de frais variables.'],
-                    ['index' => '03', 'title' => 'Émission monétaire', 'body' => 'Crédit CDC mensuel selon la formule SVG validée par le Parlement européen ; destruction en miroir lors du paiement au commerçant agréé.'],
-                    ['index' => '04', 'title' => 'Droits et éligibilité', 'body' => 'Calcul individualisé par foyer : LW₀ de base, équivalent foyer, zone géographique, indexation HICP, revenus et pensions déduits.'],
-                    ['index' => '05', 'title' => 'Panier vital', 'body' => 'Catalogue des biens et services éligibles, maintenu par les institutions démocratiques ; révisable par vote parlementaire.'],
+                    ['index' => '03', 'title' => 'Émission monétaire', 'body' => 'Émission mensuelle d’EuroE par la BCE sur instruction agrégée de l’Agence, selon la formule SVG votée par le Parlement européen ; destruction en miroir lors du règlement au commerçant agréé et à l’expiration du solde.'],
+                    ['index' => '04', 'title' => 'Droits et éligibilité', 'body' => 'Calcul individualisé par foyer, opéré par l’Agence européenne du Socle Vital à partir des données fiscales et sociales des États membres : LW₀ de base, équivalent foyer, zone géographique, indexation HICP, revenus et pensions déduits. Les banques n’ont accès ni au calcul ni aux données.'],
+                    ['index' => '05', 'title' => 'Réseau agréé et exclusions', 'body' => 'Catalogue de secteurs et d’enseignes agréés (Charte SVG) — pas de fichage produit par produit, sauf exclusion de rayons dans les enseignes généralistes. Révisable par vote parlementaire annuel.'],
                     ['index' => '06', 'title' => 'Prestataires Charte SVG', 'body' => 'Enregistrement, audit et agrément des prestataires du panier vital (loyers, énergie, santé, alimentation, transport) selon les critères de la Charte SVG ; règlement en euro classique par la BCE.'],
                     ['index' => '07', 'title' => 'Supervision et audit', 'body' => 'Traçabilité agrégée, contrôle par la Cour des comptes européenne et les autorités nationales ; conformité RGPD pseudonymisée.'],
                     ['index' => '08', 'title' => 'Interfaces publiques', 'body' => 'Applications mobiles citoyennes, portails commerçants, APIs institutionnelles, tableaux de bord ouverts en données agrégées.'],
                 ],
                 'lifecycle' => [
-                    ['step' => '1', 'title' => 'Crédit CDC', 'body' => 'La BCE crédite chaque foyer éligible sur son CDC selon la formule SVG, le 1er du mois.'],
-                    ['step' => '2', 'title' => 'Dépense', 'body' => 'Le citoyen dépense via CDC auprès d’un commerçant agréé pour un bien ou service du panier vital.'],
-                    ['step' => '3', 'title' => 'Règlement', 'body' => 'Le prestataire agréé est réglé en euro classique par la BCE via sa banque — pas de conversion spéculative, circuit direct.'],
-                    ['step' => '4', 'title' => 'Destruction', 'body' => 'Les crédits CDC sont annulés au règlement — pas d’accumulation, pas de thésaurisation, pas de marché secondaire.'],
+                    ['step' => '1', 'title' => 'Calcul', 'body' => 'L’Agence européenne du Socle Vital établit les droits de chaque foyer à partir des données fiscales et sociales (M−1), selon la formule SVG.'],
+                    ['step' => '2', 'title' => 'Émission', 'body' => 'La BCE émet les EuroE sur instruction agrégée de l’Agence ; les banques créditent les CDC le 1er du mois.'],
+                    ['step' => '3', 'title' => 'Dépense et règlement', 'body' => 'Le citoyen dépense librement dans le réseau agréé ; le prestataire est réglé en euro classique via sa banque — circuit direct, pas de marché secondaire.'],
+                    ['step' => '4', 'title' => 'Destruction', 'body' => 'Les EuroE sont détruits au règlement — pas d’accumulation, pas de thésaurisation.'],
+                    ['step' => '5', 'title' => 'Expiration et recalcul', 'body' => 'Le solde non dépensé expire en fin de mois et est détruit. Le droit repart de la situation réelle du foyer le mois suivant.'],
                 ],
             ],
 
@@ -494,7 +565,7 @@ final class CivitalismeContentProvider
                 'eyebrow' => 'Formule SVG',
                 'title' => 'Le calcul du Socle Vital Garanti',
                 'lead' => 'Le montant mensuel SVG versé à un foyer (h) au mois (t) se calcule de manière transparente, avec une incitation au travail intégrée par construction.',
-                'equation' => 'SVG(h,t) = max{ 0 ; LW₀ × Eq(h) × Zone(h) × IndexHICP(t) − [ Pension(h,t−1) + max(0 ; RevenuActif(h,t−1) − 300 × Actifs(h,t−1)) ] }',
+                'equation' => 'SVG(h,t) = max{ 0 ; LW₀ × Eq(h) × Zone(h) × IndexHICP(t) − [ Pension(h,t−1) + τ × max(0 ; RevenuActif(h,t−1) − 300 × Actifs(h,t−1)) ] }',
                 'parameters' => [
                     ['symbol' => 'LW₀', 'label' => 'Living wage de base', 'value' => '1 650 € / adulte / mois (calibrage initial)'],
                     ['symbol' => 'Eq(h)', 'label' => 'Équivalent foyer', 'value' => '1,0 adulte · 0,5 conjoint · 0,3 par enfant'],
@@ -502,11 +573,12 @@ final class CivitalismeContentProvider
                     ['symbol' => 'IndexHICP(t)', 'label' => 'Indexation prix européens', 'value' => '+2,1 % annuel (HICP Eurostat)'],
                     ['symbol' => 'Pension(h,t−1)', 'label' => 'Pensions déduites', 'value' => 'Retraites existantes intégralement préservées'],
                     ['symbol' => '300 €', 'label' => 'Franchise de travail', 'value' => 'Par actif du foyer, non décomptée du SVG'],
+                    ['symbol' => 'τ = 0,70', 'label' => 'Taux de retrait', 'value' => 'Au-delà de la franchise, chaque euro gagné ne retire que 70 centimes au SVG : le gain net est toujours positif'],
                 ],
                 'principles' => [
                     'Les retraites ne sont jamais remplacées : elles sont déduites du calcul, ce qui signifie que le SVG complète et ne substitue pas.',
-                    'Le travail reste toujours incitatif : la franchise de 300 €/actif garantit qu’un euro gagné reste un euro en plus au foyer.',
-                    'Aucune donnée personnelle ne circule : seuls des paramètres anonymisés (foyer, zone, indexation) sont utilisés.',
+                    'Le travail reste toujours incitatif : la franchise de 300 €/actif et le taux de retrait de 70 % garantissent qu’un euro gagné augmente toujours le revenu total du foyer (+30 centimes nets dans la zone de dégressivité).',
+                    'Aucune donnée personnelle ne circule hors de l’Agence : seuls des paramètres pseudonymisés (foyer, zone, indexation) alimentent l’émission.',
                 ],
             ],
 
@@ -880,8 +952,10 @@ final class CivitalismeContentProvider
                     ['ref' => 'Traités (TFUE)', 'scope' => 'Compétences', 'status' => 'conforme', 'body' => 'Compétence partagée UE/États (art. 4) ; mandat monétaire BCE (art. 127) ; cohésion sociale (art. 151).'],
                 ],
                 'risks' => [
-                    ['level' => 'faible', 'title' => 'Inflation ciblée', 'body' => 'Le CDC ne circule que vers le panier vital ; le volume est plafonné par la formule SVG et audité par la BCE.'],
-                    ['level' => 'moyen', 'title' => 'Désincitation au travail', 'body' => 'Atténuée par la franchise de 300 €/actif et le caractère non fongible du CDC. Confirmé par le pilote finlandais Kela 2017–2018.'],
+                    ['level' => 'faible', 'title' => 'Inflation ciblée', 'body' => 'L’EuroE ne circule que dans le réseau agréé ; le volume est plafonné par la formule SVG et audité par la BCE.'],
+                    ['level' => 'moyen', 'title' => 'Désincitation au travail', 'body' => 'Traitée par construction : taux de retrait τ = 0,70 (gain net garanti sur chaque euro gagné) et franchise de 300 €/actif. Cohérent avec les résultats du pilote finlandais Kela 2017–2018.'],
+                    ['level' => 'moyen', 'title' => 'Rigidité de l’expiration mensuelle', 'body' => 'L’EuroE ne permet pas d’épargner pour une dépense exceptionnelle (caution, équipement). Mitigation à l’étude : avance exceptionnelle plafonnée, remboursée sur les droits suivants.'],
+                    ['level' => 'moyen', 'title' => 'Frontières du réseau agréé', 'body' => 'Cas limites inévitables (rayons mixtes, commerces hybrides). Mitigation : liste publique Charte SVG, comité de révision annuel, procédure de recours commerçant.'],
                     ['level' => 'moyen', 'title' => 'Fraude commerçants', 'body' => 'Contrôlée par l’agrément, l’audit RGPD et la traçabilité à maille agrégée.'],
                     ['level' => 'élevé', 'title' => 'Acceptabilité politique', 'body' => 'Nécessite une pédagogie forte ; le phasage progressif (cf. roadmap) vise à documenter avant de généraliser.'],
                 ],
@@ -898,7 +972,7 @@ final class CivitalismeContentProvider
                         'phase' => 'Phase 1',
                         'title' => 'Pilote documentaire',
                         'body' => 'Publication de la doctrine complète, ateliers institutionnels, simulateur public, cadrage juridique avec la Commission européenne et deux États membres volontaires.',
-                        'kpi' => 'Note conceptuelle + 7 rapports + simulateur ouvert',
+                        'kpi' => 'Note conceptuelle + 8 rapports + simulateur ouvert',
                     ],
                     [
                         'year' => '2027',
@@ -910,9 +984,9 @@ final class CivitalismeContentProvider
                     [
                         'year' => '2028',
                         'phase' => 'Phase 3',
-                        'title' => 'Déploiement CDC',
-                        'body' => 'Émission de le CDC par la BCE dans le cadre du pilote, déploiement du registre permissionné, agrément des premiers commerçants, interopérabilité EUDI.',
-                        'kpi' => 'CDC opérationnel · 500 prestataires Charte SVG agréés · audit DORA',
+                        'title' => 'Déploiement EuroE',
+                        'body' => 'Émission des EuroE par la BCE sur instruction de l’Agence dans le cadre du pilote, déploiement du registre permissionné, agrément des premiers commerçants, interopérabilité EUDI.',
+                        'kpi' => 'EuroE opérationnel · 500 prestataires Charte SVG agréés · audit DORA',
                     ],
                     [
                         'year' => '2029',
@@ -935,7 +1009,7 @@ final class CivitalismeContentProvider
                     ['title' => 'Technique — Plateforme CDC', 'href' => '/documents/SVG-Partie-Technique.pdf', 'size' => 'PDF'],
                     ['title' => 'Politique — Gouvernance institutionnelle', 'href' => '/documents/SVG-Partie-Politique.pdf', 'size' => 'PDF'],
                     ['title' => 'Juridique — Base légale et conformité', 'href' => '/documents/SVG-Partie-Juridique.pdf', 'size' => 'PDF'],
-                    ['title' => 'Sociologie — Impact social', 'href' => '/documents/SVG-Parite-Sociologie.pdf', 'size' => 'PDF'],
+                    ['title' => 'Sociologie — Impact social', 'href' => '/documents/SVG-Partie-Sociologie.pdf', 'size' => 'PDF'],
                     ['title' => 'Entrepreneuriat — PME et reconversion', 'href' => '/documents/SVG-Partie-Entrepreneuriale.pdf', 'size' => 'PDF'],
                     ['title' => 'Dialogue social — SVG et partenaires syndicaux', 'href' => '/documents/SVG-Partie-Syndicale.pdf', 'size' => 'PDF'],
                 ],
@@ -1131,14 +1205,7 @@ final class CivitalismeContentProvider
                         'period' => 'Berlin, Cologne, depuis 2015',
                         'result' => 'Villages de micro-habitats écologiques sur friches urbaines pour personnes sans domicile. Empreinte carbone 80 % inférieure à un appartement standard.',
                         'link' => 'tinyhouse-university.com',
-                        [
-                        'name' => 'PERI 3D Construction — Mehrfamilienhaus Wallenhausen',
-                        'country' => 'Allemagne',
-                        'period' => 'Wallenhausen, Bavière 2021',
-                        'result' => '1er immeuble collectif imprimé en 3D d\'Allemagne : 380 m², 3 étages, 5 appartements, structure imprimée en 72 h par l\'imprimante COBOD BOD2. Murs triple-coque avec isolation en cavité, mobilier 3D intégré. Coût de construction 15–20 % inférieur au conventionnel ; loyers alignés sur le bas de la fourchette locale. Tous les logements loués en moins d\'un an. Perspective Vita : une maison 3D peut être construite sur mesure pour des ménages fragiles, avec espaces modulables et accessibilité intégrée d\'emblée.',
-                        'link' => 'peri3dconstruction.com/en/mehrfamilienhaus-wallenhausen',
                     ],
-                ],
                     [
                         'name' => 'PERI 3D Construction — Mehrfamilienhaus Wallenhausen',
                         'country' => 'Allemagne',

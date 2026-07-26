@@ -335,6 +335,103 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
     .gp-schemas .ped-step::after { display: none; }
     .gp-schemas .ped-body { padding: 1rem; }
 }
+
+/* ── Badges des rails (remplacent les couleurs inline) ──────────────────── */
+.gp-schemas .ped-rail-badge {
+    margin-top: .5rem;
+    padding: .3rem .6rem;
+    border-radius: 6px;
+    font-size: .72rem;
+    font-weight: 700;
+    width: fit-content;
+}
+.gp-schemas .ped-rail-badge--grey { background: #e5e7eb; color: #6b7280; }
+.gp-schemas .ped-rail-badge--navy { background: #003399; color: #ffcc00; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail-badge--grey {
+    background: rgba(255,255,255,.10);
+    color: #b5bec9;
+}
+
+/* ── Dark mode — couverture complète des utilitaires ped-* ──────────────── */
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .bg-navy-lt   { background: rgba(66,102,184,.20); }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .bg-gold-soft { background: rgba(255,204,0,.10); }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .bg-grey-lt   { background: rgba(255,255,255,.06); }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .bg-green-lt  { background: rgba(26,122,94,.16); }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .bg-red-lt    { background: rgba(192,57,43,.16); }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .c-navy  { color: #96b0e8; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .c-gold  { color: #ffd75e; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .c-green { color: #5fd0a5; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .c-red   { color: #ff8a7a; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .c-grey  { color: #9aa4b2; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-intro p { color: var(--muted); }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-step-label { color: #96b0e8; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-step-sub   { color: #9aa4b2; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-step::after { background: #96b0e8; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-callout.bg-navy-lt { color: #cfe0ff; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .b-grey { border-color: rgba(255,255,255,.18); }
+
+/* ── Note "deux mots à retenir" ─────────────────────────────────────────── */
+.gp-brief__note {
+    text-align: center;
+    margin: 1.5rem auto 0;
+    max-width: 620px;
+    font-size: 1rem;
+    color: var(--text);
+    background: rgba(255, 204, 0, .14);
+    border: 1px solid rgba(255, 204, 0, .5);
+    border-radius: 12px;
+    padding: .75rem 1.25rem;
+}
+
+/* ── Avant / Après ──────────────────────────────────────────────────────── */
+.gp-ba__grid,
+.gp-honest__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    max-width: 920px;
+    margin: 0 auto;
+}
+@media (max-width: 640px) {
+    .gp-ba__grid,
+    .gp-honest__grid { grid-template-columns: 1fr; }
+}
+.gp-ba__col,
+.gp-honest__col { padding: 1.5rem; border-radius: 16px; }
+.gp-ba__col--without { border-top: 4px solid #c0392b; }
+.gp-ba__col--with    { border-top: 4px solid #1a7a5e; }
+.gp-ba__label,
+.gp-honest__label { font-weight: 800; font-size: .95rem; margin-bottom: .75rem; }
+.gp-ba__col--without .gp-ba__label { color: #c0392b; }
+.gp-ba__col--with .gp-ba__label    { color: #1a7a5e; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-ba__col--without .gp-ba__label { color: #ff8a7a; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-ba__col--with .gp-ba__label    { color: #5fd0a5; }
+.gp-ba__col ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .55rem; }
+.gp-ba__col li { line-height: 1.5; }
+
+/* ── Transparence (apports / limites) ───────────────────────────────────── */
+.gp-honest__col--pros { border-top: 4px solid #1a7a5e; }
+.gp-honest__col--cons { border-top: 4px solid #b38a00; }
+.gp-honest__col--pros .gp-honest__label { color: #1a7a5e; }
+.gp-honest__col--cons .gp-honest__label { color: #b38a00; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-honest__col--pros .gp-honest__label { color: #5fd0a5; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-honest__col--cons .gp-honest__label { color: #ffd75e; }
+.gp-honest__item { margin-bottom: .9rem; }
+.gp-honest__item:last-child { margin-bottom: 0; }
+.gp-honest__item p { margin: .15rem 0 0; line-height: 1.45; color: var(--muted); font-size: .92rem; }
+
+/* ── Glossaire ──────────────────────────────────────────────────────────── */
+.gp-glossary__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.gp-glossary__item { padding: 1.1rem 1.25rem; border-radius: 14px; margin: 0; }
+.gp-glossary__item dt { font-weight: 800; color: #003399; margin-bottom: .3rem; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-glossary__item dt { color: #96b0e8; }
+.gp-glossary__item dd { margin: 0; line-height: 1.5; color: var(--muted); font-size: .92rem; }
 </style>
 {% endblock %}
 
@@ -444,6 +541,9 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
             </div>
             {% endfor %}
         </div>
+        {% if content.brief.note is defined %}
+        <p class="gp-brief__note">{{ content.brief.note|raw }}</p>
+        {% endif %}
     </section>
 
     {# ── 3. Problem ───────────────────────────────────────────────────────── #}
@@ -526,7 +626,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
 
         <div class="gp-solution__diagram">
             <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg-solution-title">
-                <title id="svg-solution-title">Les 6 besoins essentiels couverts par le Socle Vital Garanti</title>
+                <title id="svg-solution-title">Les 6 grandes familles de dépenses du quotidien couvertes par le Socle Vital Garanti</title>
                 <circle cx="240" cy="240" r="200" fill="none" stroke="#4266b8" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.5"/>
                 <circle cx="240" cy="240" r="72" fill="#ffffff" stroke="#003399" stroke-width="2"/>
                 <g transform="translate(240 240)">
@@ -569,6 +669,8 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
                                 <rect x="8" y="2" width="14" height="30" rx="3" fill="none" stroke="#003399" stroke-width="2"/>
                                 <circle cx="15" cy="28" r="1.5" fill="#ffcc00"/>
                                 <line x1="12" y1="7" x2="18" y2="7" stroke="#4266b8" stroke-width="1.5"/>
+                            {% elseif need.icon == 'health' %}
+                                <path d="M11 4 L19 4 L19 11 L26 11 L26 19 L19 19 L19 26 L11 26 L11 19 L4 19 L4 11 L11 11 Z" fill="#ffcc00" stroke="#003399" stroke-width="1.5" stroke-linejoin="round"/>
                             {% elseif need.icon == 'education' %}
                                 <path d="M2 12 L16 6 L30 12 L16 18 Z" fill="#ffcc00" stroke="#003399" stroke-width="1.5" stroke-linejoin="round"/>
                                 <line x1="16" y1="18" x2="16" y2="28" stroke="#003399" stroke-width="2"/>
@@ -605,30 +707,30 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
             <div class="ped-schema-header bg-navy">
                 <div class="ped-badge bg-gold">1</div>
                 <div>
-                    <h3>Comment le CDC est créé et circule</h3>
-                    <p>Du contrôle de la BCE jusqu'à la carte dans votre poche</p>
+                    <h3>Comment l'EuroE est créé et arrive sur votre CDC</h3>
+                    <p>Du calcul de vos droits jusqu'à la carte dans votre poche</p>
                 </div>
             </div>
             <div class="ped-body">
 
-                {# Zone supervision #}
+                {# Zone calcul — Agence #}
                 <div class="ped-zone bg-navy-lt b-navy">
-                    <div class="ped-zone-label c-navy">🏛 Supervision — Banque Centrale Européenne (BCE)</div>
+                    <div class="ped-zone-label c-navy">🏛 Calcul des droits — Agence européenne du Socle Vital</div>
                     <div class="ped-nodes">
                         <div class="ped-node bg-navy" style="flex:2">
                             <div class="ped-node-icon">🏛</div>
-                            <div class="ped-node-title">La BCE supervise</div>
-                            <div class="ped-node-sub">Elle fixe les règles — elle ne verse pas d'argent directement.</div>
-                            <div class="ped-node-tag bg-gold">Contrôle, pas transfert</div>
+                            <div class="ped-node-title">L'Agence calcule vos droits</div>
+                            <div class="ped-node-sub">À partir des données fiscales et sociales que l'administration possède déjà — comme le prélèvement à la source.</div>
+                            <div class="ped-node-tag bg-gold">Fonction sociale — contrôle du Parlement</div>
                         </div>
                         <div class="ped-node bg-navy-lt b-navy" style="flex:3">
                             <div class="ped-node-icon">📋</div>
-                            <div class="ped-node-title c-navy">Ce que la BCE décide</div>
+                            <div class="ped-node-title c-navy">Ce que l'Agence applique</div>
                             <div class="ped-points">
-                                <div class="ped-point"><div class="ped-dot bg-navy">1</div><span>Le montant du <strong>panier vital annuel</strong> (voté par le Parlement européen)</span></div>
-                                <div class="ped-point"><div class="ped-dot bg-navy">2</div><span>Les <strong>seuils d'éligibilité</strong> et les paramètres de calcul</span></div>
-                                <div class="ped-point"><div class="ped-dot bg-navy">3</div><span>La <strong>masse totale de CDC</strong> autorisée en circulation</span></div>
-                                <div class="ped-point"><div class="ped-dot bg-navy">4</div><span>L'<strong>audit des banques</strong> opératrices certifiées</span></div>
+                                <div class="ped-point"><div class="ped-dot bg-navy">1</div><span>Le <strong>panier vital annuel</strong> (voté par le Parlement européen)</span></div>
+                                <div class="ped-point"><div class="ped-dot bg-navy">2</div><span>La <strong>franchise de 300 €</strong> et le <strong>taux de retrait de 70 %</strong></span></div>
+                                <div class="ped-point"><div class="ped-dot bg-navy">3</div><span>Le <strong>recalcul mensuel</strong> sur la situation réelle de chaque foyer</span></div>
+                                <div class="ped-point"><div class="ped-dot bg-navy">4</div><span><strong>Aucune donnée personnelle</strong> transmise aux banques</span></div>
                             </div>
                         </div>
                     </div>
@@ -639,26 +741,26 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
                         <div class="ped-arrow-line" style="background:#003399"></div>
                         <div class="ped-arrow-head" style="border-top:10px solid #003399"></div>
                     </div>
-                    <div class="ped-arrow-label bg-navy-lt c-navy">Paramètres transmis aux banques</div>
+                    <div class="ped-arrow-label bg-navy-lt c-navy">Montants agrégés transmis à la BCE</div>
                 </div>
 
-                {# Zone génération #}
+                {# Zone émission — BCE puis banque #}
                 <div class="ped-zone bg-gold-soft b-gold">
-                    <div class="ped-zone-label c-gold">🏦 Génération — Banques commerciales</div>
+                    <div class="ped-zone-label c-gold">💶 Émission et distribution — BCE, puis votre banque</div>
                     <div class="ped-nodes">
                         <div class="ped-node bg-gold">
-                            <div class="ped-node-icon">🏦</div>
-                            <div class="ped-node-title">Votre banque calcule</div>
-                            <div class="ped-node-sub">Chaque mois, automatiquement, sans que vous demandiez quoi que ce soit.</div>
-                            <div class="ped-node-tag bg-navy" style="color:white">Opérateur certifié BCE</div>
+                            <div class="ped-node-icon">💶</div>
+                            <div class="ped-node-title">La BCE émet les EuroE</div>
+                            <div class="ped-node-sub">Elle crée la monnaie sur instruction de l'Agence — elle ne décide pas qui la reçoit.</div>
+                            <div class="ped-node-tag bg-navy" style="color:white">Mandat monétaire préservé</div>
                         </div>
                         <div class="ped-node bg-white b-gold" style="flex:2;border:2px solid #ffcc00">
                             <div class="ped-node-icon">🧮</div>
                             <div class="ped-node-title c-navy">La formule</div>
                             <div style="background:#003399;color:white;border-radius:8px;padding:.6rem .9rem;font-size:.9rem;font-weight:800;text-align:center;margin:.4rem 0">
-                                Panier vital — Vos ressources = CDC à créditer
+                                Panier vital − 70 % × (Ressources − 300 €) = EuroE crédités
                             </div>
-                            <div class="ped-node-sub c-grey">Si le résultat est positif, votre compte CDC est crédité. Si vos ressources dépassent le panier vital, rien n'est versé.</div>
+                            <div class="ped-node-sub c-grey">Si le résultat est positif, votre banque — simple canal de distribution — crédite votre CDC le 1er du mois.</div>
                         </div>
                     </div>
                 </div>
@@ -677,21 +779,21 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
                     <div class="ped-rails">
                         <div class="ped-rail bg-grey-lt b-grey b-dashed">
                             <div class="ped-node-icon" style="font-size:1.2rem">💳</div>
-                            <div style="font-size:.85rem;font-weight:800;color:#6b7280;margin:.25rem 0">Visa / Mastercard</div>
-                            <div style="font-size:.75rem;color:#6b7280;line-height:1.4">Réseau privé américain — vos euros habituels.<br><strong>Inchangé. Le SVG ne le touche pas.</strong></div>
-                            <div style="margin-top:.5rem;padding:.3rem .6rem;background:#e5e7eb;border-radius:6px;font-size:.72rem;color:#6b7280;font-weight:700">Votre carte bancaire classique</div>
+                            <div class="c-grey" style="font-size:.85rem;font-weight:800;margin:.25rem 0">Visa / Mastercard</div>
+                            <div class="c-grey" style="font-size:.75rem;line-height:1.4">Réseau privé américain — vos euros habituels.<br><strong>Inchangé. Le SVG ne le touche pas.</strong></div>
+                            <div class="ped-rail-badge ped-rail-badge--grey">Votre carte bancaire classique</div>
                         </div>
                         <div class="ped-rail-divider">≠</div>
                         <div class="ped-rail bg-navy-lt b-navy">
                             <div class="ped-node-icon" style="font-size:1.2rem">🇪🇺</div>
-                            <div style="font-size:.85rem;font-weight:800;color:#003399;margin:.25rem 0">TIPS · TARGET · Wero</div>
-                            <div style="font-size:.75rem;color:#003399;line-height:1.4">Infrastructure publique européenne (BCE).<br><strong>Indépendant · Souverain · Aucun acteur privé US.</strong></div>
-                            <div style="margin-top:.5rem;padding:.3rem .6rem;background:#003399;border-radius:6px;font-size:.72rem;color:#ffcc00;font-weight:700">Votre carte CDC — dépenses vitales uniquement</div>
+                            <div class="c-navy" style="font-size:.85rem;font-weight:800;margin:.25rem 0">TIPS · TARGET · Wero</div>
+                            <div class="c-navy" style="font-size:.75rem;line-height:1.4">Infrastructure publique européenne (BCE).<br><strong>Indépendant · Souverain · Aucun acteur privé US.</strong></div>
+                            <div class="ped-rail-badge ped-rail-badge--navy">Votre carte CDC — dépenses du quotidien</div>
                         </div>
                     </div>
                     <div class="ped-callout bg-navy-lt">
                         <div class="ped-callout-icon">💡</div>
-                        <div><strong>Pourquoi deux réseaux séparés ?</strong> Pour garantir la souveraineté européenne. L'argent CDC ne peut pas transiter par des systèmes contrôlés hors UE ni être extrait du circuit économique européen.</div>
+                        <div><strong>Pourquoi deux réseaux séparés ?</strong> Pour garantir la souveraineté européenne. Les EuroE ne peuvent pas transiter par des systèmes contrôlés hors UE ni être extraits du circuit économique européen.</div>
                     </div>
                 </div>
 
@@ -709,11 +811,11 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
                         <div class="ped-node-icon">👤</div>
                         <div class="ped-node-title">Votre compte CDC</div>
                         <div class="ped-node-sub">Utilisable comme une carte bancaire ordinaire. Le commerçant ne voit aucune différence.</div>
-                        <div class="ped-node-tag bg-gold" style="align-self:center">Ni retrait cash · Ni virement · Ni luxe</div>
+                        <div class="ped-node-tag bg-gold" style="align-self:center">Ni retrait cash · Ni virement · Ni épargne</div>
                     </div>
                     <div class="ped-node bg-navy-lt b-navy" style="flex:2">
                         <div class="ped-node-icon">🛒</div>
-                        <div class="ped-node-title c-navy">Utilisable pour les dépenses vitales</div>
+                        <div class="ped-node-title c-navy">Utilisable librement dans le réseau agréé</div>
                         <div class="ped-pills">
                             <span class="ped-pill">🏠 Loyer</span>
                             <span class="ped-pill">🥦 Alimentation</span>
@@ -721,7 +823,9 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
                             <span class="ped-pill">🚌 Transport</span>
                             <span class="ped-pill">🏥 Santé</span>
                             <span class="ped-pill">📚 Éducation</span>
+                            <span class="ped-pill">📱 Téléphone &amp; internet</span>
                         </div>
+                        <div class="ped-node-sub c-navy" style="margin-top:.5rem">Exclus : luxe, jeux d'argent, rayons loisirs. Le solde non dépensé <strong>expire en fin de mois</strong> — votre droit est recalculé.</div>
                     </div>
                 </div>
 
@@ -738,12 +842,12 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
                     <div class="ped-node bg-green">
                         <div class="ped-node-icon">🏪</div>
                         <div class="ped-node-title">Commerçants agréés UE</div>
-                        <div class="ped-node-sub">Convertissent le CDC en euros. Ils ne voient aucune différence avec un paiement normal.</div>
+                        <div class="ped-node-sub">Convertissent les EuroE en euros. Ils ne voient aucune différence avec un paiement normal.</div>
                     </div>
                     <div class="ped-node bg-green-lt b-green">
                         <div class="ped-node-icon">📋</div>
                         <div class="ped-node-title c-green">TVA collectée</div>
-                        <div class="ped-node-sub c-green">Chaque achat CDC génère de la TVA → Trésor public → finance partiellement le SVG.</div>
+                        <div class="ped-node-sub c-green">Chaque achat en EuroE génère de la TVA → Trésor public → finance partiellement le SVG.</div>
                     </div>
                     <div class="ped-callout bg-green" style="flex:1;border-radius:12px">
                         <div class="ped-callout-icon">🔄</div>
@@ -820,7 +924,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
 
                     <div class="ped-callout bg-red">
                         <div class="ped-callout-icon">🔻</div>
-                        <div><strong>Résultat : un spiral récessif.</strong> Moins de demande → moins d'emplois → moins de revenus → encore moins de demande. Le système se fragilise lui-même. Les entreprises en souffrent autant que les ménages.</div>
+                        <div><strong>Résultat : une spirale récessive.</strong> Moins de demande → moins d'emplois → moins de revenus → encore moins de demande. Le système se fragilise lui-même. Les entreprises en souffrent autant que les ménages.</div>
                     </div>
                 </div>
 
@@ -838,13 +942,13 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
                     <div class="ped-steps">
                         <div class="ped-step">
                             <div class="ped-step-num" style="background:#003399">🏛</div>
-                            <div class="ped-step-label">BCE</div>
-                            <div class="ped-step-sub">Fixe le panier vital</div>
+                            <div class="ped-step-label">Agence</div>
+                            <div class="ped-step-sub">Calcule les droits (données fiscales)</div>
                         </div>
                         <div class="ped-step">
-                            <div class="ped-step-num" style="background:#b38a00">🏦</div>
-                            <div class="ped-step-label">Banque</div>
-                            <div class="ped-step-sub">Calcule et crédite le CDC</div>
+                            <div class="ped-step-num" style="background:#b38a00">💶</div>
+                            <div class="ped-step-label">BCE + Banque</div>
+                            <div class="ped-step-sub">Émettent et créditent les EuroE</div>
                         </div>
                         <div class="ped-step">
                             <div class="ped-step-num" style="background:#003399">👤</div>
@@ -869,7 +973,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
                             <div class="ped-points">
                                 <div class="ped-point"><div class="ped-dot bg-green">✓</div><span><strong>Plancher de demande garanti</strong> — les ménages peuvent toujours consommer l'essentiel</span></div>
                                 <div class="ped-point"><div class="ped-dot bg-green">✓</div><span><strong>Entreprises profitent aussi</strong> — nouveaux clients solvables pour l'alimentation, le logement, l'énergie</span></div>
-                                <div class="ped-point"><div class="ped-dot bg-green">✓</div><span><strong>Spiral récessif stoppé</strong> — la demande ne peut plus s'effondrer sous un seuil vital</span></div>
+                                <div class="ped-point"><div class="ped-dot bg-green">✓</div><span><strong>Spirale récessive stoppée</strong> — la demande ne peut plus s'effondrer sous un seuil vital</span></div>
                                 <div class="ped-point"><div class="ped-dot bg-green">✓</div><span><strong>L'argent reste en Europe</strong> — pas d'extraction offshore possible</span></div>
                                 <div class="ped-point"><div class="ped-dot bg-green">✓</div><span><strong>TVA générée</strong> — finance partiellement le mécanisme (boucle vertueuse)</span></div>
                             </div>
@@ -888,7 +992,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
 
                     <div class="ped-callout bg-green">
                         <div class="ped-callout-icon">🚀</div>
-                        <div><strong>Un tremplin, pas un piège.</strong> Si vos revenus augmentent, votre SVG diminue progressivement — mais chaque euro gagné vous enrichit toujours. Travailler reste toujours plus rentable. Le SVG ne crée aucun seuil pénalisant.</div>
+                        <div><strong>Un tremplin, pas un piège.</strong> Si vos revenus augmentent, votre SVG diminue progressivement — mais chaque euro gagné n'en retire que 70 centimes : il vous reste toujours un gain net. Travailler reste toujours plus rentable. Le SVG ne crée aucun seuil pénalisant.</div>
                     </div>
 
                     <div class="ped-callout bg-navy-lt" style="margin-top:.75rem">
@@ -901,6 +1005,35 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
         </div>
 
     </section>
+
+    {# ── 4c. Avant / Après ────────────────────────────────────────────────── #}
+    {% if content.beforeAfter is defined %}
+    <section class="section section--panel gp-beforeafter">
+        <header class="section-heading section-heading--centered">
+            <p class="eyebrow">{{ content.beforeAfter.eyebrow }}</p>
+            <h2>{{ content.beforeAfter.title }}</h2>
+            <p class="section-intro">{{ content.beforeAfter.lead }}</p>
+        </header>
+        <div class="gp-ba__grid">
+            <div class="gp-ba__col gp-ba__col--without surface-card">
+                <p class="gp-ba__label">{{ content.beforeAfter.without.label }}</p>
+                <ul>
+                    {% for point in content.beforeAfter.without.points %}
+                    <li>{{ point }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="gp-ba__col gp-ba__col--with surface-card">
+                <p class="gp-ba__label">{{ content.beforeAfter.with.label }}</p>
+                <ul>
+                    {% for point in content.beforeAfter.with.points %}
+                    <li>{{ point }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
+    {% endif %}
 
     {# ── 5. How it works ──────────────────────────────────────────────────── #}
     <section class="section section--panel gp-steps">
@@ -1087,6 +1220,37 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
         </div>
     </section>
 
+    {# ── 7c. Transparence : apports et limites ────────────────────────────── #}
+    {% if content.honest is defined %}
+    <section class="section section--panel section--alt gp-honest">
+        <header class="section-heading section-heading--centered">
+            <p class="eyebrow">{{ content.honest.eyebrow }}</p>
+            <h2>{{ content.honest.title }}</h2>
+            <p class="section-intro">{{ content.honest.lead }}</p>
+        </header>
+        <div class="gp-honest__grid">
+            <div class="gp-honest__col gp-honest__col--pros surface-card">
+                <p class="gp-honest__label">Ce qu'il apporte</p>
+                {% for item in content.honest.pros %}
+                <div class="gp-honest__item">
+                    <strong>{{ item.title }}</strong>
+                    <p>{{ item.body }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="gp-honest__col gp-honest__col--cons surface-card">
+                <p class="gp-honest__label">Ce qu'on assume</p>
+                {% for item in content.honest.cons %}
+                <div class="gp-honest__item">
+                    <strong>{{ item.title }}</strong>
+                    <p>{{ item.body }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
     {# ── 8. FAQ / Objections ──────────────────────────────────────────────── #}
     <section class="section section--panel section--alt gp-faq">
         <header class="section-heading section-heading--centered">
@@ -1206,6 +1370,24 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-rail.bg-g
         lead: 'Des textes courts, des lectures commentées et des exemples pour rendre le Civitalisme concret, discutable et accessible.',
         updates: projectUpdates,
     } only %}
+
+    {# ── 11b. Glossaire ───────────────────────────────────────────────────── #}
+    {% if content.glossary is defined %}
+    <section class="section section--panel section--alt gp-glossary">
+        <header class="section-heading section-heading--centered">
+            <p class="eyebrow">{{ content.glossary.eyebrow }}</p>
+            <h2>{{ content.glossary.title }}</h2>
+        </header>
+        <dl class="gp-glossary__grid">
+            {% for item in content.glossary.items %}
+            <div class="gp-glossary__item surface-card">
+                <dt>{{ item.term }}</dt>
+                <dd>{{ item.def }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
+    </section>
+    {% endif %}
 
     {# ── 12. CTA ──────────────────────────────────────────────────────────── #}
     <section class="section section--panel gp-cta">

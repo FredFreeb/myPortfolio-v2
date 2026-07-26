@@ -155,6 +155,22 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-form
     .inst-ped-schema .ped-step::after { display: none; }
     .inst-ped-schema .ped-body   { padding: 1rem; }
 }
+/* Dark mode — couverture complète des utilitaires */
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-navy-lt   { background: rgba(66,102,184,.20); }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-gold-soft { background: rgba(255,204,0,.10); }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-grey-lt   { background: rgba(255,255,255,.06); }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .bg-green-lt  { background: rgba(26,122,94,.16); }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .c-navy  { color: #96b0e8; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .c-gold  { color: #ffd75e; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .c-green { color: #5fd0a5; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .c-grey  { color: #9aa4b2; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-step-label { color: #96b0e8; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-step-sub   { color: #9aa4b2; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-step::after { background: #96b0e8; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-callout.bg-navy-lt { color: #cfe0ff; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-formula-title { color: #96b0e8; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-formula-note  { color: #9aa4b2; }
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .b-grey { border-color: rgba(255,255,255,.18); }
 
 /* ── Dark mode — inst-risks ──────────────────────────────────────────────── */
 html[data-color-scheme="dark"] body.theme-civitalisme .inst-risks__title {
@@ -337,11 +353,11 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                 </svg>
             </div>
             <div class="inst-circuit__column inst-circuit__column--euroe">
-                <p class="inst-circuit__badge inst-circuit__badge--accent">CDC</p>
+                <p class="inst-circuit__badge inst-circuit__badge--accent">EuroE (CDC)</p>
                 <h3>Sphère vitale</h3>
                 <p class="inst-circuit__scope">Logement · alimentation · énergie · transport · santé · éducation.</p>
                 <ul>
-                    <li>Permissionné, auditable, non thésaurisable.</li>
+                    <li>Permissionné, auditable, non thésaurisable — le solde expire en fin de mois.</li>
                     <li>Convertible en euro uniquement par commerçants agréés.</li>
                     <li>Volume et périmètre encadrés par la BCE et le Parlement.</li>
                 </ul>
@@ -421,15 +437,15 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
         <header class="inst-section__heading">
             <p class="eyebrow">Schéma de fonctionnement</p>
             <h2>Comment le SVG fonctionne, en un coup d'œil</h2>
-            <p class="inst-section__lead">Le circuit CDC en 5 étapes — de l'émission à la contrepartie économique.</p>
+            <p class="inst-section__lead">Le circuit EuroE en 5 étapes — du calcul des droits à la contrepartie économique.</p>
         </header>
 
         <div class="inst-ped-schema">
             <div class="ped-schema-header">
                 <div class="ped-badge">⚙</div>
                 <div>
-                    <h3>Circuit CDC — de la supervision à la boucle fiscale</h3>
-                    <p>5 étapes : BCE supervise → banque génère → réseau européen → prestataire agréé → TVA collectée</p>
+                    <h3>Circuit EuroE — du calcul des droits à la boucle fiscale</h3>
+                    <p>5 étapes : Agence calcule → BCE émet, banque crédite → réseau européen → prestataire agréé → TVA collectée</p>
                 </div>
             </div>
             <div class="ped-body">
@@ -438,13 +454,13 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                 <div class="ped-steps">
                     <div class="ped-step">
                         <div class="ped-step-num" style="background:#003399">🏛</div>
-                        <div class="ped-step-label">① BCE</div>
-                        <div class="ped-step-sub">Supervise · Fixe le panier vital (LW₀)</div>
+                        <div class="ped-step-label">① Agence</div>
+                        <div class="ped-step-sub">Calcule les droits · Données fiscales M−1</div>
                     </div>
                     <div class="ped-step">
-                        <div class="ped-step-num" style="background:#b38a00">🏦</div>
-                        <div class="ped-step-label">② Banque</div>
-                        <div class="ped-step-sub">Calcule · Crédite le CDC mensuel</div>
+                        <div class="ped-step-num" style="background:#b38a00">💶</div>
+                        <div class="ped-step-label">② BCE + Banque</div>
+                        <div class="ped-step-sub">Émission des EuroE · Crédit du CDC</div>
                     </div>
                     <div class="ped-step">
                         <div class="ped-step-num" style="background:#003399">🇪🇺</div>
@@ -458,29 +474,29 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                     </div>
                     <div class="ped-step">
                         <div class="ped-step-num" style="background:#b38a00">📋</div>
-                        <div class="ped-step-label">⑤ TVA + retour</div>
-                        <div class="ped-step-sub">~20 % → Trésor · CDC annulé</div>
+                        <div class="ped-step-label">⑤ TVA + expiration</div>
+                        <div class="ped-step-sub">~20 % → Trésor · EuroE détruit</div>
                     </div>
                 </div>
 
-                {# Zone supervision #}
+                {# Zone calcul — Agence #}
                 <div class="ped-zone bg-navy-lt b-navy">
-                    <div class="ped-zone-label c-navy">🏛 Supervision — Banque Centrale Européenne (BCE)</div>
+                    <div class="ped-zone-label c-navy">🏛 Calcul des droits — Agence européenne du Socle Vital</div>
                     <div class="ped-nodes">
                         <div class="ped-node bg-navy" style="flex:2">
                             <div class="ped-node-icon">🏛</div>
-                            <div class="ped-node-title">La BCE supervise</div>
-                            <div class="ped-node-sub">Elle ne verse pas directement — elle fixe les règles du mécanisme et audite les opérateurs.</div>
+                            <div class="ped-node-title">L'Agence établit les droits</div>
+                            <div class="ped-node-sub">Fonction sociale, adossée aux données fiscales et sociales des États membres (M−1). La BCE n'évalue aucune situation individuelle ; les banques n'ont accès à aucune donnée.</div>
                             <div class="ped-node-tag bg-gold">Art. 20 TUE · coopération renforcée</div>
                         </div>
                         <div class="ped-node bg-navy-lt b-navy" style="flex:3">
                             <div class="ped-node-icon">📐</div>
-                            <div class="ped-node-title c-navy">Paramètres BCE</div>
+                            <div class="ped-node-title c-navy">Paramètres appliqués</div>
                             <div class="ped-points">
                                 <div class="ped-point"><div class="ped-dot bg-navy">1</div><span><strong>LW₀ = 1 650 € calibré Eurostat 2024</strong> — panier vital de référence UE</span></div>
                                 <div class="ped-point"><div class="ped-dot bg-navy">2</div><span>Coefficient <strong>Zone × HICP × Eq</strong> — ajustement géographique et familial</span></div>
-                                <div class="ped-point"><div class="ped-dot bg-navy">3</div><span>Masse totale de CDC autorisée en circulation (plafond macro)</span></div>
-                                <div class="ped-point"><div class="ped-dot bg-navy">4</div><span>Audit des banques opératrices certifiées · Charte SVG</span></div>
+                                <div class="ped-point"><div class="ped-dot bg-navy">3</div><span><strong>Franchise 300 €/actif</strong> et <strong>taux de retrait τ = 0,70</strong></span></div>
+                                <div class="ped-point"><div class="ped-dot bg-navy">4</div><span>Masse totale d'EuroE en circulation (plafond macro voté)</span></div>
                             </div>
                         </div>
                     </div>
@@ -491,25 +507,25 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                         <div class="ped-arrow-line" style="background:#003399"></div>
                         <div class="ped-arrow-head" style="border-top:10px solid #003399"></div>
                     </div>
-                    <div class="ped-arrow-label bg-navy-lt c-navy">Paramètres transmis aux banques certifiées</div>
+                    <div class="ped-arrow-label bg-navy-lt c-navy">Instruction agrégée transmise à la BCE</div>
                 </div>
 
-                {# Zone génération #}
+                {# Zone émission #}
                 <div class="ped-zone bg-gold-soft b-gold">
-                    <div class="ped-zone-label c-gold">🏦 Génération CDC — Banques commerciales certifiées</div>
+                    <div class="ped-zone-label c-gold">💶 Émission et distribution — BCE, puis banques commerciales</div>
                     <div class="ped-nodes">
                         <div class="ped-node bg-gold">
-                            <div class="ped-node-icon">🏦</div>
-                            <div class="ped-node-title">Calcul automatique</div>
-                            <div class="ped-node-sub">Chaque 1ᵉʳ du mois, la banque applique la formule pour chaque foyer éligible domicilié.</div>
-                            <div class="ped-node-tag bg-navy" style="color:white">Opérateur certifié BCE</div>
+                            <div class="ped-node-icon">💶</div>
+                            <div class="ped-node-title">La BCE émet, la banque crédite</div>
+                            <div class="ped-node-sub">La BCE crée les EuroE sur instruction de l'Agence — mandat monétaire préservé (art. 127 TFUE). La banque, simple canal audité, crédite chaque CDC le 1ᵉʳ du mois.</div>
+                            <div class="ped-node-tag bg-navy" style="color:white">Distribution certifiée BCE</div>
                         </div>
-                        <div class="ped-node bg-white b-gold" style="flex:2;background:white;border:2px solid #ffcc00">
+                        <div class="ped-node bg-white b-gold" style="flex:2;border:2px solid #ffcc00">
                             <div class="ped-node-title c-navy" style="margin-bottom:.4rem">🧮 Formule SVG</div>
-                            <div class="ped-formula" style="margin-top:0;border:none;padding:.5rem .75rem;background:#e8eefc;border-radius:8px">
-                                <div class="ped-formula-eq" style="background:white;border:1.5px solid #003399">SVG = max{0 ; LW₀ × Eq × Zone × HICP − [Pension + max(0 ; Revenu − 300×n)]}</div>
+                            <div class="ped-formula" style="margin-top:0;border:none;padding:.5rem .75rem;border-radius:8px">
+                                <div class="ped-formula-eq">SVG = max{0 ; LW₀ × Eq × Zone × HICP − [Pension + 0,70 × max(0 ; Revenu − 300×n)]}</div>
                             </div>
-                            <div class="ped-node-sub c-grey" style="margin-top:.4rem">Résultat positif → crédité sur le compte CDC. Résultat nul ou négatif → rien versé. France : ~1 350 €/mois pour une personne seule.</div>
+                            <div class="ped-node-sub c-grey" style="margin-top:.4rem">Résultat positif → crédité en EuroE sur le CDC. Résultat nul ou négatif → rien versé. France : ~1 350 €/mois pour une personne seule sans revenus.</div>
                         </div>
                     </div>
                 </div>
@@ -528,15 +544,15 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                     <div class="ped-rails">
                         <div class="ped-rail bg-grey-lt b-grey b-dashed">
                             <div class="ped-node-icon" style="font-size:1.2rem">💳</div>
-                            <div style="font-size:.85rem;font-weight:800;color:#6b7280;margin:.25rem 0">Visa / Mastercard</div>
-                            <div style="font-size:.75rem;color:#6b7280;line-height:1.4">Réseau privé — vos euros classiques. <strong>Inchangé, non concerné par le SVG.</strong></div>
+                            <div class="c-grey" style="font-size:.85rem;font-weight:800;margin:.25rem 0">Visa / Mastercard</div>
+                            <div class="c-grey" style="font-size:.75rem;line-height:1.4">Réseau privé — vos euros classiques. <strong>Inchangé, non concerné par le SVG.</strong></div>
                         </div>
                         <div class="ped-rail-divider">≠</div>
                         <div class="ped-rail bg-navy-lt b-navy">
                             <div class="ped-node-icon" style="font-size:1.2rem">🇪🇺</div>
-                            <div style="font-size:.85rem;font-weight:800;color:#003399;margin:.25rem 0">TIPS · TARGET2 · Wero</div>
-                            <div style="font-size:.75rem;color:#003399;line-height:1.4">Infrastructure publique BCE. <strong>Souveraineté européenne garantie · Aucun acteur privé non-UE.</strong></div>
-                            <div style="margin-top:.5rem;padding:.3rem .6rem;background:#003399;border-radius:6px;font-size:.72rem;color:#ffcc00;font-weight:700">Compte CDC — dépenses vitales uniquement · Ni retrait cash · Ni accumulation</div>
+                            <div class="c-navy" style="font-size:.85rem;font-weight:800;margin:.25rem 0">TIPS · TARGET2 · Wero</div>
+                            <div class="c-navy" style="font-size:.75rem;line-height:1.4">Infrastructure publique BCE. <strong>Souveraineté européenne garantie · Aucun acteur privé non-UE.</strong></div>
+                            <div style="margin-top:.5rem;padding:.3rem .6rem;background:#003399;border-radius:6px;font-size:.72rem;color:#ffcc00;font-weight:700">Compte CDC — réseau agréé du quotidien · Ni retrait cash · Ni épargne · Expire en fin de mois</div>
                         </div>
                     </div>
                 </div>
@@ -546,7 +562,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                         <div class="ped-arrow-line" style="background:#003399"></div>
                         <div class="ped-arrow-head" style="border-top:10px solid #003399"></div>
                     </div>
-                    <div class="ped-arrow-label bg-navy" style="color:#ffcc00">Paiement CDC chez un prestataire agréé Charte SVG</div>
+                    <div class="ped-arrow-label bg-navy" style="color:#ffcc00">Paiement en EuroE chez un prestataire agréé Charte SVG</div>
                 </div>
 
                 {# Zone prestataire + TVA #}
@@ -554,7 +570,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                     <div class="ped-node bg-green" style="flex:1">
                         <div class="ped-node-icon">🏪</div>
                         <div class="ped-node-title">Prestataire agréé</div>
-                        <div class="ped-node-sub">Reçoit le CDC · Réglé en € classique via sa banque (TARGET2 / SEPA). La Charte SVG garantit l'appartenance au périmètre vital.</div>
+                        <div class="ped-node-sub">Reçoit les EuroE · Réglé en € classique via sa banque (TARGET2 / SEPA). La Charte SVG définit les secteurs agréés et les rayons exclus des enseignes généralistes.</div>
                         <div class="ped-pills" style="margin-top:.5rem">
                             <span class="ped-pill">🏠 Loyer</span>
                             <span class="ped-pill">🥦 Alimentation</span>
@@ -567,16 +583,16 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                     <div class="ped-node bg-gold-soft b-gold" style="flex:1">
                         <div class="ped-node-icon">📋</div>
                         <div class="ped-node-title c-gold">TVA ≈ 20 % générée</div>
-                        <div class="ped-node-sub" style="color:#6b4c00">Chaque transaction CDC génère de la TVA → Trésor public → réduit le coût net du dispositif.</div>
+                        <div class="ped-node-sub">Chaque transaction en EuroE génère de la TVA → Trésor public → réduit le coût net du dispositif.</div>
                         <div style="margin-top:.6rem;padding:.4rem .7rem;background:#ffcc00;border-radius:8px;font-size:.75rem;font-weight:800;color:#3a2800">
-                            🔄 CDC annulé au règlement — pas d'accumulation, pas de marché secondaire
+                            🔄 EuroE détruit au règlement · Solde non dépensé détruit en fin de mois — pas d'accumulation, pas de marché secondaire
                         </div>
                     </div>
                 </div>
 
                 <div class="ped-callout bg-navy-lt">
                     <div class="ped-callout-icon">📌</div>
-                    <div><strong>Lecture synthétique :</strong> ① La BCE fixe le panier vital (LW₀) et supervise. ② La banque calcule et crédite le CDC mensuel selon la formule. ③ Le citoyen dépense via réseau TIPS/Wero. ④ Le prestataire est réglé en euros classiques. ⑤ Le CDC est annulé au règlement — la TVA générée retourne à la collectivité, réduisant le coût net du dispositif.</div>
+                    <div><strong>Lecture synthétique :</strong> ① L'Agence calcule les droits de chaque foyer sur données fiscales M−1. ② La BCE émet les EuroE sur instruction agrégée ; les banques créditent les CDC. ③ Le citoyen dépense via le réseau TIPS/Wero. ④ Le prestataire agréé est réglé en euros classiques. ⑤ Les EuroE sont détruits au règlement et à l'expiration mensuelle — la TVA générée retourne à la collectivité, réduisant le coût net du dispositif.</div>
                 </div>
 
             </div>
@@ -735,7 +751,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                 <div class="sim-result">
                     <p class="sim-result__label">SVG mensuel estimé</p>
                     <p class="sim-result__amount" data-svg-simulator-target="result">1 650 €</p>
-                    <p class="sim-result__unit">CDC / mois</p>
+                    <p class="sim-result__unit">EuroE / mois</p>
                     <div class="sim-result__total-row">
                         <span>Revenu total du foyer</span>
                         <strong data-svg-simulator-target="totalResult">1 650 €</strong>
@@ -743,7 +759,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                 </div>
 
                 <div class="sim-bar-legend">
-                    <span class="sim-bar-legend__item sim-bar-legend__item--svg">SVG (CDC)</span>
+                    <span class="sim-bar-legend__item sim-bar-legend__item--svg">SVG (EuroE)</span>
                     <span class="sim-bar-legend__item sim-bar-legend__item--franch">Franchise travail</span>
                     <span class="sim-bar-legend__item sim-bar-legend__item--work">Revenu actif net</span>
                 </div>
@@ -822,7 +838,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                     <tr>
                         <th>Dimension</th>
                         <th>Euro numérique BCE (CBDC)</th>
-                        <th>CDC — Civitalisme</th>
+                        <th>EuroE / CDC — Civitalisme</th>
                     </tr>
                 </thead>
                 <tbody>

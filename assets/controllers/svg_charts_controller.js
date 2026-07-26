@@ -14,6 +14,7 @@ import { Controller } from '@hotwired/stimulus';
 const LW0_FR   = 1350;   // LW₀ France zone médiane (Eurostat SILC 2023)
 const LW0_EU   = 1650;   // LW₀ référence UE (Eurostat MW médiane)
 const FRANCHISE = 300;   // Franchise par adulte actif (€/mois)
+const TAPER     = 0.70;  // τ — taux de retrait au-delà de la franchise (gain net garanti)
 const RSA_2024  = 635.71;// RSA socle personne seule (Caisse nationale 2024)
 
 // ── Palette ──────────────────────────────────────────────────────────────────
@@ -35,7 +36,7 @@ const C = {
 
 // ── Fig. 3 — Plafond SVG par ménage ──────────────────────────────────────────
 // Echelle OCDE modifiée : 1er adulte = 1.0, adulte supp. = +0.5, enfant = +0.3
-// Seuil d'écrêtement = LW₀×Eq + FRANCHISE×n_actifs
+// Seuil de sortie (SVG = 0) = FRANCHISE×n_actifs + (LW₀×Eq) / τ
 const HOUSEHOLDS = [
     { label: 'Personne seule',            eq: 1.0, nActifs: 1 },
     { label: 'Couple sans enfant',        eq: 1.5, nActifs: 2 },
@@ -118,7 +119,7 @@ export default class extends Controller {
     _buildFig3(Chart) {
         const labels  = HOUSEHOLDS.map(h => h.label);
         const plafond = HOUSEHOLDS.map(h => Math.round(LW0_FR * h.eq));
-        const seuil   = HOUSEHOLDS.map(h => Math.round(LW0_FR * h.eq) + FRANCHISE * h.nActifs);
+        const seuil   = HOUSEHOLDS.map(h => Math.round((LW0_FR * h.eq) / TAPER) + FRANCHISE * h.nActifs);
 
         return new Chart(this.fig3Target, {
             type: 'bar',
@@ -135,7 +136,7 @@ export default class extends Controller {
                         borderSkipped: false,
                     },
                     {
-                        label: 'Seuil d\'écrêtement (€/mois)',
+                        label: 'Seuil de sortie — revenu où SVG = 0 (€/mois)',
                         data: seuil,
                         backgroundColor: C.goldA,
                         borderColor: C.gold,
@@ -156,8 +157,8 @@ export default class extends Controller {
                     },
                     tooltip: this._baseTooltip(ctx => `${ctx.raw.toLocaleString('fr-FR')} €/mois`),
                     title: this._baseTitle([
-                        'Entre 1 350 € et 3 960 €/mois selon la composition du foyer',
-                        'Plafond SVG avant déductions · France 2026 · Échelle OCDE modifiée · Eurostat SILC 2023',
+                        'Entre 1 350 € et 3 240 €/mois selon la composition du foyer',
+                        'Plafond SVG avant déductions · France 2026 · Échelle OCDE modifiée · τ = 0,70 · Eurostat SILC 2023',
                     ]),
                 },
                 scales: {
@@ -177,13 +178,13 @@ export default class extends Controller {
     // ── Fig. 4 ─────────────────────────────────────────────────────────────────
     _buildFig4(Chart) {
         // Personne seule, zone médiane France, n=1 actif
-        // SVG = max(0, LW₀ - max(0, Revenu - FRANCHISE))
-        // Phase 1 [0-300€] : franchise active → SVG = LW₀_FR = 1350€
-        // Phase 2 [300-1650€] : dégressivité 1 pour 1 → SVG = 1650 - Revenu
-        // Phase 3 [>1650€] : SVG = 0
-        const incomes = Array.from({ length: 22 }, (_, i) => i * 100); // 0…2100
+        // SVG = max(0, LW₀ − τ × max(0, Revenu − FRANCHISE))
+        // Phase 1 [0-300 €] : franchise active → SVG = LW₀_FR = 1 350 €
+        // Phase 2 [300-2 229 €] : dégressivité τ = 0,70 → chaque euro gagné laisse 30 centimes de gain net
+        // Phase 3 [> 2 229 €] : SVG = 0 (seuil de sortie = 300 + 1 350/0,70)
+        const incomes = Array.from({ length: 25 }, (_, i) => i * 100); // 0…2400
         const svgVals = incomes.map(rev => {
-            const deduit = Math.max(0, rev - FRANCHISE);
+            const deduit = TAPER * Math.max(0, rev - FRANCHISE);
             return Math.max(0, LW0_FR - deduit);
         });
         const totalVals = incomes.map((rev, i) => rev + svgVals[i]);
@@ -237,7 +238,7 @@ export default class extends Controller {
                     tooltip: this._baseTooltip(ctx => `${ctx.dataset.label} : ${ctx.raw.toLocaleString('fr-FR')} €`),
                     title: this._baseTitle([
                         'Chaque euro gagné augmente toujours le revenu total',
-                        '1 adulte seul · France · SVG dégressif avec franchise 300 €/actif · RSA actuel = 635 €/mois (Caisse nationale 2024)',
+                        '1 adulte seul · France · Franchise 300 €/actif puis retrait τ = 0,70 · RSA actuel = 635 €/mois (Caisse nationale 2024)',
                     ]),
                 },
                 scales: {
@@ -254,7 +255,7 @@ export default class extends Controller {
                     },
                     y: {
                         grid: { color: C.greyA },
-                        max: 2100,
+                        max: 2500,
                         ticks: { color: C.navy, callback: v => `${v} €` },
                         title: { display: true, text: '€/mois', color: C.navy2, font: { size: 11 } },
                     },
@@ -440,8 +441,8 @@ export default class extends Controller {
 
     _fallbackLine(canvas) {
         const { ctx, w, h } = this._prepareCanvas(canvas);
-        const incomes = Array.from({ length: 22 }, (_, i) => i * 100);
-        const svgVals = incomes.map(r => Math.max(0, LW0_FR - Math.max(0, r - FRANCHISE)));
+        const incomes = Array.from({ length: 25 }, (_, i) => i * 100);
+        const svgVals = incomes.map(r => Math.max(0, LW0_FR - TAPER * Math.max(0, r - FRANCHISE)));
         const totals  = incomes.map((r, i) => r + svgVals[i]);
         const left = 44; const right = 20; const top = 46; const bot = 40;
         const cW = w - left - right; const cH = h - top - bot;
