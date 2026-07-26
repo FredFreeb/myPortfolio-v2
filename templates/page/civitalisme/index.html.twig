@@ -383,6 +383,22 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-step::aft
 html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-callout.bg-navy-lt { color: #cfe0ff; }
 html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .b-grey { border-color: rgba(255,255,255,.18); }
 
+/* ── Dark mode — sections restées en bleu nuit sur fond sombre ──────────── */
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-cta,
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-cta h2 { color: var(--text); }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-cta .eyebrow,
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-cta .section-intro { color: var(--muted); }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-persona-card__amount {
+    color: #cfe0ff;
+    background: rgba(150, 176, 232, .14);
+}
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-persona-card__amount strong { color: #ffd75e; }
+/* Étapes du schéma 2 : couleurs posées en style inline → !important requis */
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-step-label { color: #b9c6de !important; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-step-sub   { color: #9aa4b2 !important; }
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-step-label.c-red,
+html[data-color-scheme="dark"] body.theme-civitalisme .gp-schemas .ped-step-sub[style*="c0392b"] { color: #ff8a7a !important; }
+
 /* ── Note "deux mots à retenir" ─────────────────────────────────────────── */
 .gp-brief__note {
     text-align: center;

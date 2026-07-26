@@ -183,6 +183,29 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-form
 html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .ped-formula-note  { color: #9aa4b2; }
 html[data-color-scheme="dark"] body.theme-civitalisme .inst-ped-schema .b-grey { border-color: rgba(255,255,255,.18); }
 
+/* ── Dark mode — titres et blocs de la page institutionnelle ─────────────
+   Ces éléments étaient en #003399 (bleu nuit) sur le fond sombre du thème,
+   et le bloc .inst-reports gardait un fond blanc : illisibles en mode nuit. */
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-hero__title,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-section h2,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-section h3,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-section h4,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-lifecycle__title,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-risks__title { color: var(--text); }
+
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-hero__subtitle,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-section .eyebrow,
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-section__lead { color: var(--muted); }
+
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-reports {
+    background: rgba(10, 25, 70, 0.65);
+    border-color: rgba(100, 160, 255, 0.16);
+}
+html[data-color-scheme="dark"] body.theme-civitalisme .inst-circuit__badge {
+    color: #cfe0ff;
+    background: rgba(150, 176, 232, .16);
+}
+
 /* ── Dark mode — inst-risks ──────────────────────────────────────────────── */
 html[data-color-scheme="dark"] body.theme-civitalisme .inst-risks__title {
     color: var(--text);
