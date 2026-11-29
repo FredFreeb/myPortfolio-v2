@@ -43,16 +43,18 @@ final class SecurityHeadersSubscriber implements EventSubscriberInterface
         // 'unsafe-inline' on script-src is required for Symfony's importmap (inline <script type="importmap">
         // and <script type="module">). Replace with nonces for stricter enforcement.
         // 'unsafe-inline' on style-src covers potential framework-injected inline styles.
+        // gc.zgo.at and fribel.goatcounter.com serve the GoatCounter script and receive its hits
+        // (sendBeacon, with an image fallback).
         // media-src and frame-src allow the Synthesia video embed used on the civitalisme page.
         $csp = implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+            "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://gc.zgo.at",
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-            "img-src 'self' data: blob:",
+            "img-src 'self' data: blob: https://fribel.goatcounter.com",
             "media-src 'self' https://share.synthesia.io",
             "frame-src https://share.synthesia.io",
             "font-src 'self' https://fonts.gstatic.com",
-            "connect-src 'self'",
+            "connect-src 'self' https://fribel.goatcounter.com",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
