@@ -240,20 +240,6 @@ body[class] .af-work--tile h3 { font-size: 1.85rem; }
 .af-work--tile .af-work__excerpt { font-size: .93rem; color: var(--p-muted); margin-top: .5rem; }
 .af-work--tile .af-work__placeholder { font-size: 2rem; }
 
-/* Civitalisme */
-.af-civi { --bg-band: var(--blue); --fg-band: var(--white); padding: clamp(4rem, 9vw, 7rem) 0; border-top: 10px solid var(--gold); }
-.af-civi__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: start; }
-.af-civi__number { margin: 0; }
-body[class] .af-civi__number strong { display: block; color: var(--gold); font-stretch: 75%; font-weight: 800; font-size: clamp(6rem, 17vw, 13rem); line-height: .85; letter-spacing: -0.02em; white-space: nowrap; }
-.af-civi__number figcaption { max-width: 28rem; margin-top: 1.2rem; line-height: 1.55; }
-body[class] .af-civi h2 { font-size: clamp(2.6rem, 5vw, 4.2rem); margin: 0 0 1rem; }
-.af-doors { list-style: none; padding: 0; margin: 2rem 0 0; }
-.af-doors a { display: grid; gap: .3rem; padding: 1.2rem 2.5rem 1.2rem 0; border-top: 1px solid rgba(255,255,255,.4); position: relative; }
-.af-doors a::after { content: "→"; position: absolute; right: .3rem; top: 1.1rem; font-size: 1.6rem; color: var(--gold); transition: translate .16s ease; }
-.af-doors a:hover::after { translate: 6px 0; }
-body[class] .af-doors strong { font-stretch: 85%; font-size: 1.35rem; }
-.af-doors span { font-size: .95rem; opacity: .85; }
-
 /* Témoignages */
 .af-quotes { padding: clamp(4rem, 8vw, 6rem) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
 body[class] .af-quotes h2 { grid-column: 1 / -1; font-size: clamp(2.6rem, 6vw, 4.6rem); text-transform: uppercase; margin: 0; }
@@ -273,7 +259,7 @@ html[data-color-scheme="a11y"] .page-home :is(.af-frame, .af-frame:last-child) {
 @media (max-width: 860px) {
     .af-hero__foot { grid-template-columns: 1fr; }
     .af-hero .af-actions { grid-column: 1 / -1; justify-content: flex-start; }
-    .af-title, .af-work--feature, .af-civi__grid, .af-quotes { grid-template-columns: 1fr; }
+    .af-title, .af-work--feature, .af-quotes { grid-template-columns: 1fr; }
     .af-work--feature:nth-child(even) .af-work__shot { order: 0; }
 }
 @media (max-width: 640px) {
@@ -281,7 +267,7 @@ html[data-color-scheme="a11y"] .page-home :is(.af-frame, .af-frame:last-child) {
     body[class] .brand__text { font-size: 1.15rem; }
     body[class] .button { width: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .af-doors a::after, .af-work__shot img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .af-work__shot img { transition: none; } }
 
 /* ==========================================================================
    À propos et Contact
@@ -331,3 +317,45 @@ body[class]:not(.page-home) .site-header { padding-inline: 0; }
 body[class]:not(.page-home) .site-shell { padding-top: 0; }
 body[class] .nav-toggle { border-radius: 0; }
 @media (max-width: 980px) { body[class] .site-nav { border-radius: 0; } }
+
+/* ==========================================================================
+   Pages légales : même langage que le reste du portfolio
+   ========================================================================== */
+body[class].page-legal { overflow-x: clip; }
+html:not([data-color-scheme="a11y"]) body[class] .legal-hero { --band: #14110f; --on: #fbfaf6; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+body[class] .legal-hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: end; padding: clamp(3rem, 7vw, 5rem) 0; margin: 0; border: 0; border-radius: 0; }
+body[class] .legal-hero::before, body[class] .legal-hero::after { content: none; }
+body[class] .legal-hero h1 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); hyphens: manual; overflow-wrap: normal; word-break: normal; line-height: .9; text-transform: uppercase; margin: .4rem 0 1.2rem; }
+html:not([data-color-scheme="a11y"]) body[class] .legal-hero :is(h1, p, .eyebrow) { color: var(--on); }
+html:not([data-color-scheme="a11y"]) body[class] .legal-hero .eyebrow { color: #ffc83d; }
+body[class] .legal-hero__copy > p:last-child { max-width: 52ch; font-size: 1.08rem; opacity: .85; }
+html:not([data-color-scheme="a11y"]) body[class] .legal-hero__panel { background: #f2471c; color: #14110f; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; padding: 1.5rem; }
+html:not([data-color-scheme="a11y"]) body[class] .legal-hero__panel :is(span, strong, p, h2, h3, li) { color: #14110f; }
+body[class] .legal-hero__panel strong { display: block; font-stretch: 75%; font-weight: 800; font-size: 1.8rem; line-height: 1; text-transform: uppercase; margin: .4rem 0 .6rem; }
+
+body[class] .legal-layout { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; padding-top: clamp(3rem, 6vw, 4.5rem); }
+html:not([data-color-scheme="a11y"]) body[class] :is(.legal-summary, .legal-card, .privacy-principles, .privacy-principles > *) { background: transparent; background-image: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; }
+body[class] .legal-summary { position: sticky; top: 5.5rem; padding: 1.2rem 0 0; border-top: 2px solid var(--p-ink) !important; }
+body[class] .legal-summary dl div { padding: .6rem 0; border-bottom: 1px solid var(--p-line); }
+body[class] .legal-summary dt { font-weight: 700; font-size: .85rem; }
+body[class] .legal-summary dd { margin: .15rem 0 0; color: var(--p-muted); }
+body[class] .legal-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+body[class] .legal-card { padding: 1.2rem 0 0; border-top: 2px solid var(--p-ink) !important; }
+body[class] .legal-card--wide { grid-column: 1 / -1; }
+body[class] .legal-card h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); text-transform: uppercase; line-height: .95; margin: .3rem 0 .9rem; }
+body[class] .legal-card :is(p, li, dd) { color: var(--p-muted); }
+body[class] :is(.legal-link-list, .legal-check-list) { list-style: none; padding: 0; margin: 1rem 0 0; }
+body[class] :is(.legal-link-list, .legal-check-list) li { padding: .65rem 0; border-top: 1px solid var(--p-line); }
+body[class] .legal-link-list a { display: block; font-weight: 700; color: var(--p-ink); text-decoration: underline; text-underline-offset: .2em; }
+body[class] :is(.legal-link-list, .legal-check-list) li { position: relative; padding-left: 1.4rem; }
+body[class] :is(.legal-link-list, .legal-check-list) li::before { content: "✦"; position: absolute; left: 0; top: .7rem; width: auto; height: auto; background: none; border: 0; border-radius: 0; color: #f2471c; font-size: .8rem; line-height: 1.4; }
+body[class] .privacy-principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+body[class] .privacy-principles > * { padding: 1rem 0 0 !important; border-top: 2px solid var(--p-ink) !important; }
+html:not([data-color-scheme="a11y"]) body[class] .privacy-principles article > strong { display: block; width: auto; height: auto; background: none; border-radius: 0; color: #f2471c; font-stretch: 75%; font-weight: 800; font-size: 2.6rem; line-height: 1; margin-bottom: .6rem; }
+body[class] .privacy-principles h2 { font-size: 1.5rem; text-transform: uppercase; margin: 0 0 .5rem; }
+body[class] .privacy-principles { padding-top: clamp(3rem, 6vw, 4.5rem); }
+
+@media (max-width: 860px) {
+    body[class] :is(.legal-hero, .legal-layout, .legal-content) { grid-template-columns: 1fr; }
+    body[class] .legal-summary { position: static; }
+}
