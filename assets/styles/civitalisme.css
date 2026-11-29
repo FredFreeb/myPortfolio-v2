@@ -148,7 +148,11 @@ html:not([data-color-scheme="a11y"]) body[class] .cv-cta .button--ghost { backgr
 
 /* ---------- Schéma du circuit, façon dessin au feutre ---------- */
 .cv-sketch-wrap { margin: 0 0 2rem; padding: clamp(.5rem, 2vw, 1.5rem); background: #fffdf7; border: 1px solid var(--p-line); border-radius: 20px; overflow-x: auto; }
-.cv-sketch { display: block; width: 100%; min-width: 680px; height: auto; --ink: #1d2747; --blue: #1f4fd1; --gold: #f2bd00; --red: #d9412b; }
+.cv-sketch { display: block; width: 100%; min-width: 760px; height: auto; --ink: #1d2747; --blue: #1f4fd1; --gold: #f2bd00; --red: #d9412b; }
+.cv-sketch__zone { fill: #f3f6ff; stroke: var(--blue); stroke-width: 2.6; stroke-dasharray: 14 10; }
+.cv-sketch__zone--euro { fill: #f1efe9; stroke: #6b6b6b; }
+.cv-sketch__text .cv-sketch__zone-title { font-size: 34px; font-weight: 700; fill: var(--blue); letter-spacing: .04em; }
+.cv-sketch__euro { font-family: "Caveat", cursive; font-size: 96px; font-weight: 700; fill: #6b6b6b; text-anchor: middle; opacity: .55; }
 .cv-sketch__road { fill: none; stroke: #e9eefb; stroke-width: 68; }
 .cv-sketch__edge, .cv-sketch__exit { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
 .cv-sketch__lane { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-dasharray: 16 14; stroke-linecap: round; opacity: .55; }
@@ -176,7 +180,7 @@ html:not([data-color-scheme="a11y"]) body[class] .cv-cta .button--ghost { backgr
 .cv-sketch__coins { transform-box: view-box; transform-origin: 560px 380px; animation: cv-orbit 26s linear infinite; }
 .cv-sketch__coin--out { animation: cv-leak 5s ease-in infinite; }
 @keyframes cv-orbit { to { rotate: 360deg; } }
-@keyframes cv-leak { 0%, 55% { translate: 0 0; opacity: 0; } 60% { opacity: 1; } 100% { translate: 190px 0; opacity: 0; } }
+@keyframes cv-leak { 0%, 55% { translate: 0 0; opacity: 0; } 60% { opacity: 1; } 100% { translate: 300px 0; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cv-sketch__coins, .cv-sketch__coin--out { animation: none; } }
 
 .cv-how__steps { list-style: none; counter-reset: how; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 1.5rem; }
@@ -185,6 +189,12 @@ html:not([data-color-scheme="a11y"]) body[class] .cv-cta .button--ghost { backgr
 .cv-how__steps strong { color: var(--p-ink); }
 .cv-how__steps span { color: var(--p-muted); font-size: .93rem; line-height: 1.55; }
 
+.cv-shield { margin-top: 1.5rem; }
+.cv-shield__list { list-style: none; margin: .8rem 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .5rem 1.5rem; }
+.cv-shield__list li { padding-left: 1.6rem; position: relative; line-height: 1.5; color: var(--p-muted); }
+.cv-shield__list li::before { content: "✓"; position: absolute; left: 0; color: #1f8a4c; font-weight: 700; }
+.cv-shield__list li.is-out::before { content: "€"; color: #d9412b; }
+.cv-shield__list strong { color: var(--p-ink); }
 
 @media (max-width: 720px) {
     .cv-sketch-wrap::before { content: "← Faites glisser le schéma →"; position: sticky; left: 0; display: block; margin-bottom: .4rem; font-size: .8rem; color: var(--p-muted); }

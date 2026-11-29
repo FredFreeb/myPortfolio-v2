@@ -43,6 +43,17 @@
         </ol>
         <p class="cv-note"><strong>Le boost.</strong> {{ content.how.boost }}</p>
         <p class="cv-small cv-more">{{ content.how.note }}</p>
+        {% set shield = content.how.shield %}
+        <div class="cv-card cv-shield cv-block">
+            <h3>{{ shield.title }}</h3>
+            <p>{{ shield.lead }}</p>
+            <ul class="cv-shield__list">
+                {% for item in shield.items %}
+                    <li class="{{ loop.last ? 'is-out' }}"><strong>{{ item.title }}</strong> : {{ item.body }}</li>
+                {% endfor %}
+            </ul>
+            <p class="cv-small">{{ shield.note }}</p>
+        </div>
     </section>
 
     <section class="cv-section" id="montant">

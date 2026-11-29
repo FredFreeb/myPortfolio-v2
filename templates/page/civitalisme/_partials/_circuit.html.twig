@@ -1,12 +1,13 @@
 {#
-  Schéma « au feutre » du circuit de l'EuroE : l'Agence calcule, la BCE émet, les foyers
-  dépensent ; l'EuroE tourne entre entreprises agréées (le boost) et ne sort du circuit,
-  converti en euros, que pour les achats extérieurs (le taux de fuite = le coût réel).
+  Schéma « au feutre » : à gauche le circuit de l'EuroE (les aides, à part du marché), à droite
+  le marché en euros. L'EuroE tourne entre entreprises agréées (le boost) ; seule la part qu'une
+  entreprise doit payer hors circuit (l'essence du tracteur, une pièce importée) est convertie
+  par sa banque : c'est le taux de fuite, estimé à environ 8 %, et le coût réel.
 #}
 {% set cx = 560 %}{% set cy = 380 %}{% set r = 172 %}
-<svg class="cv-sketch" viewBox="0 0 1000 690" role="img" aria-labelledby="cv-sketch-title cv-sketch-desc">
+<svg class="cv-sketch" viewBox="0 0 1240 720" role="img" aria-labelledby="cv-sketch-title cv-sketch-desc">
     <title id="cv-sketch-title">Le circuit de l’EuroE</title>
-    <desc id="cv-sketch-desc">L’Agence calcule le droit, la BCE émet les EuroE, les foyers les reçoivent le 1er du mois et les dépensent chez des commerçants agréés. Les EuroE tournent ensuite entre commerçants, fournisseurs et producteurs agréés. Ils ne sortent du circuit, convertis en euros, que pour les achats extérieurs : c’est le taux de fuite, qui fait le coût réel. Au centre : 1 euro dépensé génère environ 2,30 euros de chiffre d’affaires, selon les hypothèses du rapport.</desc>
+    <desc id="cv-sketch-desc">Deux zones séparées. À gauche, le circuit de l’EuroE, où passent les aides : l’Agence calcule le droit, la BCE émet les EuroE, les foyers les reçoivent le 1er du mois et les dépensent chez des commerçants agréés ; les EuroE tournent ensuite entre commerçants, fournisseurs et producteurs agréés. Au centre : 1 EuroE dépensé par un foyer fait environ 2,50 EuroE de ventes en Europe, en quatre tours. À droite, le marché en euros. Une entreprise n’y passe que pour ce qu’elle ne peut pas payer en EuroE, comme l’essence d’un tracteur : sa banque convertit alors cette part en euros. C’est le taux de fuite, estimé à environ 8 % (6 à 11 %), qui fait le coût réel.</desc>
     <defs>
         <filter id="cv-feutre" x="-5%" y="-5%" width="110%" height="110%">
             <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
@@ -17,6 +18,9 @@
     </defs>
 
     <g filter="url(#cv-feutre)">
+        {# Les deux mondes : le circuit EuroE et le marché en euros #}
+        <rect class="cv-sketch__zone" x="10" y="10" width="990" height="700" rx="26"/>
+        <rect class="cv-sketch__zone cv-sketch__zone--euro" x="1036" y="214" width="194" height="332" rx="20"/>
         {# Le rond-point #}
         <circle class="cv-sketch__road" cx="{{ cx }}" cy="{{ cy }}" r="{{ r }}"/>
         <circle class="cv-sketch__edge" cx="{{ cx }}" cy="{{ cy }}" r="{{ r - 34 }}"/>
@@ -24,15 +28,15 @@
         <circle class="cv-sketch__lane" cx="{{ cx }}" cy="{{ cy }}" r="{{ r }}"/>
 
         {# La sortie du circuit, vers la droite #}
-        <path class="cv-sketch__exit" d="M{{ cx + r + 30 }},{{ cy - 32 }} L1000,{{ cy - 32 }} M{{ cx + r + 30 }},{{ cy + 32 }} L1000,{{ cy + 32 }}"/>
-        <path class="cv-sketch__lane" d="M{{ cx + r + 36 }},{{ cy }} L995,{{ cy }}"/>
+        <path class="cv-sketch__exit" d="M{{ cx + r + 30 }},{{ cy - 32 }} L1036,{{ cy - 32 }} M{{ cx + r + 30 }},{{ cy + 32 }} L1036,{{ cy + 32 }}"/>
+        <path class="cv-sketch__lane" d="M{{ cx + r + 36 }},{{ cy }} L1030,{{ cy }}"/>
 
         {# Le sens du circuit #}
         <path class="cv-sketch__flow" d="M395.5,329.7 A172,172 0 0 1 598.7,212.4" marker-end="url(#cv-head)"/>
         <path class="cv-sketch__flow" d="M685.8,262.7 A172,172 0 0 1 726.1,335.5" marker-end="url(#cv-head)"/>
         <path class="cv-sketch__flow" d="M726.1,424.5 A172,172 0 0 1 685.8,497.3" marker-end="url(#cv-head)"/>
         <path class="cv-sketch__flow" d="M598.7,547.6 A172,172 0 0 1 395.5,430.3" marker-end="url(#cv-head)"/>
-        <path class="cv-sketch__flow cv-sketch__flow--red" d="M{{ cx + r + 40 }},{{ cy }} L{{ cx + r + 150 }},{{ cy }}" marker-end="url(#cv-head-red)"/>
+        <path class="cv-sketch__flow cv-sketch__flow--red" d="M{{ cx + r + 40 }},{{ cy }} L{{ cx + r + 250 }},{{ cy }}" marker-end="url(#cv-head-red)"/>
 
         {# Amont : Agence, BCE, foyers #}
         <path class="cv-sketch__flow" d="M140,128 C146,150 136,168 140,186" marker-end="url(#cv-head)"/>
@@ -68,28 +72,39 @@
         {% endfor %}
     </g>
     <circle class="cv-sketch__coin cv-sketch__coin--out" cx="{{ cx + r + 50 }}" cy="{{ cy }}" r="11" aria-hidden="true"/>
+    <text x="1133" y="{{ cy + 8 }}" class="cv-sketch__euro" aria-hidden="true">€</text>
 
     {# Textes des panneaux #}
     <g class="cv-sketch__text">
         <text x="140" y="92" class="cv-sketch__big">L’AGENCE</text><text x="140" y="113">calcule le droit</text>
         <text x="140" y="222" class="cv-sketch__big">LA BCE</text><text x="140" y="243">émet les EuroE</text>
-        <text x="140" y="362" class="cv-sketch__big">LES FOYERS</text><text x="140" y="383">les reçoivent le 1er</text>
+        <text x="140" y="362" class="cv-sketch__big">LES FOYERS</text><text x="140" y="383">reçoivent les aides</text>
         <text x="230" y="482" class="cv-sketch__big">COMMERÇANTS</text><text x="230" y="503">agréés</text>
         <text x="805" y="148" class="cv-sketch__big">FOURNISSEURS</text><text x="805" y="169">payés en EuroE</text>
         <text x="805" y="620" class="cv-sketch__big">PRODUCTEURS</text><text x="805" y="641">et sous-traitants agréés</text>
-        <text x="892" y="292" class="cv-sketch__big cv-sketch__red">SORTIE</text><text x="892" y="313">conversion en euros</text>
+        <text x="892" y="292" class="cv-sketch__big cv-sketch__red">LA BANQUE</text><text x="892" y="313">convertit en euros</text>
         <text x="300" y="365" class="cv-sketch__note">dépensent</text>
     </g>
     <g class="cv-sketch__text cv-sketch__text--side">
-        <text x="845" y="452" class="cv-sketch__red cv-sketch__mid">taux de fuite</text>
-        <text x="845" y="480" class="cv-sketch__red">8 à 25 % = le coût réel</text>
+        <text x="884" y="452" class="cv-sketch__red cv-sketch__mid">taux de fuite ≈ 8 %</text>
+        <text x="884" y="480" class="cv-sketch__red">(estimé 6 à 11 %)</text>
+        <text x="884" y="506" class="cv-sketch__red">= le coût réel</text>
         <text x="40" y="580" class="cv-sketch__note cv-sketch__left">Fin du mois : le solde</text>
         <text x="40" y="604" class="cv-sketch__note cv-sketch__left">des foyers expire</text>
+        <text x="560" y="52" class="cv-sketch__zone-title">LE CIRCUIT EuroE</text>
+        <text x="560" y="80" class="cv-sketch__small">les aides, payées et dépensées en EuroE, à part du marché</text>
+        <text x="1133" y="258" class="cv-sketch__big">LE MARCHÉ</text>
+        <text x="1133" y="286" class="cv-sketch__big">EN EUROS</text>
+        <text x="1133" y="440">ce qui ne se</text>
+        <text x="1133" y="463">paie pas en EuroE :</text>
+        <text x="1133" y="490" class="cv-sketch__red">l’essence du tracteur,</text>
+        <text x="1133" y="514" class="cv-sketch__red">une pièce importée…</text>
     </g>
     <g class="cv-sketch__text cv-sketch__center">
         <text x="{{ cx }}" y="{{ cy - 30 }}" class="cv-sketch__boost">Le boost</text>
-        <text x="{{ cx }}" y="{{ cy + 14 }}" class="cv-sketch__mid">1 € ≈ 2,30 €</text>
-        <text x="{{ cx }}" y="{{ cy + 42 }}">de chiffre d’affaires</text>
-        <text x="{{ cx }}" y="{{ cy + 66 }}" class="cv-sketch__small">(hypothèse, 4 tours)</text>
+        <text x="{{ cx }}" y="{{ cy + 6 }}">1 EuroE dépensé</text>
+        <text x="{{ cx }}" y="{{ cy + 40 }}" class="cv-sketch__mid">≈ 2,50 EuroE</text>
+        <text x="{{ cx }}" y="{{ cy + 64 }}">de ventes en Europe</text>
+        <text x="{{ cx }}" y="{{ cy + 86 }}" class="cv-sketch__small">(4 tours, hypothèse)</text>
     </g>
 </svg>

@@ -20,8 +20,9 @@ final class CivitalismeContentProvider
  *
  * Circuit (décision du 29 novembre 2026) : les EuroE recirculent entre entreprises agréées ;
  * seule la part convertie en euros pour sortir du circuit (taux de fuite) coûte au budget.
- * Taux de fuite retenus : 8 / 15 / 25 % (hypothèses du rapport économique, non mesurées).
- * Boost : recirculation 75 % × (1 − 15 %) = 63,75 % par tour ; 4 tours ≈ 2,30 € de chiffre d'affaires par euro.
+ * Taux de fuite estimé : ≈ 8 % (6 à 11 %) = contenu en importations hors UE d’un panier essentiel produit en Europe
+ * (Insee Première n° 1756, données 2015 ; part hors UE des importations ≈ 45 à 55 %, douanes 2024).
+ * Boost : recirculation 75 % × (1 − 8 %) = 69 % par tour ; 4 tours ≈ 2,50 EuroE de ventes par EuroE versé.
      *
      * @return array<string, mixed>
      */
@@ -56,17 +57,30 @@ final class CivitalismeContentProvider
             'how' => [
                 'eyebrow' => 'Le fonctionnement',
                 'title'   => 'L’EuroE tourne dans l’économie avant d’en sortir',
-                'lead'    => 'Une fois dépensé, l’EuroE ne disparaît pas : le commerçant paie ses fournisseurs avec, qui paient à leur tour d’autres entreprises agréées. Il n’est converti en euros que lorsqu’un achat doit sortir du circuit.',
+                'lead'    => 'Les aides sont versées en EuroE, une monnaie à part du marché classique, qui reste en euros. Une fois dépensé, l’EuroE ne disparaît pas : le commerçant paie ses fournisseurs avec, qui paient à leur tour d’autres entreprises agréées. Il n’est converti en euros que pour ce qui ne peut pas se payer en EuroE.',
                 'steps' => [
                     ['title' => 'Calcul', 'body' => 'L’Agence européenne du Socle Vital compare les ressources du foyer au panier vital, avec les données que l’administration possède déjà.'],
                     ['title' => 'Émission', 'body' => 'La Banque centrale européenne émet les EuroE à partir de montants globaux. Votre banque les crédite sur votre compte CDC le 1er du mois.'],
                     ['title' => 'Dépense', 'body' => 'Vous payez par carte vos dépenses essentielles chez un commerçant agréé : loyer, courses, énergie, transport, santé, éducation, téléphone.'],
                     ['title' => 'Recirculation', 'body' => 'Le commerçant paie ses fournisseurs et sous-traitants agréés en EuroE, qui font de même. Le même EuroE fait plusieurs tours : c’est le « boost ».'],
-                    ['title' => 'Sortie', 'body' => 'Une entreprise ne convertit des EuroE en euros que pour ce qu’elle doit acheter hors du circuit, par exemple un produit importé. Cette conversion est le coût réel.'],
+                    ['title' => 'Sortie', 'body' => 'Un agriculteur paie ses semences et son matériel européens en EuroE, mais pas l’essence de son tracteur. Pour cette part seulement, sa banque convertit ses EuroE en euros. Ces conversions sont le coût réel.'],
                     ['title' => 'Fin du mois', 'body' => 'Le solde non dépensé des foyers expire, puis le droit est recalculé.'],
                 ],
-                'boost' => 'Le « boost » se calcule ainsi : si, à chaque tour, 75 % des EuroE reçus sont redépensés dans le circuit et que 15 % de ces dépenses en sortent, 1 € dépensé par un foyer produit environ 2,30 € de chiffre d’affaires en quatre tours (1 + 0,64 + 0,41 + 0,26).',
-                'note' => 'Ces taux sont des hypothèses du rapport économique, pas des mesures. Un chiffre d’affaires cumulé n’est pas de la richesse créée. Et les salaires, les impôts et les importations se paient en euros : si les entreprises doivent convertir pour les payer, la part qui sort du circuit sera plus élevée.',
+                'boost' => 'Si, à chaque tour, 75 % des EuroE reçus sont redépensés dans le circuit et que 8 % de ces dépenses en sortent, 1 EuroE dépensé par un foyer fait environ 2,50 EuroE de ventes dans des entreprises européennes en quatre tours (1 + 0,69 + 0,48 + 0,33).',
+                'note' => 'Taux de fuite estimé à partir des comptes nationaux : un panier essentiel produit en Europe contient environ 16 % d’importations indirectes (énergie, pièces, matières), dont la moitié environ vient de l’Union. Reste environ 8 % hors Union, entre 6 et 11 % selon les hypothèses (Insee, données 2015 ; douanes, 2024). C’est une estimation, pas une mesure sur le terrain. Les 75 % redépensés restent une hypothèse, et des ventes cumulées ne sont pas de la richesse créée. L’estimation suppose que salaires et impôts ne forcent pas de conversion : si les entreprises devaient convertir pour les payer, la fuite serait bien plus élevée.',
+                'shield' => [
+                    'title' => 'Un amortisseur face à l’inflation importée',
+                    'lead' => 'Quand le prix de l’essence monte, les dépenses essentielles payées en EuroE dépendent surtout de ce qui est produit en Europe :',
+                    'items' => [
+                        ['title' => 'Électricité', 'body' => 'produite en Europe, en France surtout nucléaire et renouvelable : payée en EuroE.'],
+                        ['title' => 'Voiture', 'body' => 'un modèle éligible fabriqué en Europe, comme ceux de Renault, Peugeot, Škoda ou BMW, et son entretien : payés en EuroE.'],
+                        ['title' => 'Assurance', 'body' => 'payée en EuroE, sauf si l’assureur est établi hors d’Europe.'],
+                        ['title' => 'Train et transports peu polluants', 'body' => 'payés en EuroE.'],
+                        ['title' => 'Alimentation', 'body' => 'produite en Europe : les pommes de terre oui, le café ou les bananes non.'],
+                        ['title' => 'Essence', 'body' => 'pas payable en EuroE. Quand un producteur en a besoin, sa banque convertit cette part seulement.'],
+                    ],
+                    'note' => 'Une hausse de l’essence ne pèse donc que sur la petite part importée des coûts des produits du circuit. Cela ne protège pas d’une hausse des prix due à la création de monnaie elle-même, qui reste à modéliser.',
+                ],
             ],
 
             'amount' => [
@@ -134,10 +148,10 @@ final class CivitalismeContentProvider
             'cost' => [
                 'eyebrow' => 'Le coût',
                 'title'   => 'Ce qui coûte vraiment : la part qui sort du circuit',
-                'lead'    => 'Premier ordre de grandeur pour la France, par an. Tout dépend du taux de fuite, qui n’a pas encore été mesuré.',
+                'lead'    => 'Premier ordre de grandeur pour la France, par an. Tout dépend du taux de fuite, estimé à partir des comptes nationaux mais jamais mesuré sur le terrain.',
                 'highlight' => [
                     ['value' => '≈ 230 Md€', 'label' => 'EuroE versés aux foyers', 'detail' => 'environ 8 % du PIB, dépensés dans le circuit'],
-                    ['value' => '≈ 35 Md€', 'label' => 'Coût réel estimé', 'detail' => 'conversions en euros si 15 % sortent du circuit ; 18 à 58 Md€ entre 8 et 25 %', 'accent' => true],
+                    ['value' => '≈ 18 Md€', 'label' => 'Coût réel estimé', 'detail' => 'conversions en euros avec un taux de fuite d’environ 8 % ; 14 à 25 Md€ entre 6 et 11 %', 'accent' => true],
                     ['value' => '≈ 120 Md€', 'label' => 'Aides remplacées', 'detail' => 'versées aujourd’hui en euros : chômage, minima, logement, famille'],
                 ],
                 'caveat' => 'Sur le papier, les aides remplacées dépassent le coût réel. Ce n’est pas un gain acquis : il suppose que les entreprises gardent et réutilisent les EuroE qu’elles reçoivent. Que deviennent ces EuroE accumulés, et faudra-t-il un jour les convertir ? Ce point reste à définir. Hors retraites et leur transition, handicap, aide aux entreprises et effets sur les prix.',
@@ -155,13 +169,14 @@ final class CivitalismeContentProvider
                     ['title' => 'Une seule règle', 'body' => 'Licenciement, reconversion ou séparation : le calcul s’ajuste le mois suivant.'],
                     ['title' => 'Travailler plus rapporte', 'body' => 'Dans la formule, un euro gagné en plus augmente toujours le total.'],
                     ['title' => 'Un boost pour l’économie européenne', 'body' => 'L’EuroE est dépensé et redépensé chez des entreprises agréées avant de sortir du circuit.'],
+                    ['title' => 'Moins exposé à l’inflation importée', 'body' => 'Les dépenses essentielles payées en EuroE reposent sur la production européenne, pas sur l’essence importée.'],
                 ],
                 'cons'    => [
                     ['title' => 'Des perdants possibles', 'body' => 'Certaines personnes seraient moins couvertes qu’aujourd’hui, notamment après un salaire élevé.'],
                     ['title' => 'Un gain au travail limité', 'body' => 'Garder 30 centimes sur un euro peut freiner la reprise d’heures. À modéliser.'],
                     ['title' => 'Des retraites à financer deux fois', 'body' => 'Pendant environ 25 ans, pensions actuelles et montée en charge du socle se cumulent.'],
                     ['title' => 'Un cadre contraignant', 'body' => 'L’expiration mensuelle complique les grosses dépenses, et la liste des commerces agréés créera des cas limites.'],
-                    ['title' => 'Un taux de fuite inconnu', 'body' => 'Tout le chiffrage en dépend. Salaires, impôts et importations se paient en euros, ce qui peut le faire monter.'],
+                    ['title' => 'Un taux de fuite estimé, pas mesuré', 'body' => 'Tout le chiffrage en dépend. L’estimation de 8 % suppose que salaires et impôts ne forcent pas de conversion en euros.'],
                     ['title' => 'Des EuroE qui s’accumulent', 'body' => 'Ce que les entreprises gardent en EuroE, et pour combien de temps, reste à définir. Une masse croissante de monnaie peut aussi peser sur les prix.'],
                 ],
             ],
@@ -172,11 +187,11 @@ final class CivitalismeContentProvider
                 'items'   => [
                     ['q' => 'Est-ce un revenu universel ?', 'a' => 'Non. Le montant dépend des ressources et de la composition du foyer, et il tombe à zéro au-delà d’un certain niveau de ressources.'],
                     ['q' => 'Qui calcule, qui crée la monnaie, qui verse ?', 'a' => 'L’Agence européenne du Socle Vital, à créer, calcule les droits. La Banque centrale européenne émet les EuroE à partir de montants globaux, sans choisir les bénéficiaires. Votre banque crédite votre compte, sans accéder au calcul ni aux données fiscales. Le commerçant agréé paie ses propres fournisseurs agréés en EuroE et ne les convertit en euros que pour ce qui doit être acheté hors du circuit.'],
-                    ['q' => 'Qui paie ?', 'a' => 'Le budget paie les conversions : chaque fois qu’une entreprise doit transformer des EuroE en euros pour un achat hors du circuit. En France, ce serait 18 à 58 Md€ par an pour un taux de fuite de 8 à 25 %, environ 35 Md€ à 15 %. En face, environ 120 Md€ d’aides versées aujourd’hui en euros seraient remplacées. Ce bilan repose sur des hypothèses non vérifiées, et le rôle prévu pour la BCE doit être validé juridiquement.'],
-                    ['q' => 'Qu’est-ce que le taux de fuite ?', 'a' => 'C’est la part des EuroE qui sort du circuit, parce qu’une entreprise doit les convertir en euros pour acheter quelque chose hors du circuit, comme un produit importé. Plus il est bas, plus l’EuroE fait de tours dans l’économie et moins le dispositif coûte. Il n’a jamais été mesuré : le rapport économique teste 8, 15 et 25 %.'],
+                    ['q' => 'Qui paie ?', 'a' => 'Le budget paie les conversions : chaque fois qu’une entreprise doit transformer des EuroE en euros pour un achat hors du circuit. En France, ce serait environ 18 Md€ par an pour un taux de fuite estimé à 8 %, entre 14 et 25 Md€ de 6 à 11 %. En face, environ 120 Md€ d’aides versées aujourd’hui en euros seraient remplacées. Ce bilan repose sur des hypothèses non vérifiées, et le rôle prévu pour la BCE doit être validé juridiquement.'],
+                    ['q' => 'Qu’est-ce que le taux de fuite ?', 'a' => 'C’est la part des EuroE convertie en euros, parce qu’une entreprise doit payer quelque chose qui ne se paie pas en EuroE, comme l’essence d’un tracteur ou une pièce fabriquée hors d’Europe. Plus il est bas, plus l’EuroE fait de tours dans l’économie et moins le dispositif coûte. D’après les comptes nationaux, environ 8 % de la valeur d’un panier essentiel produit en Europe vient d’importations hors Union (6 à 11 % selon les hypothèses). C’est une estimation : seule une expérimentation permettrait de le mesurer.'],
                     ['q' => 'Que deviennent ma retraite et les aides liées au handicap ?', 'a' => 'La retraite bascule progressivement pour les personnes nées à partir des années 1980, avec une épargne d’entreprise en complément ; les modalités restent à chiffrer. Les besoins liés au handicap font l’objet de compléments à part.'],
                     ['q' => 'Pourquoi l’argent expire-t-il à la fin du mois ?', 'a' => 'C’est un droit mensuel, pas une épargne. L’épargne reste en euros classiques. Une avance pour les grosses dépenses, comme une caution, est à l’étude.'],
-                    ['q' => 'Les prix ne vont-ils pas monter ?', 'a' => 'C’est une question ouverte. La demande porterait sur des biens essentiels, dont les loyers. Les effets sur les prix restent à modéliser.'],
+                    ['q' => 'Les prix ne vont-ils pas monter ?', 'a' => 'Face à l’inflation importée, comme une hausse de l’essence, l’EuroE amortit le choc : électricité, voiture européenne, assurance, train et alimentation européenne se paient en EuroE et dépendent peu des importations. En revanche, une demande supplémentaire sur les biens essentiels, dont les loyers, et la création de monnaie peuvent faire monter les prix. Ces effets restent à modéliser.'],
                     ['q' => 'Est-ce réalisable, et qui porte le projet ?', 'a' => 'Le Civitalisme est un projet personnel, porté par une seule personne, sans étiquette partisane. Le projet demanderait une base juridique européenne et l’accord d’États membres sur des compétences aujourd’hui largement nationales. Rien n’est acquis.'],
                 ],
             ],
@@ -189,8 +204,8 @@ final class CivitalismeContentProvider
                     ['term' => 'EuroE', 'def' => 'La monnaie du CDC, utilisable seulement chez les commerçants agréés.'],
                     ['term' => 'Panier vital', 'def' => '120 % du seuil de pauvreté national, ajusté à la taille du foyer.'],
                     ['term' => 'Franchise', 'def' => 'La part des ressources qui ne réduit pas le complément.'],
-                    ['term' => 'Taux de fuite', 'def' => 'La part des EuroE convertie en euros pour sortir du circuit. C’est elle qui coûte au budget.'],
-                    ['term' => 'Boost', 'def' => 'L’effet d’un EuroE redépensé plusieurs fois entre entreprises agréées.'],
+                    ['term' => 'Taux de fuite', 'def' => 'La part des EuroE convertie en euros pour payer ce qui ne se paie pas en EuroE. Estimée à environ 8 %. C’est elle qui coûte au budget.'],
+                    ['term' => 'Boost', 'def' => 'L’effet d’un EuroE redépensé plusieurs fois entre entreprises agréées : environ 2,50 EuroE de ventes pour 1 EuroE versé.'],
                 ],
             ],
 
@@ -295,12 +310,12 @@ final class CivitalismeContentProvider
             'cost' => [
                 'eyebrow' => 'Coût et risques',
                 'title'   => 'Premier chiffrage dans quatre pays',
-                'lead'    => 'En milliards d’euros par an. Le coût réel est la conversion des EuroE qui sortent du circuit ; il dépend d’un taux de fuite non mesuré. Aucun total pour l’Union n’est avancé à ce stade.',
+                'lead'    => 'En milliards d’euros par an. Le coût réel est la conversion des EuroE qui sortent du circuit ; il dépend d’un taux de fuite estimé à environ 8 %, jamais mesuré sur le terrain. Aucun total pour l’Union n’est avancé à ce stade.',
                 'rows' => $this->costRows(),
                 'tableNote' => $this->costNote(),
                 'method' => $this->costMethod(),
                 'risks' => [
-                    ['title' => 'Taux de fuite', 'body' => 'En France, 18 à 58 Md€ de conversions par an entre 8 et 25 %. Si salaires, impôts et importations doivent être payés en euros, la fuite peut dépasser ces hypothèses.'],
+                    ['title' => 'Taux de fuite', 'body' => 'En France, 14 à 25 Md€ de conversions par an entre 6 et 11 %. L’estimation repose sur des données de 2015 et suppose que salaires et impôts ne forcent pas de conversion : sinon, la fuite serait bien plus élevée.'],
                     ['title' => 'EuroE accumulés', 'body' => 'Les EuroE non convertis s’accumulent chez les entreprises. Leur durée de validité, leur plafond et leur éventuelle conversion future restent à définir ; c’est la condition du bilan affiché.'],
                     ['title' => 'Monnaie et prix', 'body' => 'Une monnaie qui circule entre entreprises augmente la masse monétaire : risque d’inflation, surtout sur le logement et l’énergie.'],
                     ['title' => 'Perdants du remplacement', 'body' => 'Sans lien avec l’ancien salaire, le socle couvre moins bien certains foyers que l’assurance chômage.'],
@@ -460,18 +475,18 @@ final class CivitalismeContentProvider
     /** @return list<array<string, string>> */
     private function costRows(): array
     {
-        // Conversions = EuroE émis × taux de fuite (8 / 15 / 25 %).
+        // Conversions = EuroE émis × taux de fuite (6 / 8 / 11 %). PIB implicite : FR 2 990, DE 4 590, CZ 348, BG 114 Md€.
         return [
-            ['name' => 'Allemagne', 'gross' => '≈ 335', 'grossPct' => '7,3 %', 'range' => '27 à 84', 'central' => '≈ 50', 'centralPct' => '1,1 %', 'replaced' => '≈ 160'],
-            ['name' => 'France', 'gross' => '≈ 230', 'grossPct' => '7,7 %', 'range' => '18 à 58', 'central' => '≈ 35', 'centralPct' => '1,2 %', 'replaced' => '≈ 120'],
-            ['name' => 'Tchéquie', 'gross' => '≈ 24', 'grossPct' => '6,9 %', 'range' => '1,9 à 6', 'central' => '≈ 3,6', 'centralPct' => '1,0 %', 'replaced' => '≈ 7'],
-            ['name' => 'Bulgarie', 'gross' => '≈ 8', 'grossPct' => '7,0 %', 'range' => '0,6 à 2', 'central' => '≈ 1,2', 'centralPct' => '1,1 %', 'replaced' => '≈ 1,3'],
+            ['name' => 'Allemagne', 'gross' => '≈ 335', 'grossPct' => '7,3 %', 'range' => '20 à 37', 'central' => '≈ 27', 'centralPct' => '0,6 %', 'replaced' => '≈ 160'],
+            ['name' => 'France', 'gross' => '≈ 230', 'grossPct' => '7,7 %', 'range' => '14 à 25', 'central' => '≈ 18', 'centralPct' => '0,6 %', 'replaced' => '≈ 120'],
+            ['name' => 'Tchéquie', 'gross' => '≈ 24', 'grossPct' => '6,9 %', 'range' => '1,4 à 2,6', 'central' => '≈ 1,9', 'centralPct' => '0,6 %', 'replaced' => '≈ 7'],
+            ['name' => 'Bulgarie', 'gross' => '≈ 8', 'grossPct' => '7,0 %', 'range' => '0,5 à 0,9', 'central' => '≈ 0,6', 'centralPct' => '0,6 %', 'replaced' => '≈ 1,3'],
         ];
     }
 
     private function costNote(): string
     {
-        return 'En milliards d’euros par an ; pourcentages du PIB 2025. EuroE émis : chiffrage du complément versé aux foyers. Conversions : EuroE émis × taux de fuite de 8 à 25 %, 15 % en hypothèse centrale. Aides remplacées : ordres de grandeur du document de travail pour la France ; pour les trois autres pays, prestations en espèces Eurostat (SESPROS 2024) de chômage, d’exclusion sociale et de famille, plus l’ensemble de l’aide au logement.';
+        return 'En milliards d’euros par an ; pourcentages du PIB 2025. EuroE émis : chiffrage du complément versé aux foyers. Conversions : EuroE émis × taux de fuite de 6 à 11 %, 8 % en estimation centrale, calculé sur des données françaises et appliqué aux quatre pays. Aides remplacées : ordres de grandeur du document de travail pour la France ; pour les trois autres pays, prestations en espèces Eurostat (SESPROS 2024) de chômage, d’exclusion sociale et de famille, plus l’ensemble de l’aide au logement.';
     }
 
     /** @return list<string> */
@@ -481,7 +496,7 @@ final class CivitalismeContentProvider
             'Nombre d’adultes × 60 % sous le seuil de sortie × complément moyen égal à 40 % du panier × 12 mois. Adultes : environ 52 millions en France ; Eurostat au 1er janvier 2025 pour les autres pays (69,6 M, 8,8 M et 5,3 M).',
             'Les 60 % et les 40 % sont des hypothèses, identiques dans les quatre pays. Il faut les données de revenus par décile pour les remplacer par des mesures.',
             'La taille des foyers n’est pas modélisée : chaque adulte est compté avec un panier entier et les enfants ne sont pas comptés.',
-            'Coût réel : seule la part des EuroE convertie en euros pèse sur le budget. Les taux de fuite de 8, 15 et 25 % viennent du rapport économique ; ce ne sont pas des mesures.',
+            'Coût réel : seule la part des EuroE convertie en euros pèse sur le budget. Taux de fuite : contenu en importations indirectes d’un panier essentiel produit en Europe (≈ 16 %, Insee Première n° 1756, données 2015), multiplié par la part des importations venant de hors de l’Union (45 à 55 %, douanes 2024). Résultat : ≈ 8 %, entre 6 et 11 % avec les incertitudes sur le panier et l’ancienneté des données. Les achats directs hors Union sont exclus, puisqu’ils ne se paient pas en EuroE.',
             'Le bilan suppose que les EuroE non convertis restent dans le circuit. S’ils devaient un jour être convertis, le coût se rapprocherait des EuroE émis.',
             'Non compris : retraites et transition entre générations, compléments handicap, aide aux entreprises, effets de comportement, effets sur les prix, retours de TVA et d’activité.',
         ];
