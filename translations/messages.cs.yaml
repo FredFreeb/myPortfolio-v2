@@ -10,20 +10,47 @@ nav:
   soon_notice: "%name% — překlad brzy k dispozici."
 
 home:
+  reel:
+    title: "Filmový pás"
+    hint: "Moje cesta, snímek po snímku. Posouvejte do stran."
+    cap:
+      role: "Výuční list promítače"
+      place: "AFOMAV"
+    calypso:
+      role: "Promítač"
+      place: "Le Calypso, Viry-Châtillon"
+    amazon:
+      role: "Pracovník logistiky"
+      place: "Amazon, Saran"
+    vendome:
+      role: "Zástupce vedoucího"
+      place: "Ciné Vendôme"
+    ina:
+      role: "Technický vedoucí kinosálů"
+      place: "Školení v INA"
+    afpa:
+      role: "Webový vývojář"
+      place: "AFPA a stáž v Blois"
+    adp:
+      role: "Payroll Specialist"
+      place: "ADP Praha, současná pozice"
   hero:
     eyebrow: "Digitální vývoj • společenská transformace"
-    title: "Vytvářím užitečné digitální nástroje a projekty, které přinášejí změnu."
-    lead: "Jako Symfony vývojář propojuji produkt, design a organizaci a tvořím aplikace na míru, které lze snadno spravovat a dlouhodobě rozvíjet."
+    title: "Webový vývojář · Symfony"
+    lead: "Tvořím weby na míru, snadno spravovatelné a stavěné tak, aby vydržely, pro živnostníky, malé organizace i vlastní projekty."
+    cta_works: "Zobrazit projekty"
     cta_contact: "Mluvit o projektu"
     cta_about: "Zobrazit mou kariéru"
     tagline: "Symfony • produkt • uživatelská zkušenost • dopad"
   works:
+    role: "Role"
+    tools: "Nástroje"
     eyebrow: "Vybrané projekty"
-    heading: "Od skutečné potřeby k fungujícímu produktu"
-    intro: "Firemní aplikace, redakční zážitky a osobní projekty: každá realizace spojuje samostatnost, přehlednost a trvalé základy."
+    heading: "Projekty"
+    intro: "Weby v provozu, spravované každý den, a výukové projekty."
     count_label: "publikovaných projektů"
     all_eyebrow: "Kolekce"
-    all_heading: "Všechny projekty"
+    all_heading: "Další práce"
     all_intro: "Úplný přehled aktuálně publikovaných prací."
     contact_prompt: "Máte konkrétní potřebu nebo nápad, kterému je třeba dát strukturu?"
     cta: "Požádat o spolupráci"
@@ -32,6 +59,7 @@ home:
     cta_code: "Kód"
     tools_label: "Nástroje:"
   civitalisme_section:
+    example: "měsíčně v navrhovaném modelu pro jednotlivce ve Francii s příjmy 1 700 €. Tento nárok dnes neexistuje."
     eyebrow: "Civitalisme"
     heading: "Dva vstupní body pro jeden projekt"
     cta: "Zobrazit stránku projektu"

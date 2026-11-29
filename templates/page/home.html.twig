@@ -1,11 +1,8 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Frédéric Fribel — Développeur Symfony & projets de transformation
-{% endblock %}
-{% block meta_description %}Portfolio de Frédéric Fribel : applications Symfony, produits numériques sur mesure et projet de transformation sociale Civitalisme.
-{% endblock %}
-{% block body_class %}theme-portfolio page-home
-{% endblock %}
+{% block title %}Frédéric Fribel — Développeur Symfony & projets de transformation{% endblock %}
+{% block meta_description %}Portfolio de Frédéric Fribel : de la cabine de projection au code. Applications Symfony, parcours et projet Civitalisme.{% endblock %}
+{% block body_class %}theme-portfolio page-home{% endblock %}
 
 {% block extra_head %}
     <script type="application/ld+json">{{ {
@@ -20,149 +17,126 @@
 {% endblock %}
 
 {% block body %}
-	<section class="hero hero--home hero--immersive hero--spotlight hero--fullbleed" data-controller="parallax" data-parallax-intensity-value="16">
-		<div class="hero-home__media" aria-hidden="true">
-			<video class="hero-home__video" data-parallax-target="layer" data-parallax-depth="-0.45" autoplay muted loop playsinline preload="none" poster="{{ asset('images/home/hero-future-hope-v1.jpg') }}">
-				<source media="(min-width: 769px)" src="{{ asset('images/home/task_01knf9nff8fyfvjmb71z2h54hk_task_01knf9nff8fyfvjmb71z2h54hk_genid_8733ee21-cc40-462b-8f2f-11c74b0a2f81_26_04_05_17_06_871926_videos_00000_351871939_source.mp4') }}" type="video/mp4">
-			</video>
-			<div class="hero-home__veil"></div>
-			<div class="hero-home__halo hero-home__halo--one" data-parallax-target="layer" data-parallax-depth="0.4"></div>
-			<div class="hero-home__halo hero-home__halo--two" data-parallax-target="layer" data-parallax-depth="0.75"></div>
-			<div class="hero-home__mesh"></div>
-		</div>
-
-		<div class="hero__copy">
-			<p class="eyebrow hero__eyebrow-band">{{ 'home.hero.eyebrow'|trans }}</p>
-			<h1 class="hero__title hero__title--glow">
-				{{ 'home.hero.title'|trans }}
-			</h1>
-			<p class="hero__lead">{{ 'home.hero.lead'|trans }}</p>
-
-			<div class="hero__actions">
-				<a class="button" href="{{ path('app_contact', {'_locale': app.request.locale}) }}">{{ 'home.hero.cta_contact'|trans }}</a>
-				<a class="button button--ghost" href="{{ path('app_about', {'_locale': app.request.locale}) }}">{{ 'home.hero.cta_about'|trans }}</a>
-			</div>
-
-			<p class="hero-home__line">{{ 'home.hero.tagline'|trans }}</p>
-		</div>
-	</section>
-
-	<section class="section section--panel section--panel-sun section--work-showcase">
-		<div class="section-heading section-heading--portfolio">
-			<div class="section-heading__copy">
-				<p class="eyebrow">{{ 'home.works.eyebrow'|trans }}</p>
-				<h2>{{ 'home.works.heading'|trans }}</h2>
-				<p class="section-intro">{{ 'home.works.intro'|trans }}</p>
-			</div>
-			<p class="portfolio-count"><strong>{{ publishedWorkCount }}</strong> {{ 'home.works.count_label'|trans }}</p>
-		</div>
-
-		<div class="work-grid work-grid--featured">
-			{% for work in featuredWorks %}
-				{% include 'page/_work_card.html.twig' with {work: work, variant: 'featured', index: loop.index} only %}
-			{% endfor %}
-		</div>
-
-		{% if otherWorks is not empty %}
-			<div class="portfolio-archive">
-				<div class="portfolio-archive__heading">
-					<div>
-						<p class="eyebrow">{{ 'home.works.all_eyebrow'|trans }}</p>
-						<h3>{{ 'home.works.all_heading'|trans }}</h3>
-					</div>
-					<p>{{ 'home.works.all_intro'|trans }}</p>
-				</div>
-
-				<div class="work-grid work-grid--archive">
-					{% for work in otherWorks %}
-						{% include 'page/_work_card.html.twig' with {work: work, variant: 'archive'} only %}
-					{% endfor %}
-				</div>
-			</div>
-		{% endif %}
-
-		<div class="portfolio-contact-row">
-			<p>{{ 'home.works.contact_prompt'|trans }}</p>
-			<a class="button" href="{{ path('app_contact', {'_locale': app.request.locale}) }}">{{ 'home.works.cta'|trans }}</a>
-		</div>
-	</section>
-
-	<section class="section section--panel section--panel-mint">
-		<div class="section-heading">
-			<div>
-				<p class="eyebrow">{{ 'home.civitalisme_section.eyebrow'|trans }}</p>
-				<h2>{{ 'home.civitalisme_section.heading'|trans }}</h2>
-			</div>
-			<a class="section-link" href="{{ path('app_civitalisme') }}">{{ 'home.civitalisme_section.cta'|trans }}</a>
-		</div>
-
-		<div class="civitalisme-feature surface-card">
-			<div class="civitalisme-feature__statement">
-				<p class="panel-label">{{ 'home.civitalisme_section.public_label'|trans }} + {{ 'home.civitalisme_section.institutional_label'|trans }}</p>
-				<h3>{{ 'home.civitalisme_section.feature_title'|trans }}</h3>
-				<p>{{ 'home.civitalisme_section.feature_desc'|trans }}</p>
-			</div>
-
-			<div class="civitalisme-feature__paths">
-			<article class="surface-card audience-card">
-				<p class="panel-label">{{ 'home.civitalisme_section.public_label'|trans }}</p>
-				<h3>{{ 'home.civitalisme_section.public_title'|trans }}</h3>
-				<p>{{ 'home.civitalisme_section.public_desc'|trans }}</p>
-
-				<a class="button" href="{{ path('app_civitalisme') }}">{{ 'home.civitalisme_section.public_cta'|trans }}</a>
-			</article>
-
-			<article class="surface-card audience-card">
-				<p class="panel-label">{{ 'home.civitalisme_section.institutional_label'|trans }}</p>
-				<h3>{{ 'home.civitalisme_section.institutional_title'|trans }}</h3>
-				<p>{{ 'home.civitalisme_section.institutional_desc'|trans }}</p>
-
-				<a class="button" href="{{ path('app_civitalisme_technical') }}">{{ 'home.civitalisme_section.institutional_cta'|trans }}</a>
-			</article>
-			</div>
-		</div>
-    </section>
-
-    {% if testimonials is not empty %}
-        <section class="section section--panel section--panel-sun">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">{{ 'home.testimonials.eyebrow'|trans }}</p>
-                    <h2>{{ 'home.testimonials.heading'|trans }}</h2>
+    {% set allWorks = featuredWorks|merge(otherWorks) %}
+    <section class="af-band af-hero" data-controller="hero" data-action="pointermove->hero#move pointerleave->hero#leave">
+        <canvas class="af-hero__canvas" data-hero-target="canvas" aria-hidden="true"></canvas>
+        <div class="af-hero__grain" aria-hidden="true"></div>
+        <div class="af-wrap af-hero__inner">
+            <p class="af-hero__role">{{ 'home.hero.title'|trans }}</p>
+            <h1 class="af-hero__title" aria-label="Frédéric Fribel">
+                {% set i = 0 %}
+                {% for word in ['Frédéric', 'Fribel'] %}
+                    <span class="af-hero__word" aria-hidden="true">{% for char in word|split('') %}<span class="af-hero__char" data-hero-target="char" style="--i: {{ i }}">{{ char }}</span>{% set i = i + 1 %}{% endfor %}</span>
+                {% endfor %}
+            </h1>
+            <div class="af-hero__foot">
+                <p class="af-hero__lead">{{ 'home.hero.lead'|trans }}</p>
+                <div class="af-actions">
+                    <a class="button" href="#projets">{{ 'home.hero.cta_works'|trans }}</a>
+                    <a class="button button--ghost" href="{{ path('app_contact', {'_locale': app.request.locale}) }}">{{ 'home.hero.cta_contact'|trans }}</a>
                 </div>
             </div>
-
-            <div class="card-grid card-grid--compact">
-                {% for testimonial in testimonials %}
-                    <article class="surface-card narrative-card">
-                        <p class="panel-label">{{ testimonial.companyName ?: ('home.testimonials.fallback'|trans) }}</p>
-                        <h3>{{ testimonial.authorName }}</h3>
-                        <p>"{{ testimonial.content }}"</p>
-                        {% if testimonial.authorRole %}
-                            <p class="stack-line">{{ testimonial.authorRole }}</p>
-                        {% endif %}
-                    </article>
-                {% endfor %}
-            </div>
-        </section>
-    {% endif %}
-
-	<section class="section section--cta section--panel section--panel-sky">
-		<div class="cta-band surface-card">
-			<div>
-				<p class="eyebrow">{{ 'home.cta.eyebrow'|trans }}</p>
-				<h2>{{ 'home.cta.heading'|trans }}</h2>
-				<p>{{ 'home.cta.body'|trans }}</p>
-			</div>
-
-                <div class="cta-band__actions">
-                    <a class="button" href="{{ path('app_contact', {'_locale': app.request.locale}) }}">{{ 'home.cta.cta_write'|trans }}</a>
-                    {% for link in contactLinks %}
-                        {% if link.url %}
-                            <a class="button button--ghost" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
-                        {% endif %}
+        </div>
+        {% if allWorks is not empty %}
+            <div class="af-marquee" aria-hidden="true">
+                <div class="af-marquee__track">
+                    {% for pass in 1..2 %}
+                        {% for work in allWorks %}<span class="{{ work.isFeatured ? 'is-featured' }}">{{ work.title }}</span>{% endfor %}
                     {% endfor %}
                 </div>
             </div>
+        {% endif %}
+    </section>
+
+    <section class="af-works" id="projets" aria-labelledby="works-title">
+        <div class="af-wrap af-title" data-reveal>
+            <h2 id="works-title">{{ 'home.works.heading'|trans }} <sup>{{ publishedWorkCount }}</sup></h2>
+            <p>{{ 'home.works.intro'|trans }}</p>
+        </div>
+
+        <div class="af-wrap af-featured">
+            {% for work in featuredWorks %}
+                {% include 'page/_work_card.html.twig' with {work: work, variant: 'feature', index: loop.index, tone: cycle(['red', 'blue', 'gold'], loop.index0)} only %}
+            {% endfor %}
+        </div>
+
+        {% if otherWorks is not empty %}
+            <div class="af-wrap af-more">
+                <h3 class="af-more__title" data-reveal>{{ 'home.works.all_heading'|trans }}</h3>
+                <div class="af-grid">
+                    {% for work in otherWorks %}
+                        {% include 'page/_work_card.html.twig' with {work: work, variant: 'tile', tone: cycle(['gold', 'red', 'blue'], loop.index0)} only %}
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="af-band af-reel" aria-labelledby="reel-title">
+        <div class="af-wrap af-reel__head" data-reveal>
+            <h2 id="reel-title">{{ 'home.reel.title'|trans }}</h2>
+            <p>{{ 'home.reel.hint'|trans }}</p>
+        </div>
+        <ol class="af-strip" tabindex="0" aria-labelledby="reel-title" data-reveal>
+            {% for frame in [
+                {key: 'cap', years: '2006–07'},
+                {key: 'calypso', years: '2007–10'},
+                {key: 'amazon', years: '2011–12'},
+                {key: 'vendome', years: '2012–22'},
+                {key: 'ina', years: '2015'},
+                {key: 'afpa', years: '2023'},
+                {key: 'adp', years: '2024 →'}
+            ] %}
+                <li class="af-frame" style="--n: {{ loop.index0 }}">
+                    <strong>{{ frame.years }}</strong>
+                    <h3>{{ ('home.reel.' ~ frame.key ~ '.role')|trans }}</h3>
+                    <p>{{ ('home.reel.' ~ frame.key ~ '.place')|trans }}</p>
+                </li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    <section class="af-band af-civi" aria-labelledby="civi-title">
+        <div class="af-wrap af-civi__grid" data-reveal>
+            <figure class="af-civi__number">
+                <strong>554&nbsp;€</strong>
+                <figcaption>{{ 'home.civitalisme_section.example'|trans }}</figcaption>
+            </figure>
+            <div>
+                <h2 id="civi-title">{{ 'home.civitalisme_section.feature_title'|trans }}</h2>
+                <p>{{ 'home.civitalisme_section.feature_desc'|trans }}</p>
+                <ul class="af-doors">
+                    <li><a href="{{ path('app_civitalisme') }}"><strong>{{ 'home.civitalisme_section.public_title'|trans }}</strong><span>{{ 'home.civitalisme_section.public_desc'|trans }}</span></a></li>
+                    <li><a href="{{ path('app_civitalisme_technical') }}"><strong>{{ 'home.civitalisme_section.institutional_title'|trans }}</strong><span>{{ 'home.civitalisme_section.institutional_desc'|trans }}</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    {% if testimonials is not empty %}
+        <section class="af-wrap af-quotes" aria-labelledby="quotes-title" data-reveal>
+            <h2 id="quotes-title">{{ 'home.testimonials.heading'|trans }}</h2>
+            {% for testimonial in testimonials %}
+                <figure>
+                    <blockquote>« {{ testimonial.content }} »</blockquote>
+                    <figcaption>{{ testimonial.authorName }}{% if testimonial.companyName %} · {{ testimonial.companyName }}{% endif %}</figcaption>
+                </figure>
+            {% endfor %}
         </section>
+    {% endif %}
+
+    <section class="af-band af-end">
+        <div class="af-wrap" data-reveal>
+            <h2>{{ 'home.cta.heading'|trans }}</h2>
+            <p>{{ 'home.cta.body'|trans }}</p>
+            <div class="af-actions">
+                <a class="button" href="{{ path('app_contact', {'_locale': app.request.locale}) }}">{{ 'home.cta.cta_write'|trans }}</a>
+                {% for link in contactLinks %}
+                    {% if link.url %}
+                        <a class="button button--ghost" href="{{ link.url }}" target="_blank" rel="noreferrer">{{ link.label }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
 {% endblock %}

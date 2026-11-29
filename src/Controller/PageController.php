@@ -65,7 +65,6 @@ class PageController extends AbstractController
         if ([] === $featuredWorks) {
             $featuredWorks = $publishedWorks;
         }
-        $featuredWorks = array_slice($featuredWorks, 0, 2);
 
         $featuredIds = array_map(
             static fn (Work $work): ?int => $work->getId(),
@@ -194,7 +193,7 @@ class PageController extends AbstractController
                 // L'e-mail n'est pas critique — le message est déjà en base
             }
 
-            $this->addFlash('success', 'Merci, votre message a bien été reçu. Nous vous répondrons dans les meilleurs délais.');
+            $this->addFlash('success', 'Merci, votre message a bien été reçu. Je vous répondrai dans les meilleurs délais.');
             return $this->redirectToRoute('app_civitalisme_technical', ['_fragment' => 'contact-institutionnel']);
         }
 

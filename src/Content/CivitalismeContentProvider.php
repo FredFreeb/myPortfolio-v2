@@ -151,7 +151,7 @@ final class CivitalismeContentProvider
                     ['q' => 'Que deviennent ma retraite et les aides liées au handicap ?', 'a' => 'La retraite bascule progressivement pour les personnes nées à partir des années 1980, avec une épargne d’entreprise en complément ; les modalités restent à chiffrer. Les besoins liés au handicap font l’objet de compléments à part.'],
                     ['q' => 'Pourquoi l’argent expire-t-il à la fin du mois ?', 'a' => 'C’est un droit mensuel, pas une épargne. L’épargne reste en euros classiques. Une avance pour les grosses dépenses, comme une caution, est à l’étude.'],
                     ['q' => 'Les prix ne vont-ils pas monter ?', 'a' => 'C’est une question ouverte. La demande porterait sur des biens essentiels, dont les loyers. Les effets sur les prix restent à modéliser.'],
-                    ['q' => 'Est-ce réalisable, et qui porte le projet ?', 'a' => 'Le Civitalisme est un think tank indépendant, sans étiquette partisane. Le projet demanderait une base juridique européenne et l’accord d’États membres sur des compétences aujourd’hui largement nationales. Rien n’est acquis.'],
+                    ['q' => 'Est-ce réalisable, et qui porte le projet ?', 'a' => 'Le Civitalisme est un projet personnel, porté par une seule personne, sans étiquette partisane. Le projet demanderait une base juridique européenne et l’accord d’États membres sur des compétences aujourd’hui largement nationales. Rien n’est acquis.'],
                 ],
             ],
 

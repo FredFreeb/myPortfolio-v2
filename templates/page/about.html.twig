@@ -8,7 +8,7 @@
     <section class="hero hero--inner hero--about">
         <div class="hero__copy">
             <p class="eyebrow">{{ 'about.hero.eyebrow'|trans }}</p>
-            <h1 class="hero__title hero__title--medium hero__title--heartbeat" data-controller="pretext" data-pretext-line-height-value="62">
+            <h1 class="hero__title hero__title--medium hero__title--heartbeat">
                 {{ 'about.hero.title'|trans }}
             </h1>
             <p class="hero__lead">{{ 'about.hero.lead'|trans }}</p>
@@ -67,7 +67,7 @@
                             <span>{{ item.status }}</span>
                         </div>
                     </div>
-                    <h3 class="experience-card__title" data-controller="pretext" data-pretext-line-height-value="42">{{ item.companyName }}</h3>
+                    <h3 class="experience-card__title">{{ item.companyName }}</h3>
                     <p class="experience-card__role">{{ item.role }}</p>
                     <p class="experience-card__period">{{ item.period }}</p>
                     <p>{{ item.summary }}</p>
@@ -201,7 +201,7 @@
                     </div>
                     <div class="network-card__copy">
                         <p class="panel-label">{{ item.kicker }}</p>
-                        <h3 data-controller="pretext" data-pretext-line-height-value="38">{{ item.title }}</h3>
+                        <h3>{{ item.title }}</h3>
                         {% if item.subtitle %}
                             <p class="stack-line">{{ item.subtitle }}</p>
                         {% endif %}

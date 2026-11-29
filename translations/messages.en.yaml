@@ -10,20 +10,47 @@ nav:
   soon_notice: "%name% — translation coming soon."
 
 home:
+  reel:
+    title: "The reel"
+    hint: "My path, frame by frame. Scroll sideways."
+    cap:
+      role: "Projectionist certificate"
+      place: "AFOMAV"
+    calypso:
+      role: "Projectionist"
+      place: "Le Calypso, Viry-Châtillon"
+    amazon:
+      role: "Logistics operator"
+      place: "Amazon, Saran"
+    vendome:
+      role: "Deputy manager"
+      place: "Ciné Vendôme"
+    ina:
+      role: "Cinema technical manager"
+      place: "Training at INA"
+    afpa:
+      role: "Web developer"
+      place: "AFPA, then internship in Blois"
+    adp:
+      role: "Payroll Specialist"
+      place: "ADP Prague, current position"
   hero:
     eyebrow: "Digital development • social transformation"
-    title: "I build useful digital tools and projects that create change."
-    lead: "As a Symfony developer, I connect product, design and organisation to create custom applications that are editable and built to last."
+    title: "Web developer · Symfony"
+    lead: "I build custom websites that are easy to manage and made to last, for freelancers, small organisations and my own projects."
+    cta_works: "See the projects"
     cta_contact: "Talk about a project"
     cta_about: "See my background"
     tagline: "Symfony • product • user experience • impact"
   works:
+    role: "Role"
+    tools: "Tools"
     eyebrow: "Featured projects"
-    heading: "From a real need to a live product"
-    intro: "Business applications, editorial experiences and personal projects: every build combines autonomy, clarity and durable foundations."
+    heading: "Projects"
+    intro: "Live websites managed day to day, and learning projects."
     count_label: "published projects"
     all_eyebrow: "Collection"
-    all_heading: "All projects"
+    all_heading: "Other work"
     all_intro: "A complete view of the work currently published."
     contact_prompt: "Have a concrete need or an idea to shape?"
     cta: "Request a collaboration"
@@ -32,6 +59,7 @@ home:
     cta_code: "Code"
     tools_label: "Tools:"
   civitalisme_section:
+    example: "per month in the proposed model, for a single person in France with €1,700 of resources. This entitlement does not exist today."
     eyebrow: "Civitalisme"
     heading: "Two entry points for the same project"
     cta: "See the project page"

@@ -10,20 +10,47 @@ nav:
   soon_notice: "%name% — traduction bientôt disponible."
 
 home:
+  reel:
+    title: "La bobine"
+    hint: "Mon parcours, image par image. Faites défiler."
+    cap:
+      role: "CAP Projectionniste"
+      place: "AFOMAV"
+    calypso:
+      role: "Projectionniste"
+      place: "Le Calypso, Viry-Châtillon"
+    amazon:
+      role: "Agent logistique"
+      place: "Amazon, Saran"
+    vendome:
+      role: "Adjoint de direction"
+      place: "Ciné Vendôme"
+    ina:
+      role: "Responsable technique de salles"
+      place: "Formation à l’INA"
+    afpa:
+      role: "Développeur web"
+      place: "AFPA, puis stage à Blois"
+    adp:
+      role: "Payroll Specialist"
+      place: "ADP Prague, toujours en poste"
   hero:
     eyebrow: "Développement numérique • transformation sociale"
-    title: "Je construis des outils numériques utiles et des projets qui transforment."
-    lead: "Développeur Symfony, je relie produit, design et organisation pour créer des applications sur mesure, administrables et faites pour durer."
+    title: "Développeur web · Symfony"
+    lead: "Je conçois des sites sur mesure, simples à administrer et faits pour durer, pour des indépendants, des petites structures et mes propres projets."
+    cta_works: "Voir les projets"
     cta_contact: "Parler d'un projet"
     cta_about: "Voir mon parcours"
     tagline: "Symfony • produit • expérience utilisateur • impact"
   works:
+    role: "Rôle"
+    tools: "Outils"
     eyebrow: "Projets à la une"
-    heading: "Du besoin réel au produit en ligne"
-    intro: "Applications métier, expériences éditoriales et projets personnels : chaque réalisation associe autonomie, clarté et construction durable."
+    heading: "Projets"
+    intro: "Des sites en ligne, administrés au quotidien, et des projets d’apprentissage."
     count_label: "projets publiés"
     all_eyebrow: "Collection"
-    all_heading: "Tous les projets"
+    all_heading: "Autres réalisations"
     all_intro: "Une vue complète des réalisations actuellement publiées."
     contact_prompt: "Vous avez un besoin concret ou une idée à structurer ?"
     cta: "Demander une collaboration"
@@ -32,6 +59,7 @@ home:
     cta_code: "Code"
     tools_label: "Outils :"
   civitalisme_section:
+    example: "par mois dans le modèle proposé, pour une personne seule en France avec 1 700 € de ressources. Ce droit n’existe pas aujourd’hui."
     eyebrow: "Civitalisme"
     heading: "Un projet de société, en deux niveaux de lecture"
     cta: "Voir la page projet"

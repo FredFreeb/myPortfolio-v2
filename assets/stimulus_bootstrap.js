@@ -19,6 +19,8 @@ const registerOptionalController = async (name, loader) => {
     }
 };
 
+void registerOptionalController('hero',          () => import('./controllers/hero_controller.js'));
+void registerOptionalController('reveal',        () => import('./controllers/reveal_controller.js'));
 void registerOptionalController('pretext',       () => import('./controllers/pretext_controller.js'));
 void registerOptionalController('lang-switcher', () => import('./controllers/lang_switcher_controller.js'));
 void registerOptionalController('color-scheme',  () => import('./controllers/color_scheme_controller.js'));

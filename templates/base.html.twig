@@ -32,10 +32,15 @@
     <meta name="twitter:image" content="{{ block('og_image') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
+    {% set _civitalisme = 'theme-civitalisme' in block('body_class') %}
+    {% if _civitalisme %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap">
+    {% else %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+    {% endif %}
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('styles/premium.css') }}">
+    <link rel="stylesheet" href="{{ asset(_civitalisme ? 'styles/civitalisme-theme.css' : 'styles/affiche.css') }}">
     {% block extra_head %}{% endblock %}
     {{ importmap('app') }}
     {# ── Analytics — GoatCounter (RGPD-compliant, sans cookie, open source) ── #}
@@ -61,7 +66,7 @@
             {% endfor %}
         {% endfor %}
 
-        <main class="page-main" id="main-content">
+        <main class="page-main" id="main-content"{% if not _civitalisme %} data-controller="reveal"{% endif %}>
             {% block body %}{% endblock %}
         </main>
 

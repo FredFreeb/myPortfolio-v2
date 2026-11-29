@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Couche graphique « premium » — chargée après app.css.
-   Retirer son <link> dans base.html.twig rend l'ancien habillage du site
-   (la page Civitalisme garde sa propre feuille, civitalisme.css).
+   Habillage des pages Civitalisme — chargé après app.css, à la place
+   d'affiche.css (qui habille le portfolio). Les contenus des pages sont
+   stylés par civitalisme.css.
    Le mode accessibilité (data-color-scheme="a11y") conserve ses couleurs.
    ========================================================================== */
 
@@ -106,3 +106,22 @@ html:not([data-color-scheme="a11y"]) body[class] .button, html:not([data-color-s
 
 /* ---------- Tableaux du cadre institutionnel ---------- */
 html:not([data-color-scheme="a11y"]) body[class] .inst-table-wrapper .inst-table :is(tbody, tbody tr, tbody td) { background: var(--p-surface); color: var(--p-ink); border-color: var(--p-line); }
+
+/* ==========================================================================
+   Identité Civitalisme : ton institutionnel, titres en serif, bleu européen
+   ========================================================================== */
+body[class].theme-civitalisme { --font-display: "Source Serif 4", Georgia, "Times New Roman", serif; }
+body[class].theme-civitalisme :is(h1, h2, h3) { font-weight: 600; letter-spacing: -0.015em; }
+body[class].theme-civitalisme .cv-hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); letter-spacing: -0.025em; line-height: 1.05; }
+body[class].theme-civitalisme .cv-hero { position: relative; }
+body[class].theme-civitalisme .cv-hero h1::after { content: ""; display: block; width: 4rem; height: 4px; margin: 1.6rem auto 0; background: var(--p-highlight); }
+body[class].theme-civitalisme .brand__text strong { font-family: var(--font-display); }
+body[class].theme-civitalisme .cv-numbered > li::before { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; color: var(--p-highlight); }
+html:not([data-color-scheme="a11y"]) body[class].theme-civitalisme .cv-numbered > li::before { color: var(--p-accent); }
+body[class].theme-civitalisme .cv .cv-figure, body[class].theme-civitalisme .cv-totals strong, body[class].theme-civitalisme .cv-household strong { font-family: var(--font-display); font-weight: 600; }
+html:not([data-color-scheme="a11y"]) body[class].theme-civitalisme .cv .cv-formula { font-family: var(--font-display); font-weight: 500; border-bottom: 4px solid var(--p-highlight); }
+html:not([data-color-scheme="a11y"]) body[class].theme-civitalisme .cv-cta { border-top: 4px solid var(--p-highlight); }
+
+/* Le simulateur garde son fond clair, y compris en mode sombre (ses styles sont conçus pour le clair) */
+html:not([data-color-scheme="a11y"]) body[class] #simulateur-svg { --p-bg:#f6f7fa; --p-surface:#ffffff; --p-ink:#0c1a3a; --p-muted:#4a5775; --p-line:rgba(12,26,58,.11); --p-accent:#0b3aa0; --bg:var(--p-bg); --surface:var(--p-surface); --surface-strong:var(--p-surface); --line:var(--p-line); --text:var(--p-ink); --muted:var(--p-muted); --forest:var(--p-accent); background: var(--p-bg); color: var(--p-ink); border-radius: 20px; padding-inline: clamp(1rem, 3vw, 2rem); padding-bottom: 2rem; }
+html:not([data-color-scheme="a11y"]) body[class] #simulateur-svg :is(h2, h3) { color: var(--p-ink); }
