@@ -527,9 +527,9 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                             <div class="ped-node-icon">📐</div>
                             <div class="ped-node-title c-navy">Paramètres appliqués</div>
                             <div class="ped-points">
-                                <div class="ped-point"><div class="ped-dot bg-navy">1</div><span><strong>LW₀ = 1 650 € calibré Eurostat 2024</strong> — panier vital de référence UE</span></div>
-                                <div class="ped-point"><div class="ped-dot bg-navy">2</div><span>Coefficient <strong>Zone × HICP × Eq</strong> — ajustement géographique et familial</span></div>
-                                <div class="ped-point"><div class="ped-dot bg-navy">3</div><span><strong>Franchise 300 €/actif</strong> et <strong>taux de retrait τ = 0,70</strong></span></div>
+                                <div class="ped-point"><div class="ped-dot bg-navy">1</div><span><strong>Panier = 120 % du seuil de pauvreté national</strong>, indexé sur les salaires</span></div>
+                                <div class="ped-point"><div class="ped-dot bg-navy">2</div><span>Échelle du foyer <strong>1 / 0,5 / 0,3</strong></span></div>
+                                <div class="ped-point"><div class="ped-dot bg-navy">3</div><span><strong>Franchise de 20 % du panier</strong> et <strong>taux de retrait de 70 %</strong></span></div>
                                 <div class="ped-point"><div class="ped-dot bg-navy">4</div><span>Masse totale d'EuroE en circulation (plafond macro voté)</span></div>
                             </div>
                         </div>
@@ -557,9 +557,9 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                         <div class="ped-node bg-white b-gold" style="flex:2;border:2px solid #ffcc00">
                             <div class="ped-node-title c-navy" style="margin-bottom:.4rem">🧮 Formule SVG</div>
                             <div class="ped-formula" style="margin-top:0;border:none;padding:.5rem .75rem;border-radius:8px">
-                                <div class="ped-formula-eq">SVG = max{0 ; LW₀ × Eq × Zone × HICP − [Pension + 0,70 × max(0 ; Revenu − 300×n)]}</div>
+                                <div class="ped-formula-eq">SVG = max{0 ; Panier × Eq − 0,70 × max(0 ; Ressources − Franchise)}</div>
                             </div>
-                            <div class="ped-node-sub c-grey" style="margin-top:.4rem">Résultat positif → crédité en EuroE sur le CDC. Résultat nul ou négatif → rien versé. France : ~1 350 €/mois pour une personne seule sans revenus.</div>
+                            <div class="ped-node-sub c-grey" style="margin-top:.4rem">Résultat positif → crédité en EuroE sur le CDC. Résultat nul ou négatif → rien versé. France : environ 1 530 €/mois pour une personne seule sans ressources.</div>
                         </div>
                     </div>
                 </div>
@@ -690,7 +690,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
             <p class="eyebrow">Simulateur interactif</p>
             <h2>Calculez votre SVG en temps réel</h2>
             <p class="inst-section__lead">
-                Ajustez la composition de votre foyer, la zone géographique et vos revenus.
+                Choisissez un pays, la composition du foyer et ses ressources.
                 Le montant se recalcule instantanément selon la formule officielle.
             </p>
         </header>
@@ -721,62 +721,28 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                 </div>
 
                 <div class="sim-group">
-                    <label class="sim-label" for="sim-zone">Zone géographique</label>
-                    <select id="sim-zone" class="sim-select"
-                            data-svg-simulator-target="zone"
+                    <label class="sim-label" for="sim-country">Pays</label>
+                    <select id="sim-country" class="sim-select"
+                            data-svg-simulator-target="country"
                             data-action="change->svg-simulator#compute">
-                        <option value="expensive">Zone chère (Paris, Munich, Amsterdam…) +15 %</option>
-                        <option value="median" selected>Zone médiane</option>
-                        <option value="cheap">Zone basse (régions rurales, Europe centrale) −10 %</option>
-                    </select>
-                </div>
-
-                <div class="sim-group">
-                    <label class="sim-label" for="sim-year">Année de référence</label>
-                    <select id="sim-year" class="sim-select"
-                            data-svg-simulator-target="year"
-                            data-action="change->svg-simulator#compute">
-                        <option value="2026" selected>2026 (base)</option>
-                        <option value="2027">2027 (+2,1 %)</option>
-                        <option value="2028">2028 (+4,2 %)</option>
-                        <option value="2029">2029 (+6,4 %)</option>
-                        <option value="2030">2030 (+8,6 %)</option>
+                        <option value="de">Allemagne</option>
+                        <option value="fr" selected>France</option>
+                        <option value="cz">Tchéquie</option>
+                        <option value="bg">Bulgarie</option>
                     </select>
                 </div>
 
                 <hr class="sim-divider">
 
                 <div class="sim-group">
-                    <label class="sim-label" for="sim-pension">Pensions du foyer (€/mois)</label>
-                    <p class="sim-hint">Retraites et pensions actuelles — elles sont préservées et simplement déduites.</p>
-                    <input id="sim-pension" type="range" min="0" max="3000" step="50" value="0"
+                    <label class="sim-label" for="sim-income">Ressources du foyer (€/mois)</label>
+                    <p class="sim-hint">Hors prestations remplacées par le SVG. Le traitement des pensions des générations non concernées reste à préciser.</p>
+                    <input id="sim-income" type="range" min="0" max="6000" step="50" value="0"
                            class="sim-range"
-                           data-svg-simulator-target="pension"
+                           data-svg-simulator-target="income"
                            data-action="input->svg-simulator#compute">
-                    <output class="sim-range-value" for="sim-pension"
-                            data-svg-simulator-target="pensionOutput">0 €</output>
-                </div>
-
-                <div class="sim-group">
-                    <label class="sim-label" for="sim-active-income">Revenus d'activité du foyer (€/mois)</label>
-                    <p class="sim-hint">Salaires nets. Franchise de 300 €/actif non déduite.</p>
-                    <input id="sim-active-income" type="range" min="0" max="4000" step="50" value="0"
-                           class="sim-range"
-                           data-svg-simulator-target="activeIncome"
-                           data-action="input->svg-simulator#compute">
-                    <output class="sim-range-value" for="sim-active-income"
-                            data-svg-simulator-target="activeIncomeOutput">0 €</output>
-                </div>
-
-                <div class="sim-group">
-                    <label class="sim-label" for="sim-active-workers">Nombre d'actifs dans le foyer</label>
-                    <div class="sim-stepper">
-                        <button type="button" onclick="this.nextElementSibling.stepDown(); this.nextElementSibling.dispatchEvent(new Event('input', {bubbles:true}))">−</button>
-                        <input id="sim-active-workers" type="number" min="0" max="4" value="0"
-                               data-svg-simulator-target="activeWorkers"
-                               data-action="input->svg-simulator#compute">
-                        <button type="button" onclick="this.previousElementSibling.stepUp(); this.previousElementSibling.dispatchEvent(new Event('input', {bubbles:true}))">+</button>
-                    </div>
+                    <output class="sim-range-value" for="sim-income"
+                            data-svg-simulator-target="incomeOutput">0 €</output>
                 </div>
             </div>
 
@@ -784,18 +750,17 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
             <div class="sim-result-panel">
                 <div class="sim-result">
                     <p class="sim-result__label">SVG mensuel estimé</p>
-                    <p class="sim-result__amount" data-svg-simulator-target="result">1 650 €</p>
+                    <p class="sim-result__amount" data-svg-simulator-target="result">1 530 €</p>
                     <p class="sim-result__unit">EuroE / mois</p>
                     <div class="sim-result__total-row">
                         <span>Revenu total du foyer</span>
-                        <strong data-svg-simulator-target="totalResult">1 650 €</strong>
+                        <strong data-svg-simulator-target="totalResult">1 530 €</strong>
                     </div>
                 </div>
 
                 <div class="sim-bar-legend">
                     <span class="sim-bar-legend__item sim-bar-legend__item--svg">SVG (EuroE)</span>
-                    <span class="sim-bar-legend__item sim-bar-legend__item--franch">Franchise travail</span>
-                    <span class="sim-bar-legend__item sim-bar-legend__item--work">Revenu actif net</span>
+                    <span class="sim-bar-legend__item sim-bar-legend__item--work">Ressources</span>
                 </div>
                 <div class="sim-bar-wrapper" aria-hidden="true">
                     <div class="sim-bar" data-svg-simulator-target="bar"></div>
@@ -805,7 +770,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
 
                 <p class="sim-disclaimer">
                     Ce simulateur est indicatif. Les montants réels dépendent des paramètres finaux
-                    adoptés par le Parlement européen. Les retraites existantes ne sont jamais supprimées.
+                    adoptés par le Parlement européen. Il ne compare pas avec les prestations actuelles remplacées.
                 </p>
             </div>
         </div>
@@ -832,20 +797,20 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                 <thead>
                     <tr>
                         <th>Pays</th>
-                        <th>Seuil pauvreté/mois</th>
-                        <th>Ajustement urbain</th>
-                        <th>SVG maximum</th>
-                        <th>Taux de pauvreté</th>
+                        <th>Seuil de pauvreté</th>
+                        <th>Panier vital</th>
+                        <th>Franchise</th>
+                        <th>Seuil de sortie</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for row in content.calibration.countries %}
                     <tr>
                         <td><strong>{{ row.country }}</strong></td>
-                        <td>{{ row.threshold_monthly }}</td>
-                        <td>{{ row.urban_adjustment }}</td>
-                        <td class="inst-table__highlight">{{ row.svg_max }}</td>
-                        <td>{{ row.poverty_rate }}</td>
+                        <td>{{ row.threshold }}</td>
+                        <td class="inst-table__highlight">{{ row.basket }}</td>
+                        <td>{{ row.allowance }}</td>
+                        <td>{{ row.exit }}</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -1027,15 +992,6 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
             <p style="margin-top:0.75rem;font-style:italic;opacity:.7">{{ content.cost_model.european_projection.reference }}</p>
         </div>
 
-        {% if content.cost_model.academic_path is defined %}
-        <div class="inst-synergy-note surface-card" style="margin-top:2rem">
-            <p class="panel-label">{{ content.cost_model.academic_path.title }}</p>
-            {% for contact in content.cost_model.academic_path.contacts %}
-            <p><strong>{{ contact.name }}</strong> — {{ contact.role }}</p>
-            {% endfor %}
-            <p style="margin-top:0.5rem;opacity:.8">{{ content.cost_model.academic_path.approach }}</p>
-        </div>
-        {% endif %}
     </section>
     {% endif %}
 
@@ -1100,7 +1056,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
         </div>
 
         <div class="inst-section__heading inst-section__heading--mid">
-            <p class="panel-label">Positions des grandes confédérations syndicales européennes</p>
+            <p class="panel-label">Positions anticipées des confédérations syndicales — hypothèses de travail, non exprimées par ces organisations</p>
         </div>
         <div class="insight-grid">
             {% for pos in content.syndical.positions %}
@@ -1163,10 +1119,9 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
              data-controller="svg-charts">
         <header class="inst-section__heading">
             <p class="eyebrow">Analyses économiques</p>
-            <h2>4 chiffres clés pour comprendre le SVG</h2>
+            <h2>Deux graphiques pour comprendre le calcul</h2>
             <p class="inst-section__lead">
-                Montants, effets sur le travail, coût réel et impact sur la pauvreté —
-                données Eurostat SILC 2023, Drees 2024 et littérature académique sur le revenu de base.
+                Montant maximal selon le foyer et effet d’un revenu du travail, exemple de la France.
             </p>
         </header>
 
@@ -1181,23 +1136,11 @@ html[data-color-scheme="dark"] body.theme-civitalisme .inst-risk h4 {
                     <canvas data-svg-charts-target="fig4" aria-label="Incitation au travail" role="img"></canvas>
                 </div>
             </div>
-            <div class="inst-chart-card">
-                <div class="inst-chart-canvas-wrapper inst-chart-canvas-wrapper--sm">
-                    <canvas data-svg-charts-target="fig5" aria-label="Sources de financement" role="img"></canvas>
-                </div>
-            </div>
-            <div class="inst-chart-card">
-                <div class="inst-chart-canvas-wrapper">
-                    <canvas data-svg-charts-target="fig6" aria-label="Réduction de la pauvreté" role="img"></canvas>
-                </div>
-            </div>
         </div>
 
         <p class="inst-charts-note">
-            Fig. 3 : LW₀ France 1 350 €/mois · Eurostat SILC 2023 · Échelle OCDE modifiée.
-            Fig. 4 : Franchise 300 €/actif · RSA socle Caisse nationale 2024 (635,71 €).
-            Fig. 5 : Projection Civitalisme — Drees 2024, DSS PLF 2025 · 14,8 M bénéficiaires estimés.
-            Fig. 6 : Taux AROP avant SVG = Eurostat ilc_li02 2023 · Projection modélisée : réduction ~60 % d'après Kangas et al. 2019 (Kela) et Straubhaar 2017.
+            Fig. 1 et 2 : France, panier de 1 530 € pour un adulte seul, franchise de 306 €, taux de retrait de 70 %.
+            La franchise reste celle du pays, quelle que soit la taille du foyer.
         </p>
     </section>
 

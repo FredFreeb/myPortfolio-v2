@@ -32,9 +32,10 @@
     <meta name="twitter:image" content="{{ block('og_image') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/premium.css') }}">
     {% block extra_head %}{% endblock %}
     {{ importmap('app') }}
     {# ── Analytics — GoatCounter (RGPD-compliant, sans cookie, open source) ── #}
@@ -46,12 +47,6 @@
 </head>
 {% set currentRoute = app.request.attributes.get('_route') ?? '' %}
 <body class="{% block body_class %}theme-portfolio{% endblock %}">
-    <div class="site-background" aria-hidden="true">
-        <div class="site-background__orb site-background__orb--one"></div>
-        <div class="site-background__orb site-background__orb--two"></div>
-        <div class="site-background__grid"></div>
-    </div>
-
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <div class="site-shell">
         {% include '_partials/_site_header.html.twig' with {

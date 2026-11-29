@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Couche graphique « premium » — chargée après app.css.
+   Retirer son <link> dans base.html.twig rend l'ancien habillage du site
+   (la page Civitalisme garde sa propre feuille, civitalisme.css).
+   Le mode accessibilité (data-color-scheme="a11y") conserve ses couleurs.
+   ========================================================================== */
+
+/* Repli des jetons (mode accessibilité) */
+body { --p-bg:var(--bg); --p-surface:var(--surface-strong); --p-ink:var(--text); --p-muted:var(--muted); --p-line:var(--line); --p-accent:var(--forest); --p-highlight:var(--accent); --p-night:#000; --p-btn:var(--text); --p-btn-ink:var(--bg); }
+
+html:not([data-color-scheme="a11y"]) body[class] { --p-bg:#f7f7f4; --p-surface:#ffffff; --p-ink:#111518; --p-muted:#566069; --p-line:rgba(17,21,24,.10); --p-accent:#0e6b63; --p-highlight:#e8806f; --p-night:#101619; --p-btn:#111518; --p-btn-ink:#ffffff; --bg:var(--p-bg); --surface:var(--p-surface); --surface-strong:var(--p-surface); --line:var(--p-line); --text:var(--p-ink); --muted:var(--p-muted); --forest:var(--p-accent); --shadow:0 1px 2px rgba(10,15,20,.04), 0 12px 32px -16px rgba(10,15,20,.16); }
+html:not([data-color-scheme="a11y"]) body[class].theme-civitalisme { --p-bg:#f6f7fa; --p-surface:#ffffff; --p-ink:#0c1a3a; --p-muted:#4a5775; --p-line:rgba(12,26,58,.11); --p-accent:#0b3aa0; --p-highlight:#f2bd00; --p-night:#0c1a3a; --p-btn:#0b3aa0; --p-btn-ink:#ffffff; }
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-color-scheme="a11y"]):not([data-color-scheme="light"]) body[class] { --p-bg:#0c1012; --p-surface:#151b1e; --p-ink:#edf1f0; --p-muted:#a3b0b2; --p-line:rgba(255,255,255,.11); --p-accent:#5cc9bc; --p-highlight:#f09a8b; --p-night:#1b2429; --p-btn:#edf1f0; --p-btn-ink:#0c1012; }
+    html:not([data-color-scheme="a11y"]):not([data-color-scheme="light"]) body[class].theme-civitalisme { --p-bg:#080c18; --p-surface:#111830; --p-ink:#e8edff; --p-muted:#a7b4d6; --p-line:rgba(190,205,255,.14); --p-accent:#8fabff; --p-highlight:#ffd23f; --p-night:#16224a; --p-btn:#e8edff; --p-btn-ink:#080c18; }
+}
+html[data-color-scheme="dark"] body[class] { --p-bg:#0c1012; --p-surface:#151b1e; --p-ink:#edf1f0; --p-muted:#a3b0b2; --p-line:rgba(255,255,255,.11); --p-accent:#5cc9bc; --p-highlight:#f09a8b; --p-night:#1b2429; --p-btn:#edf1f0; --p-btn-ink:#0c1012; --bg:var(--p-bg); --surface:var(--p-surface); --surface-strong:var(--p-surface); --line:var(--p-line); --text:var(--p-ink); --muted:var(--p-muted); --forest:var(--p-accent); --shadow:0 1px 2px rgba(10,15,20,.04), 0 12px 32px -16px rgba(10,15,20,.16); }
+html[data-color-scheme="dark"] body[class].theme-civitalisme { --p-bg:#080c18; --p-surface:#111830; --p-ink:#e8edff; --p-muted:#a7b4d6; --p-line:rgba(190,205,255,.14); --p-accent:#8fabff; --p-highlight:#ffd23f; --p-night:#16224a; --p-btn:#e8edff; --p-btn-ink:#080c18; }
+
+/* ---------- Fondations ---------- */
+body[class] {
+    --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --radius-lg: 22px; --radius-md: 18px; --radius-sm: 12px;
+    font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+html:not([data-color-scheme="a11y"]) body[class] { background: var(--p-bg); color: var(--p-ink); }
+body[class] :is(h1, h2, h3) { font-family: var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+body[class] .eyebrow { font-family: var(--font-body); font-size: .76rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+html:not([data-color-scheme="a11y"]) body[class] .eyebrow { color: var(--p-accent); }
+:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 3px; }
+
+/* ---------- En-tête et pied ---------- */
+body[class] .site-header { top: .75rem; padding: .6rem .75rem; border-radius: 18px; }
+html:not([data-color-scheme="a11y"]) body[class] .site-header { background: color-mix(in srgb, var(--p-surface) 86%, transparent); border: 1px solid var(--p-line); box-shadow: 0 10px 30px -22px rgba(10,15,20,.35); }
+body[class] .brand__mark { width: 2.4rem; height: 2.4rem; border-radius: 50%; box-shadow: none; }
+body[class] .site-nav__link { font-size: .9rem; padding: .5rem .85rem; border-radius: 10px; }
+body[class] .site-nav__link:is(:hover, .is-active) { transform: none; box-shadow: none; }
+html:not([data-color-scheme="a11y"]) body[class] .site-nav__link:is(:hover, .is-active) { background: color-mix(in srgb, var(--p-ink) 7%, transparent); color: var(--p-ink); }
+html:not([data-color-scheme="a11y"]) body[class] .site-footer { background: transparent; border: 0; border-top: 1px solid var(--p-line); border-radius: 0; box-shadow: none; backdrop-filter: none; margin-top: 5rem; color: var(--p-ink); }
+
+/* ---------- Boutons ---------- */
+body[class] .button { border-radius: 999px; font-weight: 600; font-size: .93rem; box-shadow: none; transition: translate .16s ease, opacity .16s ease; }
+body[class] .button:hover { translate: 0 -1px; box-shadow: none; opacity: .9; }
+html:not([data-color-scheme="a11y"]) body[class] .button { background: var(--p-btn); color: var(--p-btn-ink); border: 1px solid var(--p-btn); }
+html:not([data-color-scheme="a11y"]) body[class] :is(.button--ghost, .button--subtle) { background: transparent; color: var(--p-ink); border: 1px solid color-mix(in srgb, var(--p-ink) 22%, transparent); }
+
+/* ---------- Sections et cartes ---------- */
+body[class] .section--panel { padding: clamp(3.5rem, 7vw, 5.5rem) 0 0; border-radius: 0; }
+html:not([data-color-scheme="a11y"]) body[class] .section--panel { background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+body[class] .section--panel::before, body[class] .section--panel::after { content: none; }
+body[class] :is(.surface-card, .about-identity, .metric-chip) { border-radius: var(--radius-md); }
+html:not([data-color-scheme="a11y"]) body[class] :is(.surface-card, .about-identity) { background: var(--p-surface); border: 1px solid var(--p-line); box-shadow: var(--shadow); backdrop-filter: none; }
+html:not([data-color-scheme="a11y"]) body[class] .metric-chip { background: var(--p-bg); border: 1px solid var(--p-line); }
+body[class] .section-heading h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.12; }
+
+/* ---------- Titres de page ---------- */
+body[class] .hero--inner .hero__title { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -0.04em; animation: none; opacity: 1; }
+html:not([data-color-scheme="a11y"]) body[class] .hero--inner .hero__title, html:not([data-color-scheme="a11y"]) body[class] .hero--inner .hero__title * { background: none; -webkit-text-fill-color: currentColor; color: var(--p-ink); text-shadow: none; opacity: 1; }
+
+/* ---------- Accueil : bannière ---------- */
+body[class] .hero--home.hero--immersive { border-radius: 26px; overflow: hidden; width: 100%; max-width: 100%; margin-inline: 0; left: auto; transform: none; min-height: min(40rem, 78vh); display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; padding: clamp(1.5rem, 5vw, 4rem); }
+body[class] .hero--home .hero__copy { text-align: left; align-items: flex-start; justify-items: start; margin: 0; max-width: 46rem; }
+body[class] :is(.hero-home__halo, .hero-home__mesh) { display: none; }
+body[class] .hero-home__veil { background: linear-gradient(15deg, rgba(6,10,12,.92) 12%, rgba(6,10,12,.62) 55%, rgba(6,10,12,.28)); }
+body[class] .hero--home .hero__title { font-size: clamp(2.3rem, 5.4vw, 4.2rem); line-height: 1.04; letter-spacing: -0.045em; max-width: 17ch; margin-inline: 0; background: none; -webkit-text-fill-color: #fff; color: #fff; text-shadow: none; filter: none; animation: none; }
+body[class] .hero--home .hero__eyebrow-band { background: none; border: 0; padding: 0; color: rgba(255,255,255,.75); }
+body[class] .hero--home .hero__lead { color: rgba(255,255,255,.82); margin-inline: 0; text-align: left; }
+body[class] .hero--home .hero__actions { justify-content: flex-start; }
+html:not([data-color-scheme="a11y"]) body[class] .hero--home .button { background: #fff; color: #111518; border-color: #fff; }
+html:not([data-color-scheme="a11y"]) body[class] .hero--home .button--ghost { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.38); }
+body[class] .hero-home__line { color: rgba(255,255,255,.6); text-align: left; }
+
+/* ---------- Réalisations ---------- */
+body[class] .work-card { overflow: hidden; transition: translate .2s ease; }
+body[class] .work-card:hover { translate: 0 -3px; }
+html:not([data-color-scheme="a11y"]) body[class] .portfolio-archive { background: none; border-color: var(--p-line); }
+body[class] .work-card__client { font-size: .72rem; letter-spacing: .1em; }
+
+/* ---------- Articles Civitalisme ---------- */
+body[class] .civitalisme-articles { padding: clamp(3.5rem, 7vw, 5.5rem) 0 0; }
+html:not([data-color-scheme="a11y"]) body[class] .civitalisme-articles { background: none; border: 0; box-shadow: none; }
+html:not([data-color-scheme="a11y"]) body[class] .civitalisme-article { background: var(--p-surface); border: 1px solid var(--p-line); box-shadow: none; }
+html:not([data-color-scheme="a11y"]) body[class] .civitalisme-articles :is(h2, h3) { color: var(--p-ink); }
+
+@media (max-width: 640px) {
+    body[class] .hero--home.hero--immersive { min-height: 34rem; border-radius: 20px; padding: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body[class] :is(.button, .work-card) { transition: none; }
+}
+
+/* Priment sur les règles centrées et colorées de la bannière d'origine */
+body[class] .hero--home .hero__copy :is(.hero__title, .hero__lead, .hero-home__line, .eyebrow) { text-align: left; margin-left: 0; margin-right: 0; justify-self: start; align-self: flex-start; }
+html:not([data-color-scheme="a11y"]) body[class] .hero--home .eyebrow.hero__eyebrow-band { color: rgba(255,255,255,.78); }
+
+/* ---------- Menu mobile ---------- */
+html:not([data-color-scheme="a11y"]) body[class] .nav-toggle { background: var(--p-surface); border: 1px solid var(--p-line); box-shadow: none; color: var(--p-ink); }
+html:not([data-color-scheme="a11y"]) body[class] .nav-toggle__line { background: var(--p-ink); }
+@media (max-width: 980px) {
+    html:not([data-color-scheme="a11y"]) body[class] .site-nav { background: var(--p-surface); border-color: var(--p-line); }
+}
+
+html:not([data-color-scheme="a11y"]) body[class] .button, html:not([data-color-scheme="a11y"]) body[class] .button:hover { box-shadow: none; }
+
+/* ---------- Tableaux du cadre institutionnel ---------- */
+html:not([data-color-scheme="a11y"]) body[class] .inst-table-wrapper .inst-table :is(tbody, tbody tr, tbody td) { background: var(--p-surface); color: var(--p-ink); border-color: var(--p-line); }
