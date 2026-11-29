@@ -22,7 +22,8 @@
         <canvas class="af-hero__canvas" data-hero-target="canvas" aria-hidden="true"></canvas>
         <div class="af-hero__grain" aria-hidden="true"></div>
         <div class="af-wrap af-hero__inner">
-            <p class="af-hero__role">{{ 'home.hero.title'|trans }}</p>
+            {% set role = ('home.hero.title'|trans)|split(' · ') %}
+            <p class="af-hero__role">{{ role|first }}{% if role|length > 1 %} <span class="af-dot" data-action="mouseenter->hero#egg click->hero#egg">·</span> {{ role|last }}{% endif %}</p>
             <h1 class="af-hero__title" aria-label="Frédéric Fribel">
                 {% set i = 0 %}
                 {% for word in ['Frédéric', 'Fribel'] %}

@@ -31,6 +31,20 @@
         </ol>
     </section>
 
+    <section class="cv-section" id="fonctionnement">
+        {{ cv.heading(content.how) }}
+        <figure class="cv-sketch-wrap" tabindex="0" aria-label="Schéma du circuit de l’EuroE, faire glisser sur petit écran">
+            {% include 'page/civitalisme/_partials/_circuit.html.twig' %}
+        </figure>
+        <ol class="cv-how__steps">
+            {% for step in content.how.steps %}
+                <li><strong>{{ step.title }}</strong><span>{{ step.body }}</span></li>
+            {% endfor %}
+        </ol>
+        <p class="cv-note"><strong>Le boost.</strong> {{ content.how.boost }}</p>
+        <p class="cv-small cv-more">{{ content.how.note }}</p>
+    </section>
+
     <section class="cv-section" id="montant">
         {{ cv.heading(content.amount) }}
         <p class="cv-formula">{{ content.amount.formula }}</p>

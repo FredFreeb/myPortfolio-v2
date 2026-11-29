@@ -1,0 +1,95 @@
+{#
+  Schéma « au feutre » du circuit de l'EuroE : l'Agence calcule, la BCE émet, les foyers
+  dépensent ; l'EuroE tourne entre entreprises agréées (le boost) et ne sort du circuit,
+  converti en euros, que pour les achats extérieurs (le taux de fuite = le coût réel).
+#}
+{% set cx = 560 %}{% set cy = 380 %}{% set r = 172 %}
+<svg class="cv-sketch" viewBox="0 0 1000 690" role="img" aria-labelledby="cv-sketch-title cv-sketch-desc">
+    <title id="cv-sketch-title">Le circuit de l’EuroE</title>
+    <desc id="cv-sketch-desc">L’Agence calcule le droit, la BCE émet les EuroE, les foyers les reçoivent le 1er du mois et les dépensent chez des commerçants agréés. Les EuroE tournent ensuite entre commerçants, fournisseurs et producteurs agréés. Ils ne sortent du circuit, convertis en euros, que pour les achats extérieurs : c’est le taux de fuite, qui fait le coût réel. Au centre : 1 euro dépensé génère environ 2,30 euros de chiffre d’affaires, selon les hypothèses du rapport.</desc>
+    <defs>
+        <filter id="cv-feutre" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
+            <feDisplacementMap in="SourceGraphic" scale="4.5"/>
+        </filter>
+        <marker id="cv-head" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1 L9,6 L1,11" class="cv-sketch__head"/></marker>
+        <marker id="cv-head-red" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1 L9,6 L1,11" class="cv-sketch__head cv-sketch__head--red"/></marker>
+    </defs>
+
+    <g filter="url(#cv-feutre)">
+        {# Le rond-point #}
+        <circle class="cv-sketch__road" cx="{{ cx }}" cy="{{ cy }}" r="{{ r }}"/>
+        <circle class="cv-sketch__edge" cx="{{ cx }}" cy="{{ cy }}" r="{{ r - 34 }}"/>
+        <circle class="cv-sketch__edge" cx="{{ cx }}" cy="{{ cy }}" r="{{ r + 34 }}"/>
+        <circle class="cv-sketch__lane" cx="{{ cx }}" cy="{{ cy }}" r="{{ r }}"/>
+
+        {# La sortie du circuit, vers la droite #}
+        <path class="cv-sketch__exit" d="M{{ cx + r + 30 }},{{ cy - 32 }} L1000,{{ cy - 32 }} M{{ cx + r + 30 }},{{ cy + 32 }} L1000,{{ cy + 32 }}"/>
+        <path class="cv-sketch__lane" d="M{{ cx + r + 36 }},{{ cy }} L995,{{ cy }}"/>
+
+        {# Le sens du circuit #}
+        <path class="cv-sketch__flow" d="M395.5,329.7 A172,172 0 0 1 598.7,212.4" marker-end="url(#cv-head)"/>
+        <path class="cv-sketch__flow" d="M685.8,262.7 A172,172 0 0 1 726.1,335.5" marker-end="url(#cv-head)"/>
+        <path class="cv-sketch__flow" d="M726.1,424.5 A172,172 0 0 1 685.8,497.3" marker-end="url(#cv-head)"/>
+        <path class="cv-sketch__flow" d="M598.7,547.6 A172,172 0 0 1 395.5,430.3" marker-end="url(#cv-head)"/>
+        <path class="cv-sketch__flow cv-sketch__flow--red" d="M{{ cx + r + 40 }},{{ cy }} L{{ cx + r + 150 }},{{ cy }}" marker-end="url(#cv-head-red)"/>
+
+        {# Amont : Agence, BCE, foyers #}
+        <path class="cv-sketch__flow" d="M140,128 C146,150 136,168 140,186" marker-end="url(#cv-head)"/>
+        <path class="cv-sketch__flow" d="M140,258 C146,282 136,304 140,326" marker-end="url(#cv-head)"/>
+        <path class="cv-sketch__flow" d="M252,382 C290,372 320,388 352,380" marker-end="url(#cv-head)"/>
+
+        {# Panneaux #}
+        {% for sign in [
+            {x: 30, y: 62, w: 220, kind: 'blue'},
+            {x: 30, y: 192, w: 220, kind: 'blue'},
+            {x: 30, y: 332, w: 220, kind: 'gold'},
+            {x: 120, y: 452, w: 220, kind: 'gold'},
+            {x: 690, y: 118, w: 230, kind: 'gold'},
+            {x: 690, y: 590, w: 230, kind: 'gold'},
+            {x: 792, y: 262, w: 200, kind: 'red'}
+        ] %}
+            <rect class="cv-sketch__sign" x="{{ sign.x }}" y="{{ sign.y }}" width="{{ sign.w }}" height="62" rx="7"/>
+            <rect class="cv-sketch__sign-inner cv-sketch__sign-inner--{{ sign.kind }}" x="{{ sign.x + 6 }}" y="{{ sign.y + 6 }}" width="{{ sign.w - 12 }}" height="50" rx="4"/>
+        {% endfor %}
+        {# Poteaux des panneaux vers les étapes #}
+        <path class="cv-sketch__pole" d="M330,482 L372,412 M790,180 L668,236 M790,590 L668,528"/>
+
+        {# Étapes sur l'anneau #}
+        {% for spot in [[cx - r, cy], [cx + r * 0.5, cy - r * 0.866], [cx + r * 0.5, cy + r * 0.866]] %}
+            <circle class="cv-sketch__stop" cx="{{ spot[0]|round(1) }}" cy="{{ spot[1]|round(1) }}" r="16"/>
+        {% endfor %}
+    </g>
+
+    {# EuroE en circulation (décoratif) #}
+    <g class="cv-sketch__coins" aria-hidden="true">
+        {% for angle in [20, 110, 200, 290] %}
+            <g transform="rotate({{ angle }} {{ cx }} {{ cy }})"><circle class="cv-sketch__coin" cx="{{ cx + r }}" cy="{{ cy }}" r="11"/></g>
+        {% endfor %}
+    </g>
+    <circle class="cv-sketch__coin cv-sketch__coin--out" cx="{{ cx + r + 50 }}" cy="{{ cy }}" r="11" aria-hidden="true"/>
+
+    {# Textes des panneaux #}
+    <g class="cv-sketch__text">
+        <text x="140" y="92" class="cv-sketch__big">L’AGENCE</text><text x="140" y="113">calcule le droit</text>
+        <text x="140" y="222" class="cv-sketch__big">LA BCE</text><text x="140" y="243">émet les EuroE</text>
+        <text x="140" y="362" class="cv-sketch__big">LES FOYERS</text><text x="140" y="383">les reçoivent le 1er</text>
+        <text x="230" y="482" class="cv-sketch__big">COMMERÇANTS</text><text x="230" y="503">agréés</text>
+        <text x="805" y="148" class="cv-sketch__big">FOURNISSEURS</text><text x="805" y="169">payés en EuroE</text>
+        <text x="805" y="620" class="cv-sketch__big">PRODUCTEURS</text><text x="805" y="641">et sous-traitants agréés</text>
+        <text x="892" y="292" class="cv-sketch__big cv-sketch__red">SORTIE</text><text x="892" y="313">conversion en euros</text>
+        <text x="300" y="365" class="cv-sketch__note">dépensent</text>
+    </g>
+    <g class="cv-sketch__text cv-sketch__text--side">
+        <text x="845" y="452" class="cv-sketch__red cv-sketch__mid">taux de fuite</text>
+        <text x="845" y="480" class="cv-sketch__red">8 à 25 % = le coût réel</text>
+        <text x="40" y="580" class="cv-sketch__note cv-sketch__left">Fin du mois : le solde</text>
+        <text x="40" y="604" class="cv-sketch__note cv-sketch__left">des foyers expire</text>
+    </g>
+    <g class="cv-sketch__text cv-sketch__center">
+        <text x="{{ cx }}" y="{{ cy - 30 }}" class="cv-sketch__boost">Le boost</text>
+        <text x="{{ cx }}" y="{{ cy + 14 }}" class="cv-sketch__mid">1 € ≈ 2,30 €</text>
+        <text x="{{ cx }}" y="{{ cy + 42 }}">de chiffre d’affaires</text>
+        <text x="{{ cx }}" y="{{ cy + 66 }}" class="cv-sketch__small">(hypothèse, 4 tours)</text>
+    </g>
+</svg>

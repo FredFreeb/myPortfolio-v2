@@ -359,3 +359,7 @@ body[class] .privacy-principles { padding-top: clamp(3rem, 6vw, 4.5rem); }
     body[class] :is(.legal-hero, .legal-layout, .legal-content) { grid-template-columns: 1fr; }
     body[class] .legal-summary { position: static; }
 }
+
+/* Easter egg : le point du sous-titre rassemble la poussière du faisceau */
+.af-dot { display: inline-block; padding: 0 .15em; cursor: default; transition: color .3s ease, text-shadow .3s ease; }
+.af-dot:hover { color: #fff6dc; text-shadow: 0 0 12px rgba(255, 220, 150, .9); }

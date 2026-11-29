@@ -50,6 +50,66 @@ export default class extends Controller {
         this.pointer = null;
     }
 
+    // Easter egg : la poussière du faisceau se rassemble pour dessiner « </> », puis se disperse.
+    egg() {
+        if (this.still || !this.dust || this.formUntil > performance.now()) return;
+        const points = this.glyphPoints('</>');
+        if (!points.length) return;
+        // Un essaim de grains part de la poussière existante et dessine le glyphe.
+        this.swarm = points.map((point, i) => {
+            const from = this.dust[i % this.dust.length];
+            return { x: from.x, y: from.y, tx: point.x, ty: point.y, r: 0.7 + Math.random() * 1.3, phase: Math.random() * 6.28, vx: 0, vy: 0, life: 1, speed: 0.05 + Math.random() * 0.05 };
+        });
+        this.formUntil = performance.now() + 3400;
+    }
+
+    drawSwarm(time, t) {
+        if (!this.swarm) return;
+        const { ctx } = this;
+        const holding = time < this.formUntil;
+        for (const p of this.swarm) {
+            if (holding) {
+                p.x += (p.tx - p.x) * p.speed;
+                p.y += (p.ty - p.y) * p.speed;
+            } else {
+                if (!p.vx && !p.vy) { p.vx = (Math.random() - 0.5) * 1.6; p.vy = -0.3 - Math.random() * 1.2; }
+                p.x += p.vx; p.y += p.vy; p.vy += 0.004; p.life -= 0.012;
+            }
+            if (p.life <= 0) continue;
+            const settle = Math.max(0, 1 - Math.hypot(p.tx - p.x, p.ty - p.y) / 60);
+            const glow = (0.25 + settle * 0.7) * p.life * (0.8 + 0.2 * Math.sin(t * 4 + p.phase));
+            ctx.fillStyle = `rgba(255, 216, 150, ${glow.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        if (!holding && this.swarm.every((p) => p.life <= 0)) this.swarm = null;
+    }
+
+    glyphPoints(text) {
+        const off = document.createElement('canvas');
+        const size = this.w > 860 ? Math.min(this.w * 0.34, this.h * 0.42) : Math.min(this.w * 0.28, this.h * 0.14);
+        off.width = Math.ceil(size * 2.2);
+        off.height = Math.ceil(size * 1.1);
+        const g = off.getContext('2d');
+        g.fillStyle = '#000';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.font = `800 ${size}px "Bricolage Grotesque", system-ui, sans-serif`;
+        g.fillText(text, off.width / 2, off.height / 2);
+        const data = g.getImageData(0, 0, off.width, off.height).data;
+        const step = Math.max(3, Math.round(Math.sqrt((off.width * off.height) / 3400)));
+        const cx = this.w * (this.w > 860 ? 0.72 : 0.5) - off.width / 2;
+        const cy = this.h * (this.w > 860 ? 0.36 : 0.12) - off.height / 2;
+        const points = [];
+        for (let y = 0; y < off.height; y += step) {
+            for (let x = 0; x < off.width; x += step) {
+                if (data[(y * off.width + x) * 4 + 3] > 128) points.push({ x: cx + x, y: cy + y });
+            }
+        }
+        return points.sort(() => Math.random() - 0.5);
+    }
+
     resize() {
         const box = this.element.getBoundingClientRect();
         const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -123,6 +183,8 @@ export default class extends Controller {
 
         // Poussière : presque invisible dans le noir, scintillante dans le faisceau
         for (const p of this.dust) {
+            p.vx *= 0.985;
+            p.vy = p.vy * 0.985 + (-0.06) * 0.015;
             p.x += p.vx + Math.sin(t * 0.6 + p.phase) * 0.08;
             p.y += p.vy;
             if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; }
@@ -137,6 +199,7 @@ export default class extends Controller {
             ctx.arc(p.x, p.y, p.r * (1 + inBeam * 0.6), 0, Math.PI * 2);
             ctx.fill();
         }
+        this.drawSwarm(time, t);
         ctx.globalCompositeOperation = 'source-over';
 
         this.stretchLetters();

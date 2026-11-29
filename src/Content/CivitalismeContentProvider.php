@@ -17,6 +17,11 @@ final class CivitalismeContentProvider
      *   franchise = 20 % du panier national d’un adulte seul
      *   foyer   = 1 / +0,5 par adulte en plus / +0,3 par enfant
      * Exemples : France, panier 1 530 €, franchise 306 €.
+ *
+ * Circuit (décision du 29 novembre 2026) : les EuroE recirculent entre entreprises agréées ;
+ * seule la part convertie en euros pour sortir du circuit (taux de fuite) coûte au budget.
+ * Taux de fuite retenus : 8 / 15 / 25 % (hypothèses du rapport économique, non mesurées).
+ * Boost : recirculation 75 % × (1 − 15 %) = 63,75 % par tour ; 4 tours ≈ 2,30 € de chiffre d'affaires par euro.
      *
      * @return array<string, mixed>
      */
@@ -31,6 +36,7 @@ final class CivitalismeContentProvider
 
             'nav' => [
                 ['href' => '#principe', 'label' => 'Le principe'],
+                ['href' => '#fonctionnement', 'label' => 'Le fonctionnement'],
                 ['href' => '#montant', 'label' => 'Le montant'],
                 ['href' => '#changements', 'label' => 'Ce qui change'],
                 ['href' => '#cout', 'label' => 'Le coût'],
@@ -45,6 +51,22 @@ final class CivitalismeContentProvider
                     ['title' => 'On verse', 'body' => 'S’il manque quelque chose, le complément arrive le 1er du mois sur un compte à part, le CDC, dans une monnaie réservée à cet usage : l’EuroE.'],
                     ['title' => 'Vous dépensez', 'body' => 'Loyer, courses, énergie, transport, santé, éducation, téléphone : vous payez par carte chez les commerçants agréés. L’EuroE ne se retire pas, ne s’épargne pas et expire à la fin du mois.'],
                 ],
+            ],
+
+            'how' => [
+                'eyebrow' => 'Le fonctionnement',
+                'title'   => 'L’EuroE tourne dans l’économie avant d’en sortir',
+                'lead'    => 'Une fois dépensé, l’EuroE ne disparaît pas : le commerçant paie ses fournisseurs avec, qui paient à leur tour d’autres entreprises agréées. Il n’est converti en euros que lorsqu’un achat doit sortir du circuit.',
+                'steps' => [
+                    ['title' => 'Calcul', 'body' => 'L’Agence européenne du Socle Vital compare les ressources du foyer au panier vital, avec les données que l’administration possède déjà.'],
+                    ['title' => 'Émission', 'body' => 'La Banque centrale européenne émet les EuroE à partir de montants globaux. Votre banque les crédite sur votre compte CDC le 1er du mois.'],
+                    ['title' => 'Dépense', 'body' => 'Vous payez par carte vos dépenses essentielles chez un commerçant agréé : loyer, courses, énergie, transport, santé, éducation, téléphone.'],
+                    ['title' => 'Recirculation', 'body' => 'Le commerçant paie ses fournisseurs et sous-traitants agréés en EuroE, qui font de même. Le même EuroE fait plusieurs tours : c’est le « boost ».'],
+                    ['title' => 'Sortie', 'body' => 'Une entreprise ne convertit des EuroE en euros que pour ce qu’elle doit acheter hors du circuit, par exemple un produit importé. Cette conversion est le coût réel.'],
+                    ['title' => 'Fin du mois', 'body' => 'Le solde non dépensé des foyers expire, puis le droit est recalculé.'],
+                ],
+                'boost' => 'Le « boost » se calcule ainsi : si, à chaque tour, 75 % des EuroE reçus sont redépensés dans le circuit et que 15 % de ces dépenses en sortent, 1 € dépensé par un foyer produit environ 2,30 € de chiffre d’affaires en quatre tours (1 + 0,64 + 0,41 + 0,26).',
+                'note' => 'Ces taux sont des hypothèses du rapport économique, pas des mesures. Un chiffre d’affaires cumulé n’est pas de la richesse créée. Et les salaires, les impôts et les importations se paient en euros : si les entreprises doivent convertir pour les payer, la part qui sort du circuit sera plus élevée.',
             ],
 
             'amount' => [
@@ -111,14 +133,14 @@ final class CivitalismeContentProvider
 
             'cost' => [
                 'eyebrow' => 'Le coût',
-                'title'   => 'Un coût élevé, dont environ la moitié reste à financer',
-                'lead'    => 'Premier ordre de grandeur pour la France, par an.',
+                'title'   => 'Ce qui coûte vraiment : la part qui sort du circuit',
+                'lead'    => 'Premier ordre de grandeur pour la France, par an. Tout dépend du taux de fuite, qui n’a pas encore été mesuré.',
                 'highlight' => [
-                    ['value' => '≈ 230 Md€', 'label' => 'Coût brut', 'detail' => 'environ 8 % du PIB'],
-                    ['value' => '≈ 120 Md€', 'label' => 'Aides remplacées', 'detail' => 'chômage, minima, logement, famille'],
-                    ['value' => '≈ 110 Md€', 'label' => 'Reste à financer', 'detail' => 'environ 4 % du PIB', 'accent' => true],
+                    ['value' => '≈ 230 Md€', 'label' => 'EuroE versés aux foyers', 'detail' => 'environ 8 % du PIB, dépensés dans le circuit'],
+                    ['value' => '≈ 35 Md€', 'label' => 'Coût réel estimé', 'detail' => 'conversions en euros si 15 % sortent du circuit ; 18 à 58 Md€ entre 8 et 25 %', 'accent' => true],
+                    ['value' => '≈ 120 Md€', 'label' => 'Aides remplacées', 'detail' => 'versées aujourd’hui en euros : chômage, minima, logement, famille'],
                 ],
-                'caveat' => 'Hors retraites et leur transition, handicap, aide aux entreprises et effets sur les comportements ou les prix.',
+                'caveat' => 'Sur le papier, les aides remplacées dépassent le coût réel. Ce n’est pas un gain acquis : il suppose que les entreprises gardent et réutilisent les EuroE qu’elles reçoivent. Que deviennent ces EuroE accumulés, et faudra-t-il un jour les convertir ? Ce point reste à définir. Hors retraites et leur transition, handicap, aide aux entreprises et effets sur les prix.',
                 'details' => 'Voir les quatre pays et la méthode',
                 'rows' => $this->costRows(),
                 'tableNote' => $this->costNote(),
@@ -132,12 +154,15 @@ final class CivitalismeContentProvider
                     ['title' => 'Moins de non-recours', 'body' => 'Le droit ne dépend plus d’une demande.'],
                     ['title' => 'Une seule règle', 'body' => 'Licenciement, reconversion ou séparation : le calcul s’ajuste le mois suivant.'],
                     ['title' => 'Travailler plus rapporte', 'body' => 'Dans la formule, un euro gagné en plus augmente toujours le total.'],
+                    ['title' => 'Un boost pour l’économie européenne', 'body' => 'L’EuroE est dépensé et redépensé chez des entreprises agréées avant de sortir du circuit.'],
                 ],
                 'cons'    => [
                     ['title' => 'Des perdants possibles', 'body' => 'Certaines personnes seraient moins couvertes qu’aujourd’hui, notamment après un salaire élevé.'],
                     ['title' => 'Un gain au travail limité', 'body' => 'Garder 30 centimes sur un euro peut freiner la reprise d’heures. À modéliser.'],
                     ['title' => 'Des retraites à financer deux fois', 'body' => 'Pendant environ 25 ans, pensions actuelles et montée en charge du socle se cumulent.'],
                     ['title' => 'Un cadre contraignant', 'body' => 'L’expiration mensuelle complique les grosses dépenses, et la liste des commerces agréés créera des cas limites.'],
+                    ['title' => 'Un taux de fuite inconnu', 'body' => 'Tout le chiffrage en dépend. Salaires, impôts et importations se paient en euros, ce qui peut le faire monter.'],
+                    ['title' => 'Des EuroE qui s’accumulent', 'body' => 'Ce que les entreprises gardent en EuroE, et pour combien de temps, reste à définir. Une masse croissante de monnaie peut aussi peser sur les prix.'],
                 ],
             ],
 
@@ -146,8 +171,9 @@ final class CivitalismeContentProvider
                 'title'   => 'Les questions fréquentes',
                 'items'   => [
                     ['q' => 'Est-ce un revenu universel ?', 'a' => 'Non. Le montant dépend des ressources et de la composition du foyer, et il tombe à zéro au-delà d’un certain niveau de ressources.'],
-                    ['q' => 'Qui calcule, qui crée la monnaie, qui verse ?', 'a' => 'L’Agence européenne du Socle Vital, à créer, calcule les droits. La Banque centrale européenne émet les EuroE à partir de montants globaux, sans choisir les bénéficiaires. Votre banque crédite votre compte, sans accéder au calcul ni aux données fiscales. Le commerçant agréé convertit ensuite les EuroE en euros.'],
-                    ['q' => 'Qui paie ?', 'a' => 'En France, les aides remplacées couvrent environ la moitié du coût. Le reste, environ 110 Md€ par an, doit être financé. L’émission d’EuroE ne règle pas cette question : une fois convertis, ce sont des euros ordinaires. Les pistes (retours de TVA, contribution sur la valeur créée par l’automatisation) ne sont pas chiffrées, et le rôle prévu pour la BCE doit être validé juridiquement.'],
+                    ['q' => 'Qui calcule, qui crée la monnaie, qui verse ?', 'a' => 'L’Agence européenne du Socle Vital, à créer, calcule les droits. La Banque centrale européenne émet les EuroE à partir de montants globaux, sans choisir les bénéficiaires. Votre banque crédite votre compte, sans accéder au calcul ni aux données fiscales. Le commerçant agréé paie ses propres fournisseurs agréés en EuroE et ne les convertit en euros que pour ce qui doit être acheté hors du circuit.'],
+                    ['q' => 'Qui paie ?', 'a' => 'Le budget paie les conversions : chaque fois qu’une entreprise doit transformer des EuroE en euros pour un achat hors du circuit. En France, ce serait 18 à 58 Md€ par an pour un taux de fuite de 8 à 25 %, environ 35 Md€ à 15 %. En face, environ 120 Md€ d’aides versées aujourd’hui en euros seraient remplacées. Ce bilan repose sur des hypothèses non vérifiées, et le rôle prévu pour la BCE doit être validé juridiquement.'],
+                    ['q' => 'Qu’est-ce que le taux de fuite ?', 'a' => 'C’est la part des EuroE qui sort du circuit, parce qu’une entreprise doit les convertir en euros pour acheter quelque chose hors du circuit, comme un produit importé. Plus il est bas, plus l’EuroE fait de tours dans l’économie et moins le dispositif coûte. Il n’a jamais été mesuré : le rapport économique teste 8, 15 et 25 %.'],
                     ['q' => 'Que deviennent ma retraite et les aides liées au handicap ?', 'a' => 'La retraite bascule progressivement pour les personnes nées à partir des années 1980, avec une épargne d’entreprise en complément ; les modalités restent à chiffrer. Les besoins liés au handicap font l’objet de compléments à part.'],
                     ['q' => 'Pourquoi l’argent expire-t-il à la fin du mois ?', 'a' => 'C’est un droit mensuel, pas une épargne. L’épargne reste en euros classiques. Une avance pour les grosses dépenses, comme une caution, est à l’étude.'],
                     ['q' => 'Les prix ne vont-ils pas monter ?', 'a' => 'C’est une question ouverte. La demande porterait sur des biens essentiels, dont les loyers. Les effets sur les prix restent à modéliser.'],
@@ -163,6 +189,8 @@ final class CivitalismeContentProvider
                     ['term' => 'EuroE', 'def' => 'La monnaie du CDC, utilisable seulement chez les commerçants agréés.'],
                     ['term' => 'Panier vital', 'def' => '120 % du seuil de pauvreté national, ajusté à la taille du foyer.'],
                     ['term' => 'Franchise', 'def' => 'La part des ressources qui ne réduit pas le complément.'],
+                    ['term' => 'Taux de fuite', 'def' => 'La part des EuroE convertie en euros pour sortir du circuit. C’est elle qui coûte au budget.'],
+                    ['term' => 'Boost', 'def' => 'L’effet d’un EuroE redépensé plusieurs fois entre entreprises agréées.'],
                 ],
             ],
 
@@ -220,14 +248,15 @@ final class CivitalismeContentProvider
 
             'circuit' => [
                 'eyebrow' => 'Le circuit',
-                'title'   => 'Cinq étapes chaque mois',
-                'lead'    => 'Trois fonctions séparées : l’Agence calcule, la BCE émet, les banques distribuent.',
+                'title'   => 'Six étapes chaque mois',
+                'lead'    => 'Trois fonctions séparées : l’Agence calcule, la BCE émet, les banques distribuent. Les EuroE recirculent ensuite entre entreprises agréées.',
                 'steps'   => [
                     ['title' => 'Calcul', 'body' => 'L’Agence établit les droits à partir des données fiscales et sociales du mois précédent.'],
                     ['title' => 'Émission', 'body' => 'La BCE émet les EuroE à partir de montants globaux ; les banques créditent les comptes le 1er du mois.'],
                     ['title' => 'Dépense', 'body' => 'Le bénéficiaire paie chez un prestataire agréé, par des rails européens (TIPS, TARGET, Wero).'],
-                    ['title' => 'Règlement', 'body' => 'Le prestataire est réglé en euros classiques ; les EuroE correspondants sont détruits.'],
-                    ['title' => 'Expiration', 'body' => 'Le solde non dépensé disparaît en fin de mois, puis le droit est recalculé.'],
+                    ['title' => 'Recirculation', 'body' => 'Le prestataire règle ses fournisseurs et sous-traitants agréés en EuroE ; ceux-ci font de même.'],
+                    ['title' => 'Sortie', 'body' => 'Une entreprise convertit des EuroE en euros pour ses achats hors du circuit. La conversion est financée par le budget ; les EuroE convertis sont détruits.'],
+                    ['title' => 'Expiration', 'body' => 'Le solde non dépensé des foyers disparaît en fin de mois, puis le droit est recalculé. Les règles de détention par les entreprises restent à fixer.'],
                 ],
                 'details' => [
                     [
@@ -266,12 +295,14 @@ final class CivitalismeContentProvider
             'cost' => [
                 'eyebrow' => 'Coût et risques',
                 'title'   => 'Premier chiffrage dans quatre pays',
-                'lead'    => 'En milliards d’euros par an. Aucun total pour l’Union n’est avancé à ce stade.',
+                'lead'    => 'En milliards d’euros par an. Le coût réel est la conversion des EuroE qui sortent du circuit ; il dépend d’un taux de fuite non mesuré. Aucun total pour l’Union n’est avancé à ce stade.',
                 'rows' => $this->costRows(),
                 'tableNote' => $this->costNote(),
                 'method' => $this->costMethod(),
                 'risks' => [
-                    ['title' => 'Financement', 'body' => 'En France, environ 110 Md€ nets par an restent à financer, hors retraites et handicap.'],
+                    ['title' => 'Taux de fuite', 'body' => 'En France, 18 à 58 Md€ de conversions par an entre 8 et 25 %. Si salaires, impôts et importations doivent être payés en euros, la fuite peut dépasser ces hypothèses.'],
+                    ['title' => 'EuroE accumulés', 'body' => 'Les EuroE non convertis s’accumulent chez les entreprises. Leur durée de validité, leur plafond et leur éventuelle conversion future restent à définir ; c’est la condition du bilan affiché.'],
+                    ['title' => 'Monnaie et prix', 'body' => 'Une monnaie qui circule entre entreprises augmente la masse monétaire : risque d’inflation, surtout sur le logement et l’énergie.'],
                     ['title' => 'Perdants du remplacement', 'body' => 'Sans lien avec l’ancien salaire, le socle couvre moins bien certains foyers que l’assurance chômage.'],
                     ['title' => 'Transition des retraites', 'body' => 'Double charge pendant environ 25 ans.'],
                     ['title' => 'Prix', 'body' => 'La demande se concentre sur des biens essentiels, dont les loyers.'],
@@ -286,7 +317,7 @@ final class CivitalismeContentProvider
                 'title'   => 'Les points à faire valider',
                 'lead'    => 'Aucune conformité n’est établie à ce stade. Ces questions demandent un avis juridique indépendant.',
                 'points' => [
-                    ['title' => 'Rôle de la BCE', 'body' => 'L’article 127 TFUE fixe ses missions et l’article 123 interdit le financement monétaire des pouvoirs publics. La compatibilité d’une émission destinée à financer un droit social est la question la plus sensible.'],
+                    ['title' => 'Rôle de la BCE', 'body' => 'L’article 127 TFUE fixe ses missions et l’article 123 interdit le financement monétaire des pouvoirs publics. La compatibilité d’une émission destinée à financer un droit social, puis d’une monnaie qui circule entre entreprises, est la question la plus sensible.'],
                     ['title' => 'Coopération renforcée', 'body' => 'L’article 20 TUE permet à au moins neuf États d’avancer ensemble, mais pas dans les compétences exclusives de l’Union, dont la politique monétaire de la zone euro.'],
                     ['title' => 'Compétences sociales', 'body' => 'La protection sociale relève largement des États. La base légale de l’Agence et du droit au socle reste à déterminer.'],
                     ['title' => 'Données et algorithmes', 'body' => 'RGPD et règlement européen sur l’IA : minimisation, droit de contester un calcul, qualification du système.'],
@@ -333,7 +364,7 @@ final class CivitalismeContentProvider
             'downloads' => [
                 'eyebrow' => 'Téléchargements',
                 'title' => 'Les 8 rapports thématiques',
-                'lead' => 'Ces documents sont antérieurs au modèle actuel (formule, aides remplacées, coût) : en cas d’écart, cette page fait foi.',
+                'lead' => 'Ces documents sont antérieurs au modèle actuel (formule, aides remplacées). Le principe de recirculation et de taux de fuite vient du rapport économique. En cas d’écart, cette page fait foi.',
                 'items' => [
                     ['title' => 'Philosophie — IA, travail et dignité', 'href' => '/documents/SVG-Partie-Philosophique.pdf', 'size' => 'PDF'],
                     ['title' => 'Économie — Simulation et financement', 'href' => '/documents/SVG-Partie-Economie.pdf', 'size' => 'PDF'],
@@ -429,17 +460,18 @@ final class CivitalismeContentProvider
     /** @return list<array<string, string>> */
     private function costRows(): array
     {
+        // Conversions = EuroE émis × taux de fuite (8 / 15 / 25 %).
         return [
-            ['name' => 'Allemagne', 'gross' => '≈ 335', 'grossPct' => '7,3 %', 'replaced' => '≈ 160', 'net' => '≈ 175', 'netPct' => '3,8 %'],
-            ['name' => 'France', 'gross' => '≈ 230', 'grossPct' => '7,7 %', 'replaced' => '≈ 120', 'net' => '≈ 110', 'netPct' => '3,7 %'],
-            ['name' => 'Tchéquie', 'gross' => '≈ 24', 'grossPct' => '6,9 %', 'replaced' => '≈ 7', 'net' => '≈ 17', 'netPct' => '4,9 %'],
-            ['name' => 'Bulgarie', 'gross' => '≈ 8', 'grossPct' => '7,0 %', 'replaced' => '≈ 1,3', 'net' => '≈ 7', 'netPct' => '5,9 %'],
+            ['name' => 'Allemagne', 'gross' => '≈ 335', 'grossPct' => '7,3 %', 'range' => '27 à 84', 'central' => '≈ 50', 'centralPct' => '1,1 %', 'replaced' => '≈ 160'],
+            ['name' => 'France', 'gross' => '≈ 230', 'grossPct' => '7,7 %', 'range' => '18 à 58', 'central' => '≈ 35', 'centralPct' => '1,2 %', 'replaced' => '≈ 120'],
+            ['name' => 'Tchéquie', 'gross' => '≈ 24', 'grossPct' => '6,9 %', 'range' => '1,9 à 6', 'central' => '≈ 3,6', 'centralPct' => '1,0 %', 'replaced' => '≈ 7'],
+            ['name' => 'Bulgarie', 'gross' => '≈ 8', 'grossPct' => '7,0 %', 'range' => '0,6 à 2', 'central' => '≈ 1,2', 'centralPct' => '1,1 %', 'replaced' => '≈ 1,3'],
         ];
     }
 
     private function costNote(): string
     {
-        return 'En milliards d’euros par an ; pourcentages du PIB 2025. Dispositifs remplacés : ordres de grandeur du document de travail pour la France ; pour les trois autres pays, prestations en espèces Eurostat (SESPROS 2024) de chômage, d’exclusion sociale et de famille, plus l’ensemble de l’aide au logement. La même source donnerait environ 130 Md€ pour la France, soit un net proche de 100 Md€.';
+        return 'En milliards d’euros par an ; pourcentages du PIB 2025. EuroE émis : chiffrage du complément versé aux foyers. Conversions : EuroE émis × taux de fuite de 8 à 25 %, 15 % en hypothèse centrale. Aides remplacées : ordres de grandeur du document de travail pour la France ; pour les trois autres pays, prestations en espèces Eurostat (SESPROS 2024) de chômage, d’exclusion sociale et de famille, plus l’ensemble de l’aide au logement.';
     }
 
     /** @return list<string> */
@@ -449,6 +481,8 @@ final class CivitalismeContentProvider
             'Nombre d’adultes × 60 % sous le seuil de sortie × complément moyen égal à 40 % du panier × 12 mois. Adultes : environ 52 millions en France ; Eurostat au 1er janvier 2025 pour les autres pays (69,6 M, 8,8 M et 5,3 M).',
             'Les 60 % et les 40 % sont des hypothèses, identiques dans les quatre pays. Il faut les données de revenus par décile pour les remplacer par des mesures.',
             'La taille des foyers n’est pas modélisée : chaque adulte est compté avec un panier entier et les enfants ne sont pas comptés.',
+            'Coût réel : seule la part des EuroE convertie en euros pèse sur le budget. Les taux de fuite de 8, 15 et 25 % viennent du rapport économique ; ce ne sont pas des mesures.',
+            'Le bilan suppose que les EuroE non convertis restent dans le circuit. S’ils devaient un jour être convertis, le coût se rapprocherait des EuroE émis.',
             'Non compris : retraites et transition entre générations, compléments handicap, aide aux entreprises, effets de comportement, effets sur les prix, retours de TVA et d’activité.',
         ];
     }
