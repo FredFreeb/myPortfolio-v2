@@ -145,7 +145,7 @@ contact:
     stored_eyebrow: "Rahmen"
     stored_heading: "Was gespeichert wird"
     stored_1: "Name, E-Mail, optionale Organisation, Betreff und Nachricht"
-    stored_2: "Keine Marketing-Daten oder Drittanbieter-Tracker"
+    stored_2: "Keine Marketing- oder Werbedaten; Reichweitenmessung ohne Cookies"
     stored_3: "Ein Back-Office zum einfachen Lesen und Bearbeiten von Anfragen"
     usage_eyebrow: "Verwendung"
     usage_heading: "Was Sie mir senden können"

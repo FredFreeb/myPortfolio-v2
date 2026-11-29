@@ -1,73 +1,41 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Civitalisme — Socle Vital Garanti européen{% endblock %}
-{% block meta_description %}Le Socle Vital Garanti : un complément mensuel automatique pour les besoins essentiels. Formule, montants dans quatre pays, aides remplacées et premier chiffrage du coût.{% endblock %}
+{% block meta_description %}Le Socle Vital Garanti expliqué simplement : un complément mensuel pour les besoins essentiels, son calcul, les aides remplacées et un premier chiffrage du coût.{% endblock %}
 {% block body_class %}theme-civitalisme page-civitalisme page-civitalisme--public{% endblock %}
 
 {% block extra_head %}
     <link rel="stylesheet" href="{{ asset('styles/civitalisme.css') }}">
 {% endblock %}
 
-{% macro heading(block, id) %}
-    <header class="cv-heading">
-        <p class="eyebrow">{{ block.eyebrow }}</p>
-        <h2 {% if id %}id="{{ id }}"{% endif %}>{{ block.title }}</h2>
-        {% if block.lead is defined %}<p class="cv-lead">{{ block.lead }}</p>{% endif %}
-    </header>
-{% endmacro %}
-
 {% block body %}
-{% import _self as cv %}
+{% import 'page/civitalisme/_partials/_macros.html.twig' as cv %}
 <div class="cv">
 
     <section class="cv-hero">
         <p class="eyebrow">{{ content.hero.eyebrow }}</p>
         <h1>{{ content.hero.title }}</h1>
-        <p class="cv-hero__subtitle">{{ content.hero.subtitle }}</p>
         <p class="cv-lead">{{ content.hero.lead }}</p>
-        <div class="cv-actions">
-            <a class="button" href="#{{ content.problem.anchor }}">Comprendre le mécanisme</a>
-            <a class="button button--ghost" href="{{ path('app_civitalisme_technical') }}">Cadre institutionnel</a>
-        </div>
-        <dl class="cv-stats">
-            {% for stat in content.hero.stats %}
-                <div><dt>{{ stat.value }}</dt><dd>{{ stat.label }}</dd></div>
-            {% endfor %}
-        </dl>
     </section>
 
     <nav class="cv-toc" aria-label="Sommaire de la page">
         {% for link in content.nav %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
     </nav>
 
-    <section class="cv-section">
-        {{ cv.heading(content.brief) }}
-        <ol class="cv-grid cv-grid--4 cv-numbered">
-            {% for step in content.brief.steps %}
+    <section class="cv-section" id="principe">
+        {{ cv.heading(content.principle) }}
+        <ol class="cv-grid cv-grid--3 cv-numbered">
+            {% for step in content.principle.steps %}
                 <li class="cv-card"><h3>{{ step.title }}</h3><p>{{ step.body }}</p></li>
             {% endfor %}
         </ol>
-        <p class="cv-note">{{ content.brief.note|raw }}</p>
     </section>
 
-    <section class="cv-section" id="{{ content.problem.anchor }}">
-        {{ cv.heading(content.problem) }}
+    <section class="cv-section" id="montant">
+        {{ cv.heading(content.amount) }}
+        <p class="cv-formula">{{ content.amount.formula }}</p>
         <div class="cv-grid cv-grid--3">
-            {% for card in content.problem.cards %}
-                <article class="cv-card">
-                    <p class="cv-figure">{{ card.stat }}</p>
-                    <h3>{{ card.title }}</h3>
-                    <p>{{ card.body }}</p>
-                </article>
-            {% endfor %}
-        </div>
-    </section>
-
-    <section class="cv-section" id="calcul">
-        {{ cv.heading(content.solution) }}
-        <p class="cv-formula">{{ content.solution.formula }}</p>
-        <div class="cv-grid cv-grid--3">
-            {% for item in content.solution.parameters %}
+            {% for item in content.amount.parameters %}
                 <article class="cv-card">
                     <p class="cv-figure">{{ item.value }}</p>
                     <h3>{{ item.title }}</h3>
@@ -76,49 +44,12 @@
             {% endfor %}
         </div>
 
-        <div class="cv-block">
-            <h3>{{ content.solution.household.title }}</h3>
-            <p>{{ content.solution.household.rule }}</p>
-            <ul class="cv-grid cv-grid--4 cv-household">
-                {% for example in content.solution.household.examples %}
-                    <li class="cv-card">
-                        <span>{{ example.label }}</span>
-                        <strong>{{ example.amount }}</strong>
-                        <small>{{ example.factor }}</small>
-                    </li>
-                {% endfor %}
-            </ul>
-            <p class="cv-small">{{ content.solution.household.caption }}</p>
-        </div>
-
-        <div class="cv-block">
-            <h3>{{ content.countries.title }}</h3>
-            <p>{{ content.countries.lead }}</p>
-            <div class="cv-table" role="region" aria-label="Montants par pays" tabindex="0">
-                <table>
-                    <thead><tr><th scope="col">Pays</th><th scope="col">Seuil de pauvreté</th><th scope="col">Panier vital</th><th scope="col">Franchise</th><th scope="col">Seuil de sortie</th></tr></thead>
-                    <tbody>
-                        {% for row in content.countries.rows %}
-                            <tr><th scope="row">{{ row.name }}</th><td>{{ row.threshold }}</td><td>{{ row.basket }}</td><td>{{ row.allowance }}</td><td>{{ row.exit }}</td></tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <p class="cv-small">{{ content.countries.source }}</p>
-        </div>
-
-        <ul class="cv-chips" aria-label="Dépenses couvertes">
-            {% for need in content.solution.needs %}<li>{{ need }}</li>{% endfor %}
-        </ul>
-    </section>
-
-    <section class="cv-section">
-        {{ cv.heading(content.workIncentive) }}
         {% set maxTotal = 0 %}
-        {% for bar in content.workIncentive.chart.bars %}{% set maxTotal = max(maxTotal, bar.work + bar.svg) %}{% endfor %}
-        <figure class="cv-card cv-chart">
-            <p class="cv-legend"><span class="cv-legend__work">Revenu du travail</span><span class="cv-legend__svg">Complément SVG</span></p>
-            {% for bar in content.workIncentive.chart.bars %}
+        {% for bar in content.amount.chart.bars %}{% set maxTotal = max(maxTotal, bar.work + bar.svg) %}{% endfor %}
+        <figure class="cv-card cv-chart cv-block">
+            <h3>{{ content.amount.chart.title }}</h3>
+            <p class="cv-legend"><span class="cv-legend__work">Revenu du travail</span><span class="cv-legend__svg">Complément</span></p>
+            {% for bar in content.amount.chart.bars %}
                 <div class="cv-bar">
                     <div class="cv-bar__head">
                         <span>{{ bar.label }}</span>
@@ -131,9 +62,40 @@
                     <p class="cv-small">{% if bar.work %}Travail {{ bar.work|number_format(0, ',', ' ') }} € + {% endif %}complément {{ bar.svg|number_format(0, ',', ' ') }} €</p>
                 </div>
             {% endfor %}
-            <figcaption class="cv-small">{{ content.workIncentive.chart.caption }}</figcaption>
+            <figcaption class="cv-small">{{ content.amount.chart.caption }}</figcaption>
         </figure>
-        <p class="cv-note">{{ content.workIncentive.note }}</p>
+
+        <div class="cv-faq cv-more">
+            <details class="cv-details">
+                <summary>{{ content.amount.household.title }}</summary>
+                <p>{{ content.amount.household.rule }}</p>
+                <ul class="cv-grid cv-grid--4 cv-household">
+                    {% for example in content.amount.household.examples %}
+                        <li class="cv-card"><span>{{ example.label }}</span><strong>{{ example.amount }}</strong><small>{{ example.factor }}</small></li>
+                    {% endfor %}
+                </ul>
+            </details>
+            <details class="cv-details">
+                <summary>{{ content.amount.countries.title }}</summary>
+                <p>{{ content.amount.countries.rule }}</p>
+                {{ cv.countries(content.amount.countries.rows, content.amount.countries.source) }}
+            </details>
+        </div>
+    </section>
+
+    <section class="cv-section" id="exemples">
+        {{ cv.heading(content.examples) }}
+        <div class="cv-grid cv-grid--4">
+            {% for persona in content.examples.cards %}
+                <article class="cv-card cv-persona">
+                    <h3>{{ persona.name }}</h3>
+                    <p class="cv-small">{{ persona.situation }}</p>
+                    <p class="cv-figure">{{ persona.amount }}<small> / mois</small></p>
+                    <p>{{ persona.body }}</p>
+                </article>
+            {% endfor %}
+        </div>
+        <p class="cv-note">{{ content.examples.note }}</p>
     </section>
 
     <section class="cv-section" id="changements">
@@ -146,12 +108,11 @@
                 </article>
             {% endfor %}
         </div>
-        <p class="cv-note">{{ content.changes.warning|raw }}</p>
+        <p class="cv-note"><strong>Point important :</strong> {{ content.changes.warning }}</p>
     </section>
 
     <section class="cv-section" id="cout">
         {{ cv.heading(content.cost) }}
-        <p class="cv-small"><strong>France</strong></p>
         <dl class="cv-grid cv-grid--3 cv-totals">
             {% for item in content.cost.highlight %}
                 <div class="cv-card {{ item.accent|default(false) ? 'cv-card--accent' }}">
@@ -160,76 +121,19 @@
                 </div>
             {% endfor %}
         </dl>
-
-        <div class="cv-block">
-            <h3>Dans les quatre pays</h3>
-            <div class="cv-table" role="region" aria-label="Coût estimé par pays" tabindex="0">
-                <table>
-                    <thead><tr><th scope="col">Pays</th><th scope="col">Brut</th><th scope="col">% PIB</th><th scope="col">Remplacé</th><th scope="col">Net</th><th scope="col">% PIB</th></tr></thead>
-                    <tbody>
-                        {% for row in content.cost.rows %}
-                            <tr><th scope="row">{{ row.name }}</th><td>{{ row.gross }}</td><td>{{ row.grossPct }}</td><td>{{ row.replaced }}</td><td><strong>{{ row.net }}</strong></td><td><strong>{{ row.netPct }}</strong></td></tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <p>{{ content.cost.reading }}</p>
-            <p class="cv-small">{{ content.cost.tableNote }}</p>
-        </div>
-
-        <details class="cv-details">
-            <summary>Méthode, hypothèses et limites</summary>
-            <ul>{% for line in content.cost.method %}<li>{{ line }}</li>{% endfor %}</ul>
-            <p>{{ content.cost.indexation }}</p>
-        </details>
-    </section>
-
-    <section class="cv-section" id="circuit">
-        {{ cv.heading(content.howItWorks) }}
-        <ol class="cv-grid cv-grid--3 cv-numbered">
-            {% for step in content.howItWorks.steps %}
-                <li class="cv-card"><h3>{{ step.title }}</h3><p>{{ step.body }}</p></li>
-            {% endfor %}
-        </ol>
-        <ol class="cv-flow" aria-label="Parcours de la monnaie">
-            {% for node in content.howItWorks.flow %}<li>{{ node }}</li>{% endfor %}
-        </ol>
-        <div class="cv-card cv-callout">
-            <h3>{{ content.howItWorks.loop.title }}</h3>
-            <p>{{ content.howItWorks.loop.body }}</p>
+        <p class="cv-small cv-more">{{ content.cost.caveat }}</p>
+        <div class="cv-faq">
+            <details class="cv-details">
+                <summary>{{ content.cost.details }}</summary>
+                {{ cv.costs(content.cost.rows, content.cost.tableNote, content.cost.method) }}
+            </details>
         </div>
     </section>
 
-    <section class="cv-section">
-        {{ cv.heading(content.beforeAfter) }}
-        <div class="cv-grid cv-grid--2">
-            {% for side in [content.beforeAfter.without, content.beforeAfter.with] %}
-                <article class="cv-card {{ loop.last ? 'cv-card--accent' }}">
-                    <h3>{{ side.label }}</h3>
-                    <ul>{% for point in side.points %}<li>{{ point }}</li>{% endfor %}</ul>
-                </article>
-            {% endfor %}
-        </div>
-    </section>
-
-    <section class="cv-section">
-        {{ cv.heading(content.personas) }}
-        <div class="cv-grid cv-grid--4">
-            {% for persona in content.personas.cards %}
-                <article class="cv-card cv-persona">
-                    <h3>{{ persona.name }}</h3>
-                    <p class="cv-small">{{ persona.situation }}</p>
-                    <p class="cv-figure">{{ persona.amount }}<small> / mois</small></p>
-                    <p>{{ persona.body }}</p>
-                </article>
-            {% endfor %}
-        </div>
-    </section>
-
-    <section class="cv-section">
+    <section class="cv-section" id="limites">
         {{ cv.heading(content.honest) }}
         <div class="cv-grid cv-grid--2">
-            {% for column in [{title: 'Ce qu’il apporte', items: content.honest.pros}, {title: 'Ce qu’on assume', items: content.honest.cons}] %}
+            {% for column in [{title: 'Ce qu’il apporte', items: content.honest.pros}, {title: 'Ses limites', items: content.honest.cons}] %}
                 <article class="cv-card">
                     <h3>{{ column.title }}</h3>
                     <ul class="cv-list">
@@ -249,41 +153,21 @@
                     <p>{{ item.a }}</p>
                 </details>
             {% endfor %}
+            <details class="cv-details">
+                <summary>{{ content.glossary.title }}</summary>
+                <dl class="cv-grid cv-grid--2 cv-glossary">
+                    {% for item in content.glossary.items %}<div><dt>{{ item.term }}</dt><dd>{{ item.def }}</dd></div>{% endfor %}
+                </dl>
+            </details>
         </div>
-    </section>
-
-    <section class="cv-section">
-        {{ cv.heading(content.europe) }}
-        <div class="cv-grid cv-grid--3">
-            {% for pillar in content.europe.pillars %}
-                <article class="cv-card"><h3>{{ pillar.label }}</h3><p>{{ pillar.body }}</p></article>
-            {% endfor %}
-        </div>
-    </section>
-
-    {% include 'page/civitalisme/_partials/_updates_feed.html.twig' with {
-        eyebrow: 'Comprendre pas à pas',
-        title: 'Articles et décryptages',
-        lead: 'Des textes courts, des lectures commentées et des exemples pour rendre le Civitalisme concret, discutable et accessible.',
-        updates: projectUpdates,
-    } only %}
-
-    <section class="cv-section">
-        {{ cv.heading(content.glossary) }}
-        <dl class="cv-grid cv-grid--4 cv-glossary">
-            {% for item in content.glossary.items %}
-                <div><dt>{{ item.term }}</dt><dd>{{ item.def }}</dd></div>
-            {% endfor %}
-        </dl>
     </section>
 
     <section class="cv-cta">
-        <p class="eyebrow">{{ content.cta.eyebrow }}</p>
         <h2>{{ content.cta.title }}</h2>
         <p>{{ content.cta.body }}</p>
         <div class="cv-actions">
             {% for action in content.cta.actions %}
-                <a class="button {{ action.kind == 'ghost' ? 'button--ghost' }}" href="{{ path(action.route, action.route == 'app_contact' ? {'_locale': app.request.locale} : {}) }}">{{ action.label }}</a>
+                <a class="button {{ action.kind == 'ghost' ? 'button--ghost' }}" href="{{ path(action.route, action.route == 'app_contact' ? {'_locale': app.request.locale} : {}) }}{{ action.fragment is defined ? '#' ~ action.fragment }}">{{ action.label }}</a>
             {% endfor %}
         </div>
     </section>

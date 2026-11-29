@@ -1,0 +1,36 @@
+{% macro heading(block) %}
+    <header class="cv-heading">
+        <p class="eyebrow">{{ block.eyebrow }}</p>
+        <h2>{{ block.title }}</h2>
+        {% if block.lead is defined %}<p class="cv-lead">{{ block.lead }}</p>{% endif %}
+    </header>
+{% endmacro %}
+
+{% macro countries(rows, source) %}
+    <div class="cv-table" role="region" aria-label="Montants par pays" tabindex="0">
+        <table>
+            <thead><tr><th scope="col">Pays</th><th scope="col">Seuil de pauvreté</th><th scope="col">Panier vital</th><th scope="col">Franchise</th><th scope="col">Seuil de sortie</th></tr></thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr><th scope="row">{{ row.name }}</th><td>{{ row.threshold }}</td><td>{{ row.basket }}</td><td>{{ row.allowance }}</td><td>{{ row.exit }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="cv-small">{{ source }}</p>
+{% endmacro %}
+
+{% macro costs(rows, note, method) %}
+    <div class="cv-table" role="region" aria-label="Coût estimé par pays" tabindex="0">
+        <table>
+            <thead><tr><th scope="col">Pays</th><th scope="col">Brut</th><th scope="col">% PIB</th><th scope="col">Remplacé</th><th scope="col">Net</th><th scope="col">% PIB</th></tr></thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr><th scope="row">{{ row.name }}</th><td>{{ row.gross }}</td><td>{{ row.grossPct }}</td><td>{{ row.replaced }}</td><td><strong>{{ row.net }}</strong></td><td><strong>{{ row.netPct }}</strong></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="cv-small">{{ note }}</p>
+    <ul class="cv-bullets">{% for line in method %}<li>{{ line }}</li>{% endfor %}</ul>
+{% endmacro %}
