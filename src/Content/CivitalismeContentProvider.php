@@ -235,7 +235,7 @@ final class CivitalismeContentProvider
             'hero' => [
                 'eyebrow' => 'Cadre institutionnel',
                 'title'   => 'Comment le Socle Vital Garanti serait mis en œuvre',
-                'lead'    => 'La règle de calcul, le circuit de paiement, le coût, les points de droit à valider et un calendrier de travail. Document ouvert à la critique.',
+                'lead'    => 'La règle de calcul, le circuit de paiement, le coût, les points de droit à valider et les étapes de travail. Document ouvert à la critique.',
             ],
 
             'nav' => [
@@ -267,7 +267,7 @@ final class CivitalismeContentProvider
 
             'circuit' => [
                 'eyebrow' => 'Le circuit',
-                'title'   => 'Six étapes chaque mois',
+                'title'   => 'Sept étapes chaque mois',
                 'lead'    => 'L’Agence calcule et émet, les banques distribuent et convertissent. Les EuroE circulent entre entreprises européennes, puis reviennent par les impôts ou sont convertis.',
                 'steps'   => [
                     ['title' => 'Calcul', 'body' => 'L’Agence établit les droits à partir des données fiscales et sociales du mois précédent.'],

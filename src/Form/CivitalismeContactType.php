@@ -56,7 +56,7 @@ class CivitalismeContactType extends AbstractType
                     'Presse et communication institutionnelle' => 'Civitalisme — Presse',
                     'Autre'                                   => 'Civitalisme — Autre',
                 ],
-                'placeholder' => 'Sélectionnez un type de demande',
+                'placeholder' => 'Choisir…',
                 'attr'        => ['class' => 'civ-select'],
             ])
             ->add('message', TextareaType::class, [
