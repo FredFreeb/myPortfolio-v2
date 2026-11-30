@@ -23,10 +23,10 @@
 {% macro costs(rows, note, method) %}
     <div class="cv-table" role="region" aria-label="Coût estimé par pays" tabindex="0">
         <table>
-            <thead><tr><th scope="col">Pays</th><th scope="col">EuroE émis</th><th scope="col">% PIB</th><th scope="col">Conversions (fuite 6 à 11 %)</th><th scope="col">Coût réel à 8 %</th><th scope="col">% PIB</th><th scope="col">Aides remplacées</th></tr></thead>
+            <thead><tr><th scope="col">Pays</th><th scope="col">EuroE émis</th><th scope="col">% PIB</th><th scope="col">Convertis en euros</th><th scope="col">Coût central</th><th scope="col">% PIB</th><th scope="col">Aides remplacées</th><th scope="col">Solde net</th></tr></thead>
             <tbody>
                 {% for row in rows %}
-                    <tr><th scope="row">{{ row.name }}</th><td>{{ row.gross }}</td><td>{{ row.grossPct }}</td><td>{{ row.range }}</td><td><strong>{{ row.central }}</strong></td><td><strong>{{ row.centralPct }}</strong></td><td>{{ row.replaced }}</td></tr>
+                    <tr><th scope="row">{{ row.name }}</th><td>{{ row.gross }}</td><td>{{ row.grossPct }}</td><td>{{ row.range }}</td><td><strong>{{ row.central }}</strong></td><td><strong>{{ row.centralPct }}</strong></td><td>{{ row.replaced }}</td><td>{{ row.net }}</td></tr>
                 {% endfor %}
             </tbody>
         </table>

@@ -1,13 +1,13 @@
 {#
-  Schéma « au feutre » : à gauche le circuit de l'EuroE (les aides, à part du marché), à droite
-  le marché en euros. L'EuroE tourne entre entreprises agréées (le boost) ; seule la part qu'une
-  entreprise doit payer hors circuit (l'essence du tracteur, une pièce importée) est convertie
-  par sa banque : c'est le taux de fuite, estimé à environ 8 %, et le coût réel.
+  Schéma « au feutre » du cercle fermé : à gauche le circuit de l'EuroE (les aides, à part du marché),
+  à droite le marché en euros. L'Agence émet, les foyers dépensent, l'EuroE circule entre entreprises
+  européennes ; les impôts et cotisations payés en EuroE reviennent à l'Agence (le cercle se ferme),
+  le reste est converti en euros par les banques : c'est le coût réel.
 #}
 {% set cx = 560 %}{% set cy = 380 %}{% set r = 172 %}
 <svg class="cv-sketch" viewBox="0 0 1240 720" role="img" aria-labelledby="cv-sketch-title cv-sketch-desc">
     <title id="cv-sketch-title">Le circuit de l’EuroE</title>
-    <desc id="cv-sketch-desc">Deux zones séparées. À gauche, le circuit de l’EuroE, où passent les aides : l’Agence calcule le droit, la BCE émet les EuroE, les foyers les reçoivent le 1er du mois et les dépensent chez des commerçants agréés ; les EuroE tournent ensuite entre commerçants, fournisseurs et producteurs agréés. Au centre : 1 EuroE dépensé par un foyer fait environ 2,50 EuroE de ventes en Europe, en quatre tours. À droite, le marché en euros. Une entreprise n’y passe que pour ce qu’elle ne peut pas payer en EuroE, comme l’essence d’un tracteur : sa banque convertit alors cette part en euros. C’est le taux de fuite, estimé à environ 8 % (6 à 11 %), qui fait le coût réel.</desc>
+    <desc id="cv-sketch-desc">Deux zones séparées. À gauche, le circuit de l’EuroE, où passent les aides : l’Agence calcule le droit et émet les EuroE, les banques créditent le compte des foyers le 1er du mois, les foyers les dépensent chez des commerçants agréés, puis les EuroE circulent entre commerçants, fournisseurs et producteurs européens. Un salarié volontaire peut recevoir une part de son salaire en EuroE, qu’il dépense à son tour chez les commerçants. Les impôts et cotisations payés en EuroE reviennent à l’Agence, qui les reverse le mois suivant : le cercle se ferme. À droite, le marché en euros : ce que les entreprises ne peuvent pas payer en EuroE, comme les salaires versés en euros, l’essence ou les importations, est converti en euros par leur banque. Ces conversions, environ la moitié des EuroE émis, font le coût réel.</desc>
     <defs>
         <filter id="cv-feutre" x="-5%" y="-5%" width="110%" height="110%">
             <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
@@ -36,9 +36,14 @@
         <path class="cv-sketch__flow" d="M685.8,262.7 A172,172 0 0 1 726.1,335.5" marker-end="url(#cv-head)"/>
         <path class="cv-sketch__flow" d="M726.1,424.5 A172,172 0 0 1 685.8,497.3" marker-end="url(#cv-head)"/>
         <path class="cv-sketch__flow" d="M598.7,547.6 A172,172 0 0 1 395.5,430.3" marker-end="url(#cv-head)"/>
+        {# Une part du salaire en EuroE pour les salariés volontaires, redépensée chez les commerçants #}
+        <path class="cv-sketch__flow" d="M486,578 C478,596 470,606 462,616" marker-end="url(#cv-head)"/>
+        <path class="cv-sketch__flow cv-sketch__flow--back" d="M330,652 C292,640 262,590 244,522" marker-end="url(#cv-head)"/>
+        {# Le retour : impôts et cotisations payés en EuroE #}
+        <path class="cv-sketch__flow cv-sketch__flow--back" d="M414,232 C390,150 330,110 262,100" marker-end="url(#cv-head)"/>
         <path class="cv-sketch__flow cv-sketch__flow--red" d="M{{ cx + r + 40 }},{{ cy }} L{{ cx + r + 250 }},{{ cy }}" marker-end="url(#cv-head-red)"/>
 
-        {# Amont : Agence, BCE, foyers #}
+        {# Amont : Agence, banques, foyers #}
         <path class="cv-sketch__flow" d="M140,128 C146,150 136,168 140,186" marker-end="url(#cv-head)"/>
         <path class="cv-sketch__flow" d="M140,258 C146,282 136,304 140,326" marker-end="url(#cv-head)"/>
         <path class="cv-sketch__flow" d="M252,382 C290,372 320,388 352,380" marker-end="url(#cv-head)"/>
@@ -51,6 +56,7 @@
             {x: 120, y: 452, w: 220, kind: 'gold'},
             {x: 690, y: 118, w: 230, kind: 'gold'},
             {x: 690, y: 590, w: 230, kind: 'gold'},
+            {x: 330, y: 622, w: 250, kind: 'blue'},
             {x: 792, y: 262, w: 200, kind: 'red'}
         ] %}
             <rect class="cv-sketch__sign" x="{{ sign.x }}" y="{{ sign.y }}" width="{{ sign.w }}" height="62" rx="7"/>
@@ -76,18 +82,18 @@
 
     {# Textes des panneaux #}
     <g class="cv-sketch__text">
-        <text x="140" y="92" class="cv-sketch__big">L’AGENCE</text><text x="140" y="113">calcule le droit</text>
-        <text x="140" y="222" class="cv-sketch__big">LA BCE</text><text x="140" y="243">émet les EuroE</text>
+        <text x="140" y="92" class="cv-sketch__big">L’AGENCE</text><text x="140" y="113">calcule et émet</text>
+        <text x="140" y="222" class="cv-sketch__big">LES BANQUES</text><text x="140" y="243">créditent le compte</text>
         <text x="140" y="362" class="cv-sketch__big">LES FOYERS</text><text x="140" y="383">reçoivent les aides</text>
         <text x="230" y="482" class="cv-sketch__big">COMMERÇANTS</text><text x="230" y="503">agréés</text>
-        <text x="805" y="148" class="cv-sketch__big">FOURNISSEURS</text><text x="805" y="169">payés en EuroE</text>
-        <text x="805" y="620" class="cv-sketch__big">PRODUCTEURS</text><text x="805" y="641">et sous-traitants agréés</text>
+        <text x="805" y="148" class="cv-sketch__big">FOURNISSEURS</text><text x="805" y="169">européens, payés en EuroE</text>
+        <text x="805" y="620" class="cv-sketch__big">PRODUCTEURS</text><text x="805" y="641">et sous-traitants européens</text>
         <text x="892" y="292" class="cv-sketch__big cv-sketch__red">LA BANQUE</text><text x="892" y="313">convertit en euros</text>
         <text x="300" y="365" class="cv-sketch__note">dépensent</text>
     </g>
     <g class="cv-sketch__text cv-sketch__text--side">
-        <text x="884" y="452" class="cv-sketch__red cv-sketch__mid">taux de fuite ≈ 8 %</text>
-        <text x="884" y="480" class="cv-sketch__red">(estimé 6 à 11 %)</text>
+        <text x="884" y="452" class="cv-sketch__red cv-sketch__mid">conversions</text>
+        <text x="884" y="480" class="cv-sketch__red">≈ la moitié des EuroE</text>
         <text x="884" y="506" class="cv-sketch__red">= le coût réel</text>
         <text x="40" y="580" class="cv-sketch__note cv-sketch__left">Fin du mois : le solde</text>
         <text x="40" y="604" class="cv-sketch__note cv-sketch__left">des foyers expire</text>
@@ -95,16 +101,21 @@
         <text x="560" y="80" class="cv-sketch__small">les aides, payées et dépensées en EuroE, à part du marché</text>
         <text x="1133" y="258" class="cv-sketch__big">LE MARCHÉ</text>
         <text x="1133" y="286" class="cv-sketch__big">EN EUROS</text>
-        <text x="1133" y="440">ce qui ne se</text>
-        <text x="1133" y="463">paie pas en EuroE :</text>
-        <text x="1133" y="490" class="cv-sketch__red">l’essence du tracteur,</text>
-        <text x="1133" y="514" class="cv-sketch__red">une pièce importée…</text>
+        <text x="1133" y="440">ce qui se paie</text>
+        <text x="1133" y="463">en euros :</text>
+        <text x="1133" y="490" class="cv-sketch__red">salaires en euros,</text>
+        <text x="1133" y="514" class="cv-sketch__red">essence, importations</text>
+        <text x="455" y="652" class="cv-sketch__big">SALARIÉS</text>
+        <text x="455" y="673">volontaires</text>
+        <text x="474" y="586" class="cv-sketch__note" style="text-anchor:end">une part du</text>
+        <text x="474" y="608" class="cv-sketch__note" style="text-anchor:end">salaire en EuroE</text>
+        <text x="480" y="140" class="cv-sketch__note">impôts, cotisations</text>
+        <text x="480" y="162" class="cv-sketch__note">payés en EuroE</text>
     </g>
     <g class="cv-sketch__text cv-sketch__center">
-        <text x="{{ cx }}" y="{{ cy - 30 }}" class="cv-sketch__boost">Le boost</text>
-        <text x="{{ cx }}" y="{{ cy + 6 }}">1 EuroE dépensé</text>
-        <text x="{{ cx }}" y="{{ cy + 40 }}" class="cv-sketch__mid">≈ 2,50 EuroE</text>
-        <text x="{{ cx }}" y="{{ cy + 64 }}">de ventes en Europe</text>
-        <text x="{{ cx }}" y="{{ cy + 86 }}" class="cv-sketch__small">(4 tours, hypothèse)</text>
+        <text x="{{ cx }}" y="{{ cy - 26 }}" class="cv-sketch__boost">Le cercle</text>
+        <text x="{{ cx }}" y="{{ cy + 12 }}" class="cv-sketch__mid">se ferme</text>
+        <text x="{{ cx }}" y="{{ cy + 44 }}">les impôts en EuroE</text>
+        <text x="{{ cx }}" y="{{ cy + 68 }}">reviennent à l’Agence</text>
     </g>
 </svg>

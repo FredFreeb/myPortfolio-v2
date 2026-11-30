@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Civitalisme — Rapport économique</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="rapport.css">
+</head>
+<body>
+<header class="cover">
+    <p class="kicker">Projet Civitalisme · Rapport économique</p>
+    <h1>Simulation et financement du Socle Vital Garanti</h1>
+    <p class="sub">Règle de calcul, cercle fermé de l’EuroE, coût réel et bilan budgétaire</p>
+    <p class="meta">Version du 30 novembre 2026 · remplace la version d’avril 2026 · document de travail d’un projet personnel, ouvert à la critique</p>
+</header>
+
+<div class="thesis">
+    <p><strong>Synthèse.</strong> Le coût du Socle Vital Garanti (SVG) ne se mesure pas aux EuroE versés, mais aux EuroE convertis en euros. Les impôts et cotisations payés en EuroE reviennent à l’Agence sans coût ; les importations et les revenus versés en euros sont convertis. Pour la France, environ la moitié des 230 Md€ versés chaque année serait convertie, soit environ 120 Md€. Après les aides remplacées et les impôts encaissés en EuroE au lieu d’euros, il reste environ 50 Md€ par an à financer.</p>
+</div>
+
+<!--MODELE-->
+
+<h2>1. La règle de calcul</h2>
+<p>Le complément est calculé chaque mois sur les ressources du mois précédent. Au-delà de la franchise, chaque euro de ressources en plus retire 70 centimes au complément : le total des ressources augmente donc toujours avec le travail.</p>
+<table>
+    <tr><th>Situation, adulte seul en France</th><th class="n">Ressources</th><th class="n">Complément</th><th class="n">Total</th></tr>
+    <tr><td>Sans revenu</td><td class="n">0 €</td><td class="n">1 530 €</td><td class="n">1 530 €</td></tr>
+    <tr><td>Mi-temps</td><td class="n">850 €</td><td class="n">1 149 €</td><td class="n">1 999 €</td></tr>
+    <tr><td>Temps plein</td><td class="n">1 700 €</td><td class="n">554 €</td><td class="n">2 254 €</td></tr>
+    <tr><td>Seuil de sortie</td><td class="n">≈ 2 492 €</td><td class="n">0 €</td><td class="n">≈ 2 492 €</td></tr>
+</table>
+<p>Seuil de sortie = franchise + panier ÷ 0,7. Pour un foyer, le panier est multiplié par l’échelle d’équivalence : 2 295 € pour un couple, 3 213 € pour un couple avec deux enfants ; la franchise reste à 306 €.</p>
+<p>Sans revenu, le complément dépasse le SMIC net. C’est un choix assumé : les aides actuelles ne permettent pas de vivre dignement, et la transformation du travail par l’IA appelle une sécurité plus forte. La contrepartie est un gain au travail limité à 30 centimes par euro au-delà de la franchise ; ses effets sur l’offre de travail doivent être modélisés.</p>
+
+<h2>2. Le cercle fermé de l’EuroE</h2>
+<p>Un EuroE dépensé par un foyer rémunère, le long de la chaîne de production européenne, trois choses : des importations venues de hors de l’Union, des prélèvements obligatoires, et des revenus nets (salaires et bénéfices).</p>
+<table>
+    <tr><th>Pour 100 EuroE dépensés en France</th><th class="n">Part</th><th>Devenir</th><th>Source</th></tr>
+    <tr><td>Importations hors Union</td><td class="n">≈ 8</td><td>converties en euros</td><td>Insee Première n° 1756 (contenu importé, 2015) ; douanes 2024</td></tr>
+    <tr><td>Impôts et cotisations</td><td class="n">≈ 42</td><td>payés en EuroE, reversés par l’Agence</td><td>Eurostat 2024 : prélèvements 45,3 % du PIB, appliqués aux 92 % restants</td></tr>
+    <tr><td>Salaires et bénéfices nets</td><td class="n">≈ 50</td><td>convertis, sauf la part versée en EuroE</td><td>solde</td></tr>
+</table>
+<h3>2.1 Le taux d’importation hors Union</h3>
+<p>Un panier essentiel produit en Europe contient environ 16 % d’importations indirectes : énergie, pièces, matières. Le loyer en contient 2,5 %, l’électricité 25 %, l’alimentation 23 %, une voiture et son entretien 31 %. Environ la moitié de ces importations vient de l’Union (51 % des importations françaises en 2024) et reste payable en EuroE. Il reste environ 8 %, entre 6 et 11 % selon la composition du panier. Les achats directs hors Union sont exclus par construction, puisqu’ils ne se paient pas en EuroE.</p>
+<h3>2.2 La part convertie</h3>
+<p>Si une part <em>v</em> des revenus nets est versée en EuroE à des salariés volontaires, elle est redépensée et repasse dans le cercle. La part des EuroE émis finalement convertie vaut :</p>
+<div class="formula">Part convertie = (m + n × (1 − v)) ÷ (1 − n × v)</div>
+<p>avec <em>m</em> la part importée hors Union (8 %) et <em>n</em> la part des revenus nets (50 % en France). Le reste revient à l’Agence par les impôts.</p>
+<table>
+    <tr><th>Part des revenus nets versée en EuroE</th><th class="n">0 %</th><th class="n">25 % (central)</th><th class="n">50 %</th></tr>
+    <tr><td>Part convertie en euros</td><td class="n">58 %</td><td class="n">52 %</td><td class="n">44 %</td></tr>
+    <tr><td>Part revenue par les impôts</td><td class="n">42 %</td><td class="n">48 %</td><td class="n">56 %</td></tr>
+    <tr><td>Conversions en France, par an</td><td class="n">134 Md€</td><td class="n">120 Md€</td><td class="n">102 Md€</td></tr>
+</table>
+<p>Cette version supprime le « boost » de 2,30 € présenté en avril : il mélangeait chiffre d’affaires cumulé et création de richesse, et appliquait le taux de fuite à chaque tour alors que le coût l’appliquait une seule fois.</p>
+
+<h2>3. Coût et bilan par pays</h2>
+<table>
+    <tr><th>Pays</th><th class="n">EuroE émis</th><th class="n">Convertis (fourchette)</th><th class="n">Central</th><th class="n">% PIB</th><th class="n">Aides remplacées</th><th class="n">Solde net</th></tr>
+    <tr><td>Allemagne</td><td class="n">≈ 335</td><td class="n">164 à 211</td><td class="n">≈ 191</td><td class="n">4,2 %</td><td class="n">≈ 160</td><td class="n">≈ − 90</td></tr>
+    <tr><td>France</td><td class="n">≈ 230</td><td class="n">102 à 134</td><td class="n">≈ 120</td><td class="n">4,0 %</td><td class="n">≈ 120</td><td class="n">≈ − 50</td></tr>
+    <tr><td>Tchéquie</td><td class="n">≈ 24</td><td class="n">13 à 16,5</td><td class="n">≈ 15</td><td class="n">4,4 %</td><td class="n">≈ 7</td><td class="n">≈ − 10</td></tr>
+    <tr><td>Bulgarie</td><td class="n">≈ 8</td><td class="n">4,7 à 5,8</td><td class="n">≈ 5,3</td><td class="n">4,7 %</td><td class="n">≈ 1,3</td><td class="n">≈ − 4,4</td></tr>
+</table>
+<p>En milliards d’euros par an. EuroE émis : nombre d’adultes × 60 % sous le seuil de sortie × complément moyen égal à 40 % du panier × 12 mois ; ces deux pourcentages sont des hypothèses. Prélèvements : Eurostat 2024 (Allemagne 40,3 %, Bulgarie 30,5 %), Tchéquie 34,0 % en 2023. Solde = aides remplacées − conversions − impôts encaissés en EuroE au lieu d’euros (taux de prélèvements × 92 % × aides remplacées). La taille des foyers n’est pas modélisée.</p>
+
+<h3>3.1 Le financement du solde</h3>
+<p>Le solde serait financé par deux prélèvements, répartis entre les budgets nationaux selon la population :</p>
+<ul>
+    <li>un impôt sur le patrimoine immobilier ;</li>
+    <li>une taxe sur les conversions d’euros ou d’EuroE vers des devises étrangères.</li>
+</ul>
+<p>Leur assiette et leur rendement restent à chiffrer. La baisse des cotisations sur la part des salaires versée en EuroE réduit aussi les recettes en euros ; elle n’est pas encore comptée.</p>
+
+<h2>4. Prix et inflation</h2>
+<p><strong>Inflation importée.</strong> Les dépenses payées en EuroE reposent sur la production européenne : électricité (en France surtout nucléaire et renouvelable), voiture électrique fabriquée en Europe, assurance européenne, train, alimentation produite dans l’Union. Une hausse du pétrole ne pèse que sur la petite part importée de leurs coûts.</p>
+<p><strong>Inflation par la demande et la monnaie.</strong> Le dispositif augmente fortement la demande de biens essentiels et la masse monétaire. Le risque est élevé là où l’offre est rigide, d’abord le logement. Garde-fous à étudier : encadrement des loyers dans les territoires pilotes, investissement dans l’offre, surveillance des marges, interdiction d’un prix différent pour les paiements en EuroE.</p>
+<p><strong>Effet de structure.</strong> En ne payant que des produits européens, l’EuroE déplace la demande vers l’agriculture et l’industrie de l’Union. Un magasin peut choisir de n’accepter que l’EuroE et de ne vendre que des produits européens. L’effet sur les prix de cette préférence n’est pas modélisé.</p>
+
+<h2>5. Stabilisateur automatique</h2>
+<p>Le droit est recalculé chaque mois sur les ressources du mois précédent, sans demande à déposer. Une perte de revenu est compensée dès le mois suivant, à hauteur de 70 %. En récession, le dispositif maintient un plancher de consommation plus vite que des aides instruites au cas par cas. Le risque symétrique est un pic de conversions si les entreprises en difficulté convertissent massivement leurs EuroE : la plateforme doit prévoir des délais et des plafonds de conversion en cas de tension.</p>
+
+<h2>6. Limites et travaux à mener</h2>
+<ul>
+    <li>Remplacer les hypothèses de 60 % et 40 % par les données de revenus par décile, et modéliser la taille des foyers.</li>
+    <li>Mesurer le comportement réel : part des salaires acceptée en EuroE, part des impôts payée en EuroE, effets sur l’emploi d’un taux de retrait de 70 %.</li>
+    <li>Actualiser le contenu importé avec des données récentes (tables FIGARO d’Eurostat) et par pays.</li>
+    <li>Chiffrer l’impôt sur le patrimoine immobilier, la taxe sur les conversions en devises et la baisse des cotisations.</li>
+    <li>Chiffrer la retraite à 60 ans, les compléments handicap et l’aide aux entreprises, non compris ici.</li>
+    <li>Modéliser les prix, en particulier les loyers.</li>
+</ul>
+
+<footer class="end">
+    <ol class="refs">
+        <li>Insee, « Le “made in France” : 81 % de la consommation totale des ménages », Insee Première n° 1756, juin 2019 (données 2015).</li>
+        <li>Direction générale du Trésor et douanes, répartition géographique des importations françaises, 2024.</li>
+        <li>Eurostat, Tax revenue statistics, 2024 (gov_10a_taxag) ; Commission européenne, rapport pays Tchéquie (2023).</li>
+        <li>BCE, « The transmission of exchange rate changes to euro area inflation », Bulletin économique 3/2020.</li>
+        <li>Eurostat, seuils de risque de pauvreté (enquête 2024) ; population au 1<sup>er</sup> janvier 2025 ; SESPROS 2024.</li>
+        <li>OCDE, Basic income or a single tapering rule?, 2023.</li>
+    </ol>
+</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Génère les PDF des rapports Civitalisme (public/documents) à partir de docs/rapports/SVG-*.html.
+# Le commentaire <!--MODELE--> est remplacé par docs/rapports/_modele.html (le modèle commun à jour).
+# Nécessite Google Chrome ou Chromium et Python 3. Usage : bin/build-rapports
+set -euo pipefail
+cd "$(dirname "$0")/.."
+chrome=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+tmp=$(mktemp -d)
+cp docs/rapports/rapport.css "$tmp/"
+for src in docs/rapports/SVG-*.html; do
+    name=$(basename "${src%.html}")
+    python3 -I -c 'import sys; m=open(sys.argv[2]).read(); sys.stdout.write(open(sys.argv[1]).read().replace("<!--MODELE-->", m))' \
+        "$src" docs/rapports/_modele.html > "$tmp/$name.html"
+    "$chrome" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 \
+        --print-to-pdf="public/documents/$name.pdf" "file://$tmp/$name.html" 2>/dev/null
+    echo "public/documents/$name.pdf"
+done
+rm -rf "$tmp"

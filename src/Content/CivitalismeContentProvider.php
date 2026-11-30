@@ -18,11 +18,13 @@ final class CivitalismeContentProvider
      *   foyer   = 1 / +0,5 par adulte en plus / +0,3 par enfant
      * Exemples : France, panier 1 530 €, franchise 306 €.
  *
- * Circuit (décision du 29 novembre 2026) : les EuroE recirculent entre entreprises agréées ;
- * seule la part convertie en euros pour sortir du circuit (taux de fuite) coûte au budget.
- * Taux de fuite estimé : ≈ 8 % (6 à 11 %) = contenu en importations hors UE d’un panier essentiel produit en Europe
- * (Insee Première n° 1756, données 2015 ; part hors UE des importations ≈ 45 à 55 %, douanes 2024).
- * Boost : recirculation 75 % × (1 − 8 %) = 69 % par tour ; 4 tours ≈ 2,50 EuroE de ventes par EuroE versé.
+ * Cercle fermé (décisions du 30 novembre 2026) : une agence publique, contrôlée et traçable, calcule et émet
+ * les EuroE ; ils circulent entre entreprises européennes ; impôts et cotisations payables en EuroE reviennent
+ * à l’Agence, qui les reverse ; le reste est converti en euros par les banques, et ces conversions coûtent au budget.
+ * Pour 1 EuroE dépensé : ≈ 8 % d’importations hors UE (Insee Première n° 1756 ; douanes 2024),
+ * prélèvements = taux national × 92 % (Eurostat 2024 : FR 45,3 %, DE 40,3 %, BG 30,5 % ; CZ 34,0 % en 2023),
+ * revenus nets = le reste, dont une part v versée en EuroE aux salariés volontaires (0, 25 %, 50 %).
+ * Part convertie = (0,08 + net × (1 − v)) ÷ (1 − net × v) : France ≈ 52 % (44 à 58 %).
      *
      * @return array<string, mixed>
      */
@@ -56,37 +58,37 @@ final class CivitalismeContentProvider
 
             'how' => [
                 'eyebrow' => 'Le fonctionnement',
-                'title'   => 'L’EuroE tourne dans l’économie avant d’en sortir',
-                'lead'    => 'Les aides sont versées en EuroE, une monnaie à part du marché classique, qui reste en euros. Une fois dépensé, l’EuroE ne disparaît pas : le commerçant paie ses fournisseurs avec, qui paient à leur tour d’autres entreprises agréées. Il n’est converti en euros que pour ce qui ne peut pas se payer en EuroE.',
+                'title'   => 'Un cercle fermé : l’EuroE circule, puis revient',
+                'lead'    => 'Les aides sont versées en EuroE, une monnaie à part du marché classique, qui reste en euros. Une fois dépensé, l’EuroE circule entre entreprises européennes. Une partie revient à l’Agence par les impôts et cotisations payés en EuroE ; le reste est converti en euros.',
                 'steps' => [
-                    ['title' => 'Calcul', 'body' => 'L’Agence européenne du Socle Vital compare les ressources du foyer au panier vital, avec les données que l’administration possède déjà.'],
-                    ['title' => 'Émission', 'body' => 'La Banque centrale européenne émet les EuroE à partir de montants globaux. Votre banque les crédite sur votre compte CDC le 1er du mois.'],
-                    ['title' => 'Dépense', 'body' => 'Vous payez par carte vos dépenses essentielles chez un commerçant agréé : loyer, courses, énergie, transport, santé, éducation, téléphone.'],
-                    ['title' => 'Recirculation', 'body' => 'Le commerçant paie ses fournisseurs et sous-traitants agréés en EuroE, qui font de même. Le même EuroE fait plusieurs tours : c’est le « boost ».'],
-                    ['title' => 'Sortie', 'body' => 'Un agriculteur paie ses semences et son matériel européens en EuroE, mais pas l’essence de son tracteur. Pour cette part seulement, sa banque convertit ses EuroE en euros. Ces conversions sont le coût réel.'],
+                    ['title' => 'Calcul', 'body' => 'Une agence publique européenne, contrôlée et entièrement traçable, compare les ressources du foyer au panier vital, avec les données que l’administration possède déjà.'],
+                    ['title' => 'Émission', 'body' => 'L’Agence émet les EuroE. Votre banque les crédite sur votre compte CDC le 1er du mois.'],
+                    ['title' => 'Dépense', 'body' => 'Vous payez par carte une dépense essentielle, produite en Europe, chez un commerçant agréé. Le code-barres indique si le produit est éligible.'],
+                    ['title' => 'Circulation', 'body' => 'Le commerçant paie ses fournisseurs européens en EuroE, qui font de même. Les salaires restent en euros ; un salarié volontaire peut en recevoir une partie en EuroE.'],
+                    ['title' => 'Retour', 'body' => 'Les entreprises paient leurs impôts et cotisations en EuroE. Ils reviennent à l’Agence, qui les reverse le mois suivant : le cercle se ferme.'],
+                    ['title' => 'Conversion', 'body' => 'Pour le reste, l’entreprise peut convertir ses EuroE en euros auprès de sa banque : salaires versés en euros, essence, importations. Ces conversions sont le coût réel.'],
                     ['title' => 'Fin du mois', 'body' => 'Le solde non dépensé des foyers expire, puis le droit est recalculé.'],
                 ],
-                'boost' => 'Si, à chaque tour, 75 % des EuroE reçus sont redépensés dans le circuit et que 8 % de ces dépenses en sortent, 1 EuroE dépensé par un foyer fait environ 2,50 EuroE de ventes dans des entreprises européennes en quatre tours (1 + 0,69 + 0,48 + 0,33).',
-                'note' => 'Taux de fuite estimé à partir des comptes nationaux : un panier essentiel produit en Europe contient environ 16 % d’importations indirectes (énergie, pièces, matières), dont la moitié environ vient de l’Union. Reste environ 8 % hors Union, entre 6 et 11 % selon les hypothèses (Insee, données 2015 ; douanes, 2024). C’est une estimation, pas une mesure sur le terrain. Les 75 % redépensés restent une hypothèse, et des ventes cumulées ne sont pas de la richesse créée. L’estimation suppose que salaires et impôts ne forcent pas de conversion : si les entreprises devaient convertir pour les payer, la fuite serait bien plus élevée.',
+                'note' => 'Sur 100 EuroE dépensés par un foyer en France, environ 8 paient des importations hors de l’Union, environ 42 des impôts et cotisations, et environ 50 des salaires et des bénéfices. Les impôts reviennent à l’Agence. Les importations, et les salaires et bénéfices versés en euros, sont convertis. Si un quart des salaires et bénéfices est versé en EuroE et redépensé, environ 52 % des EuroE émis finissent convertis (44 à 58 % selon cette part). Sources : Insee, douanes, Eurostat ; la part versée en EuroE est une hypothèse.',
                 'shield' => [
                     'title' => 'Un amortisseur face à l’inflation importée',
-                    'lead' => 'Quand le prix de l’essence monte, les dépenses essentielles payées en EuroE dépendent surtout de ce qui est produit en Europe :',
+                    'lead' => 'L’EuroE paie des dépenses essentielles produites en Europe. Quand le prix de l’essence monte, elles en dépendent peu :',
                     'items' => [
                         ['title' => 'Électricité', 'body' => 'produite en Europe, en France surtout nucléaire et renouvelable : payée en EuroE.'],
-                        ['title' => 'Voiture', 'body' => 'un modèle éligible fabriqué en Europe, comme ceux de Renault, Peugeot, Škoda ou BMW, et son entretien : payés en EuroE.'],
+                        ['title' => 'Voiture', 'body' => 'électrique et fabriquée en Europe, avec son entretien : payée en EuroE. Pour décarboner, les voitures thermiques ne sont pas éligibles.'],
                         ['title' => 'Assurance', 'body' => 'payée en EuroE, sauf si l’assureur est établi hors d’Europe.'],
                         ['title' => 'Train et transports peu polluants', 'body' => 'payés en EuroE.'],
-                        ['title' => 'Alimentation', 'body' => 'produite en Europe : les pommes de terre oui, le café ou les bananes non.'],
-                        ['title' => 'Essence', 'body' => 'pas payable en EuroE. Quand un producteur en a besoin, sa banque convertit cette part seulement.'],
+                        ['title' => 'Alimentation', 'body' => 'produite dans l’Union : bananes de Guadeloupe ou tomates d’Espagne oui, tomates du Maroc non.'],
+                        ['title' => 'Essence', 'body' => 'payée en euros. Pour un salarié rural, l’employeur peut la prendre en charge, ou verser cette part du salaire en euros.'],
                     ],
-                    'note' => 'Une hausse de l’essence ne pèse donc que sur la petite part importée des coûts des produits du circuit. Cela ne protège pas d’une hausse des prix due à la création de monnaie elle-même, qui reste à modéliser.',
+                    'note' => 'Un magasin peut choisir de n’accepter que l’EuroE et de ne vendre que des produits européens. La demande pousse alors à produire en Europe, à cultiver les terres agricoles plutôt qu’à les bétonner. Cela ne protège pas d’une hausse des prix due à la création de monnaie elle-même, qui reste à modéliser.',
                 ],
             ],
 
             'amount' => [
                 'eyebrow' => 'Le montant',
                 'title'   => 'Plus vous gagnez, moins le complément est élevé',
-                'lead'    => 'Mais il baisse moins vite que vos ressources ne montent : gagner plus augmente toujours le total.',
+                'lead'    => 'Mais il baisse moins vite que vos ressources ne montent : gagner plus augmente toujours le total. Sans revenu, le complément dépasse volontairement le SMIC net : c’est un choix assumé, pour vivre dignement face aux transformations du travail liées à l’IA.',
                 'formula' => 'Complément = Panier vital − 70 % × (Ressources − Franchise)',
                 'parameters' => [
                     ['value' => '1 530 €', 'title' => 'Le panier vital', 'body' => 'Le complément maximal d’un adulte seul en France, par mois. Il vaut 120 % du seuil de pauvreté, suit les salaires et conserve au moins 95 % du pouvoir d’achat de l’année précédente.'],
@@ -104,7 +106,7 @@ final class CivitalismeContentProvider
                 ],
                 'household' => [
                     'title' => 'Et pour un couple ou une famille ?',
-                    'rule'  => 'Le panier compte 1 pour le premier adulte, 0,5 par adulte en plus et 0,3 par enfant. La franchise reste à 306 €.',
+                    'rule'  => 'Le calcul porte sur le foyer déclaré, car les frais sont partagés. Le panier compte 1 pour le premier adulte, 0,5 par adulte en plus et 0,3 par enfant. La franchise reste à 306 €. Les ressources comprennent les revenus et le patrimoine.',
                     'examples' => [
                         ['label' => 'Adulte seul', 'factor' => '× 1', 'amount' => '1 530 €'],
                         ['label' => 'Couple', 'factor' => '× 1,5', 'amount' => '2 295 €'],
@@ -138,7 +140,7 @@ final class CivitalismeContentProvider
                 'title'   => 'Le complément remplace, il ne s’empile pas',
                 'groups'  => [
                     ['status' => 'now', 'label' => 'Remplacé dès le départ', 'items' => ['Assurance chômage', 'Minima sociaux et prime d’activité', 'Aides au logement', 'Prestations familiales']],
-                    ['status' => 'later', 'label' => 'Remplacé progressivement', 'items' => ['Retraites des personnes nées à partir des années 1980, génération par génération', 'Avec une épargne retraite d’entreprise en complément']],
+                    ['status' => 'later', 'label' => 'Remplacé progressivement', 'items' => ['Retraites : l’âge de départ ramené progressivement à 60 ans, génération par génération', 'Avec une épargne retraite en euros en complément']],
                     ['status' => 'apart', 'label' => 'Traité à part', 'items' => ['Handicap : des compléments dédiés, en plus du socle', 'Aide aux entreprises en difficulté : à modéliser']],
                     ['status' => 'same', 'label' => 'Inchangé', 'items' => ['Salaires, salaire minimum et conventions collectives', 'Retraites des générations plus âgées', 'Euro classique, épargne et propriété']],
                 ],
@@ -147,14 +149,14 @@ final class CivitalismeContentProvider
 
             'cost' => [
                 'eyebrow' => 'Le coût',
-                'title'   => 'Ce qui coûte vraiment : la part qui sort du circuit',
-                'lead'    => 'Premier ordre de grandeur pour la France, par an. Tout dépend du taux de fuite, estimé à partir des comptes nationaux mais jamais mesuré sur le terrain.',
+                'title'   => 'Ce qui coûte vraiment : les EuroE convertis en euros',
+                'lead'    => 'Premier ordre de grandeur pour la France, par an. Les impôts payés en EuroE reviennent à l’Agence ; seules les conversions en euros pèsent sur le budget.',
                 'highlight' => [
-                    ['value' => '≈ 230 Md€', 'label' => 'EuroE versés aux foyers', 'detail' => 'environ 8 % du PIB, dépensés dans le circuit'],
-                    ['value' => '≈ 18 Md€', 'label' => 'Coût réel estimé', 'detail' => 'conversions en euros avec un taux de fuite d’environ 8 % ; 14 à 25 Md€ entre 6 et 11 %', 'accent' => true],
-                    ['value' => '≈ 120 Md€', 'label' => 'Aides remplacées', 'detail' => 'versées aujourd’hui en euros : chômage, minima, logement, famille'],
+                    ['value' => '≈ 230 Md€', 'label' => 'EuroE versés aux foyers', 'detail' => 'environ 8 % du PIB, dépensés en Europe'],
+                    ['value' => '≈ 120 Md€', 'label' => 'Convertis en euros', 'detail' => 'environ la moitié des EuroE ; 102 à 134 Md€ selon la part des salaires versée en EuroE', 'accent' => true],
+                    ['value' => '≈ 50 Md€', 'label' => 'Solde à financer', 'detail' => '120 Md€ d’aides remplacées, moins les conversions et 50 Md€ d’impôts encaissés en EuroE au lieu d’euros'],
                 ],
-                'caveat' => 'Sur le papier, les aides remplacées dépassent le coût réel. Ce n’est pas un gain acquis : il suppose que les entreprises gardent et réutilisent les EuroE qu’elles reçoivent. Que deviennent ces EuroE accumulés, et faudra-t-il un jour les convertir ? Ce point reste à définir. Hors retraites et leur transition, handicap, aide aux entreprises et effets sur les prix.',
+                'caveat' => 'Le complément coûte plus que les aides actuelles, et c’est voulu : seules, elles ne permettent pas de vivre dignement, et le passage à l’IA demande une sécurité plus forte. Le solde serait financé par un impôt sur le patrimoine immobilier et par une taxe sur les conversions vers des devises étrangères, répartis entre budgets nationaux selon la population. Leur rendement reste à chiffrer. Hors retraites et leur transition, handicap, aide aux entreprises et effets sur les prix.',
                 'details' => 'Voir les quatre pays et la méthode',
                 'rows' => $this->costRows(),
                 'tableNote' => $this->costNote(),
@@ -168,7 +170,7 @@ final class CivitalismeContentProvider
                     ['title' => 'Moins de non-recours', 'body' => 'Le droit ne dépend plus d’une demande.'],
                     ['title' => 'Une seule règle', 'body' => 'Licenciement, reconversion ou séparation : le calcul s’ajuste le mois suivant.'],
                     ['title' => 'Travailler plus rapporte', 'body' => 'Dans la formule, un euro gagné en plus augmente toujours le total.'],
-                    ['title' => 'Un boost pour l’économie européenne', 'body' => 'L’EuroE est dépensé et redépensé chez des entreprises agréées avant de sortir du circuit.'],
+                    ['title' => 'Un soutien à la production européenne', 'body' => 'L’EuroE ne paie que des produits et services européens : la demande soutient l’agriculture et l’industrie de l’Union.'],
                     ['title' => 'Moins exposé à l’inflation importée', 'body' => 'Les dépenses essentielles payées en EuroE reposent sur la production européenne, pas sur l’essence importée.'],
                 ],
                 'cons'    => [
@@ -176,8 +178,8 @@ final class CivitalismeContentProvider
                     ['title' => 'Un gain au travail limité', 'body' => 'Garder 30 centimes sur un euro peut freiner la reprise d’heures. À modéliser.'],
                     ['title' => 'Des retraites à financer deux fois', 'body' => 'Pendant environ 25 ans, pensions actuelles et montée en charge du socle se cumulent.'],
                     ['title' => 'Un cadre contraignant', 'body' => 'L’expiration mensuelle complique les grosses dépenses, et la liste des commerces agréés créera des cas limites.'],
-                    ['title' => 'Un taux de fuite estimé, pas mesuré', 'body' => 'Tout le chiffrage en dépend. L’estimation de 8 % suppose que salaires et impôts ne forcent pas de conversion en euros.'],
-                    ['title' => 'Des EuroE qui s’accumulent', 'body' => 'Ce que les entreprises gardent en EuroE, et pour combien de temps, reste à définir. Une masse croissante de monnaie peut aussi peser sur les prix.'],
+                    ['title' => 'Une part convertie incertaine', 'body' => 'Le coût dépend de la part des salaires que les salariés acceptent en EuroE. Elle n’a jamais été observée.'],
+                    ['title' => 'Des impôts encaissés en EuroE', 'body' => 'Les impôts payés en EuroE ne financent plus les services publics en euros : environ 50 Md€ par an à compenser en France.'],
                 ],
             ],
 
@@ -186,11 +188,12 @@ final class CivitalismeContentProvider
                 'title'   => 'Les questions fréquentes',
                 'items'   => [
                     ['q' => 'Est-ce un revenu universel ?', 'a' => 'Non. Le montant dépend des ressources et de la composition du foyer, et il tombe à zéro au-delà d’un certain niveau de ressources.'],
-                    ['q' => 'Qui calcule, qui crée la monnaie, qui verse ?', 'a' => 'L’Agence européenne du Socle Vital, à créer, calcule les droits. La Banque centrale européenne émet les EuroE à partir de montants globaux, sans choisir les bénéficiaires. Votre banque crédite votre compte, sans accéder au calcul ni aux données fiscales. Le commerçant agréé paie ses propres fournisseurs agréés en EuroE et ne les convertit en euros que pour ce qui doit être acheté hors du circuit.'],
-                    ['q' => 'Qui paie ?', 'a' => 'Le budget paie les conversions : chaque fois qu’une entreprise doit transformer des EuroE en euros pour un achat hors du circuit. En France, ce serait environ 18 Md€ par an pour un taux de fuite estimé à 8 %, entre 14 et 25 Md€ de 6 à 11 %. En face, environ 120 Md€ d’aides versées aujourd’hui en euros seraient remplacées. Ce bilan repose sur des hypothèses non vérifiées, et le rôle prévu pour la BCE doit être validé juridiquement.'],
-                    ['q' => 'Qu’est-ce que le taux de fuite ?', 'a' => 'C’est la part des EuroE convertie en euros, parce qu’une entreprise doit payer quelque chose qui ne se paie pas en EuroE, comme l’essence d’un tracteur ou une pièce fabriquée hors d’Europe. Plus il est bas, plus l’EuroE fait de tours dans l’économie et moins le dispositif coûte. D’après les comptes nationaux, environ 8 % de la valeur d’un panier essentiel produit en Europe vient d’importations hors Union (6 à 11 % selon les hypothèses). C’est une estimation : seule une expérimentation permettrait de le mesurer.'],
-                    ['q' => 'Que deviennent ma retraite et les aides liées au handicap ?', 'a' => 'La retraite bascule progressivement pour les personnes nées à partir des années 1980, avec une épargne d’entreprise en complément ; les modalités restent à chiffrer. Les besoins liés au handicap font l’objet de compléments à part.'],
-                    ['q' => 'Pourquoi l’argent expire-t-il à la fin du mois ?', 'a' => 'C’est un droit mensuel, pas une épargne. L’épargne reste en euros classiques. Une avance pour les grosses dépenses, comme une caution, est à l’étude.'],
+                    ['q' => 'Qui calcule, qui crée la monnaie, qui verse ?', 'a' => 'L’Agence européenne du Socle Vital, une agence publique à créer, calcule les droits et émet les EuroE. Elle est contrôlée et chaque EuroE est traçable, pour empêcher les détournements. Votre banque crédite votre compte, sans accéder au calcul ni aux données fiscales. Le commerçant paie ses fournisseurs européens et ses impôts en EuroE, et convertit le reste en euros auprès de sa banque.'],
+                    ['q' => 'Qui paie ?', 'a' => 'Le budget paie les conversions : chaque fois qu’une entreprise transforme des EuroE en euros. En France, environ 120 Md€ par an, soit la moitié des EuroE versés. Les impôts payés en EuroE reviennent à l’Agence et ne coûtent rien en euros. En face, environ 120 Md€ d’aides versées aujourd’hui en euros disparaissent, mais l’État perd environ 50 Md€ d’impôts encaissés désormais en EuroE. Reste environ 50 Md€ par an, à financer par un impôt sur le patrimoine immobilier et une taxe sur les conversions vers des devises étrangères.'],
+                    ['q' => 'Pourquoi les impôts payés en EuroE ferment-ils le cercle ?', 'a' => 'Sans eux, une entreprise qui reçoit des EuroE finirait par tout convertir en euros, et le coût égalerait les EuroE versés. En payant ses impôts et cotisations en EuroE, elle les rend à l’Agence, qui les reverse le mois suivant aux foyers. Ces EuroE tournent sans coûter un euro au budget.'],
+                    ['q' => 'Puis-je recevoir une partie de mon salaire en EuroE ?', 'a' => 'Oui, si vous le souhaitez. Cette part réduit les cotisations patronales et salariales. Vous pouvez aussi convertir vos EuroE en épargne en euros, comme un plan d’épargne ou de retraite. Votre épargne, vos actions et vos voyages à l’étranger restent en euros.'],
+                    ['q' => 'Que deviennent ma retraite et les aides liées au handicap ?', 'a' => 'L’âge de départ serait ramené progressivement à 60 ans, génération par génération, comme les réformes qui l’ont reculé, mais dans l’autre sens. Une épargne retraite en euros complète le socle ; le coût reste à chiffrer. Les besoins liés au handicap font l’objet de compléments à part.'],
+                    ['q' => 'Pourquoi l’argent expire-t-il à la fin du mois ?', 'a' => 'C’est un droit mensuel, pas une épargne. L’épargne reste en euros classiques. Pour les gros équipements, la piste est la location avec entretien et réparations compris, qui limite aussi la pollution. Déménagement et autres grosses dépenses restent à traiter.'],
                     ['q' => 'Les prix ne vont-ils pas monter ?', 'a' => 'Face à l’inflation importée, comme une hausse de l’essence, l’EuroE amortit le choc : électricité, voiture européenne, assurance, train et alimentation européenne se paient en EuroE et dépendent peu des importations. En revanche, une demande supplémentaire sur les biens essentiels, dont les loyers, et la création de monnaie peuvent faire monter les prix. Ces effets restent à modéliser.'],
                     ['q' => 'Est-ce réalisable, et qui porte le projet ?', 'a' => 'Le Civitalisme est un projet personnel, porté par une seule personne, sans étiquette partisane. Le projet demanderait une base juridique européenne et l’accord d’États membres sur des compétences aujourd’hui largement nationales. Rien n’est acquis.'],
                 ],
@@ -201,11 +204,11 @@ final class CivitalismeContentProvider
                 'items' => [
                     ['term' => 'SVG', 'def' => 'Socle Vital Garanti : le droit au complément mensuel.'],
                     ['term' => 'CDC', 'def' => 'Compte de Dépenses Conditionnées : le compte qui reçoit le complément.'],
-                    ['term' => 'EuroE', 'def' => 'La monnaie du CDC, utilisable seulement chez les commerçants agréés.'],
+                    ['term' => 'EuroE', 'def' => 'La monnaie du CDC, émise par l’Agence, pour des dépenses essentielles produites en Europe.'],
                     ['term' => 'Panier vital', 'def' => '120 % du seuil de pauvreté national, ajusté à la taille du foyer.'],
                     ['term' => 'Franchise', 'def' => 'La part des ressources qui ne réduit pas le complément.'],
-                    ['term' => 'Taux de fuite', 'def' => 'La part des EuroE convertie en euros pour payer ce qui ne se paie pas en EuroE. Estimée à environ 8 %. C’est elle qui coûte au budget.'],
-                    ['term' => 'Boost', 'def' => 'L’effet d’un EuroE redépensé plusieurs fois entre entreprises agréées : environ 2,50 EuroE de ventes pour 1 EuroE versé.'],
+                    ['term' => 'Retour', 'def' => 'Les impôts et cotisations payés en EuroE, que l’Agence reverse le mois suivant.'],
+                    ['term' => 'Conversion', 'def' => 'Le passage d’EuroE en euros par une entreprise. C’est elle qui coûte au budget : environ la moitié des EuroE versés.'],
                 ],
             ],
 
@@ -255,6 +258,7 @@ final class CivitalismeContentProvider
                     ['label' => 'Éq(h)', 'value' => '1 pour le premier adulte, 0,5 par adulte en plus, 0,3 par enfant.'],
                     ['label' => 'Franchise', 'value' => '20 % du panier national d’un adulte seul.'],
                     ['label' => 'Taux de retrait', 'value' => '70 % des ressources au-delà de la franchise.'],
+                    ['label' => 'Ressources', 'value' => 'Revenus et patrimoine du foyer déclaré, le mois précédent.'],
                     ['label' => 'Seuil de sortie', 'value' => 'Adulte seul : franchise + panier ÷ 0,7, soit environ 1,63 fois le panier.'],
                 ],
                 'countries' => $this->countryRows(),
@@ -264,22 +268,23 @@ final class CivitalismeContentProvider
             'circuit' => [
                 'eyebrow' => 'Le circuit',
                 'title'   => 'Six étapes chaque mois',
-                'lead'    => 'Trois fonctions séparées : l’Agence calcule, la BCE émet, les banques distribuent. Les EuroE recirculent ensuite entre entreprises agréées.',
+                'lead'    => 'L’Agence calcule et émet, les banques distribuent et convertissent. Les EuroE circulent entre entreprises européennes, puis reviennent par les impôts ou sont convertis.',
                 'steps'   => [
                     ['title' => 'Calcul', 'body' => 'L’Agence établit les droits à partir des données fiscales et sociales du mois précédent.'],
-                    ['title' => 'Émission', 'body' => 'La BCE émet les EuroE à partir de montants globaux ; les banques créditent les comptes le 1er du mois.'],
-                    ['title' => 'Dépense', 'body' => 'Le bénéficiaire paie chez un prestataire agréé, par des rails européens (TIPS, TARGET, Wero).'],
-                    ['title' => 'Recirculation', 'body' => 'Le prestataire règle ses fournisseurs et sous-traitants agréés en EuroE ; ceux-ci font de même.'],
-                    ['title' => 'Sortie', 'body' => 'Une entreprise convertit des EuroE en euros pour ses achats hors du circuit. La conversion est financée par le budget ; les EuroE convertis sont détruits.'],
-                    ['title' => 'Expiration', 'body' => 'Le solde non dépensé des foyers disparaît en fin de mois, puis le droit est recalculé. Les règles de détention par les entreprises restent à fixer.'],
+                    ['title' => 'Émission', 'body' => 'L’Agence, publique, contrôlée et traçable, émet les EuroE ; les banques créditent les comptes le 1er du mois.'],
+                    ['title' => 'Dépense', 'body' => 'Le bénéficiaire paie chez un prestataire agréé, par des rails européens (TIPS, TARGET, Wero). Le code-barres indique l’éligibilité.'],
+                    ['title' => 'Circulation', 'body' => 'Le prestataire règle ses fournisseurs européens en EuroE ; les salariés volontaires peuvent recevoir une part de leur salaire en EuroE.'],
+                    ['title' => 'Retour', 'body' => 'Impôts et cotisations sont payables en EuroE ; l’Agence les reverse le mois suivant.'],
+                    ['title' => 'Conversion', 'body' => 'Une entreprise peut convertir ses EuroE en euros auprès de sa banque. La conversion est financée par le budget ; les EuroE convertis sont détruits.'],
+                    ['title' => 'Expiration', 'body' => 'Le solde non dépensé des foyers disparaît en fin de mois, puis le droit est recalculé. Les entreprises gardent leurs EuroE.'],
                 ],
                 'details' => [
                     [
                         'title' => 'La plateforme et la protection des données',
                         'items' => [
                             'Identité : portefeuille européen d’identité numérique, preuve de résidence et de situation familiale.',
-                            'Registre à accès contrôlé, tenu par la BCE et les banques centrales nationales.',
-                            'Seule l’Agence traite les données personnelles ; la BCE reçoit des montants globaux et les banques n’accèdent pas au calcul.',
+                            'Registre traçable à accès contrôlé : chaque EuroE est suivi de l’émission à la conversion, pour empêcher les détournements.',
+                            'Seule l’Agence traite les données personnelles ; les banques n’accèdent pas au calcul.',
                             'Contrôle : Cour des comptes européenne, autorités nationales, tableaux de bord publics en données agrégées.',
                         ],
                     ],
@@ -287,13 +292,15 @@ final class CivitalismeContentProvider
                         'title' => 'La Charte SVG : où l’EuroE est accepté',
                         'items' => [
                             'Logement : loyer et charges de la résidence principale.',
-                            'Alimentation : produits de première nécessité, hors alcool et tabac.',
+                            'Deux critères cumulés : un besoin essentiel, et un produit ou service fabriqué dans l’Union, régions ultrapériphériques comprises (Guadeloupe, Martinique, La Réunion…).',
+                            'Alimentation : produits de première nécessité produits dans l’Union, hors alcool et tabac.',
                             'Énergie : électricité, gaz et chaleur de la résidence principale.',
-                            'Transport : transports publics et mobilités actives.',
+                            'Transport : transports publics, mobilités actives, voiture électrique fabriquée en Europe et son entretien. Carburant exclu.',
+                            'Assurance : auprès d’un assureur établi en Europe.',
                             'Santé : soins et produits reconnus par les systèmes de santé.',
                             'Éducation : scolarité et formation professionnelle certifiée.',
                             'Téléphone et internet.',
-                            'Exclus : luxe, jeux d’argent, épargne, retrait et transfert. La liste serait publique et révisée chaque année.',
+                            'Exclus : luxe, jeux d’argent, épargne, retrait et transfert. La liste serait publique, révisée chaque année et lisible dans le code-barres.',
                         ],
                     ],
                     [
@@ -310,16 +317,16 @@ final class CivitalismeContentProvider
             'cost' => [
                 'eyebrow' => 'Coût et risques',
                 'title'   => 'Premier chiffrage dans quatre pays',
-                'lead'    => 'En milliards d’euros par an. Le coût réel est la conversion des EuroE qui sortent du circuit ; il dépend d’un taux de fuite estimé à environ 8 %, jamais mesuré sur le terrain. Aucun total pour l’Union n’est avancé à ce stade.',
+                'lead'    => 'En milliards d’euros par an. Le coût réel est la conversion des EuroE en euros ; les impôts payés en EuroE reviennent à l’Agence sans coût. Aucun total pour l’Union n’est avancé à ce stade.',
                 'rows' => $this->costRows(),
                 'tableNote' => $this->costNote(),
                 'method' => $this->costMethod(),
                 'risks' => [
-                    ['title' => 'Taux de fuite', 'body' => 'En France, 14 à 25 Md€ de conversions par an entre 6 et 11 %. L’estimation repose sur des données de 2015 et suppose que salaires et impôts ne forcent pas de conversion : sinon, la fuite serait bien plus élevée.'],
-                    ['title' => 'EuroE accumulés', 'body' => 'Les EuroE non convertis s’accumulent chez les entreprises. Leur durée de validité, leur plafond et leur éventuelle conversion future restent à définir ; c’est la condition du bilan affiché.'],
-                    ['title' => 'Monnaie et prix', 'body' => 'Une monnaie qui circule entre entreprises augmente la masse monétaire : risque d’inflation, surtout sur le logement et l’énergie.'],
+                    ['title' => 'Part convertie', 'body' => 'En France, 102 à 134 Md€ de conversions par an, selon la part des salaires versée en EuroE (50 % à 0 %). Données de 2015 à 2024, à actualiser.'],
+                    ['title' => 'Recettes en euros', 'body' => 'Les impôts payés en EuroE ne financent plus les services publics en euros : environ 50 Md€ par an en France. L’impôt sur le patrimoine immobilier et la taxe sur les conversions en devises étrangères doivent être chiffrés.'],
+                    ['title' => 'Monnaie et prix', 'body' => 'Une monnaie émise par l’Agence et qui circule entre entreprises augmente la masse monétaire : risque d’inflation, surtout sur le logement et l’énergie.'],
                     ['title' => 'Perdants du remplacement', 'body' => 'Sans lien avec l’ancien salaire, le socle couvre moins bien certains foyers que l’assurance chômage.'],
-                    ['title' => 'Transition des retraites', 'body' => 'Double charge pendant environ 25 ans.'],
+                    ['title' => 'Transition des retraites', 'body' => 'Ramener progressivement le départ à 60 ans a un coût, à chiffrer.'],
                     ['title' => 'Prix', 'body' => 'La demande se concentre sur des biens essentiels, dont les loyers.'],
                     ['title' => 'Travail', 'body' => 'Un taux de retrait de 70 % est élevé ; ses effets sur l’emploi restent à modéliser.'],
                     ['title' => 'Usage et fraude', 'body' => 'Dépenses exceptionnelles, commerces hybrides et contrôle des prestataires agréés.'],
@@ -332,9 +339,9 @@ final class CivitalismeContentProvider
                 'title'   => 'Les points à faire valider',
                 'lead'    => 'Aucune conformité n’est établie à ce stade. Ces questions demandent un avis juridique indépendant.',
                 'points' => [
-                    ['title' => 'Rôle de la BCE', 'body' => 'L’article 127 TFUE fixe ses missions et l’article 123 interdit le financement monétaire des pouvoirs publics. La compatibilité d’une émission destinée à financer un droit social, puis d’une monnaie qui circule entre entreprises, est la question la plus sensible.'],
+                    ['title' => 'Une monnaie émise par une agence', 'body' => 'Dans la zone euro, la politique monétaire est une compétence exclusive de l’Union (article 3 TFUE), confiée à la BCE (article 127). Qu’une agence émette une monnaie convertible à parité est la question la plus sensible. Hors zone euro, une monnaie équivalente serait émise (CzkE en Tchéquie), ou l’EuroE y fonctionnerait de la même manière.'],
                     ['title' => 'Coopération renforcée', 'body' => 'L’article 20 TUE permet à au moins neuf États d’avancer ensemble, mais pas dans les compétences exclusives de l’Union, dont la politique monétaire de la zone euro.'],
-                    ['title' => 'Compétences sociales', 'body' => 'La protection sociale relève largement des États. La base légale de l’Agence et du droit au socle reste à déterminer.'],
+                    ['title' => 'Compétences sociales et fiscales', 'body' => 'La protection sociale et l’impôt relèvent largement des États. Il faut une base légale pour l’Agence, pour le droit au socle et pour accepter les impôts et cotisations en EuroE.'],
                     ['title' => 'Données et algorithmes', 'body' => 'RGPD et règlement européen sur l’IA : minimisation, droit de contester un calcul, qualification du système.'],
                     ['title' => 'Paiements', 'body' => 'Statut de l’EuroE et du compte au regard des règles sur les services de paiement, les crypto-actifs (MiCA) et la résilience numérique (DORA).'],
                 ],
@@ -355,6 +362,7 @@ final class CivitalismeContentProvider
                     ['title' => 'Conventions collectives maintenues', 'body' => 'Elles continuent de fixer les grilles et les conditions de travail.'],
                     ['title' => 'Compensation partielle', 'body' => 'Le socle ne compense au plus que 70 % d’une baisse de salaire.'],
                     ['title' => 'Versement indépendant de l’employeur', 'body' => 'L’employeur ne voit pas le montant reçu. Les effets indirects sur les salaires restent à étudier.'],
+                    ['title' => 'Salaire en EuroE au volontariat', 'body' => 'Aucun salarié n’est obligé d’en recevoir. La part choisie réduit les cotisations et reste convertible en épargne en euros.'],
                 ],
                 'proposals' => [
                     'Associer les partenaires sociaux dès la consultation.',
@@ -379,7 +387,7 @@ final class CivitalismeContentProvider
             'downloads' => [
                 'eyebrow' => 'Téléchargements',
                 'title' => 'Les 8 rapports thématiques',
-                'lead' => 'Ces documents sont antérieurs au modèle actuel (formule, aides remplacées). Le principe de recirculation et de taux de fuite vient du rapport économique. En cas d’écart, cette page fait foi.',
+                'lead' => 'Les huit rapports thématiques, à jour du modèle du cercle fermé (30 novembre 2026). En cas d’écart, cette page fait foi.',
                 'items' => [
                     ['title' => 'Philosophie — IA, travail et dignité', 'href' => '/documents/SVG-Partie-Philosophique.pdf', 'size' => 'PDF'],
                     ['title' => 'Économie — Simulation et financement', 'href' => '/documents/SVG-Partie-Economie.pdf', 'size' => 'PDF'],
@@ -475,18 +483,20 @@ final class CivitalismeContentProvider
     /** @return list<array<string, string>> */
     private function costRows(): array
     {
-        // Conversions = EuroE émis × taux de fuite (6 / 8 / 11 %). PIB implicite : FR 2 990, DE 4 590, CZ 348, BG 114 Md€.
+        // Conversions = EuroE émis × part convertie (v = 50 % / 25 % / 0 % des revenus nets versés en EuroE).
+        // Solde = aides remplacées − conversions − impôts perdus en euros (taux de prélèvements × 92 % × aides).
+        // PIB implicite : FR 2 990, DE 4 590, CZ 348, BG 114 Md€.
         return [
-            ['name' => 'Allemagne', 'gross' => '≈ 335', 'grossPct' => '7,3 %', 'range' => '20 à 37', 'central' => '≈ 27', 'centralPct' => '0,6 %', 'replaced' => '≈ 160'],
-            ['name' => 'France', 'gross' => '≈ 230', 'grossPct' => '7,7 %', 'range' => '14 à 25', 'central' => '≈ 18', 'centralPct' => '0,6 %', 'replaced' => '≈ 120'],
-            ['name' => 'Tchéquie', 'gross' => '≈ 24', 'grossPct' => '6,9 %', 'range' => '1,4 à 2,6', 'central' => '≈ 1,9', 'centralPct' => '0,6 %', 'replaced' => '≈ 7'],
-            ['name' => 'Bulgarie', 'gross' => '≈ 8', 'grossPct' => '7,0 %', 'range' => '0,5 à 0,9', 'central' => '≈ 0,6', 'centralPct' => '0,6 %', 'replaced' => '≈ 1,3'],
+            ['name' => 'Allemagne', 'gross' => '≈ 335', 'grossPct' => '7,3 %', 'range' => '164 à 211', 'central' => '≈ 191', 'centralPct' => '4,2 %', 'replaced' => '≈ 160', 'net' => '≈ − 90'],
+            ['name' => 'France', 'gross' => '≈ 230', 'grossPct' => '7,7 %', 'range' => '102 à 134', 'central' => '≈ 120', 'centralPct' => '4,0 %', 'replaced' => '≈ 120', 'net' => '≈ − 50'],
+            ['name' => 'Tchéquie', 'gross' => '≈ 24', 'grossPct' => '6,9 %', 'range' => '13 à 16,5', 'central' => '≈ 15', 'centralPct' => '4,4 %', 'replaced' => '≈ 7', 'net' => '≈ − 10'],
+            ['name' => 'Bulgarie', 'gross' => '≈ 8', 'grossPct' => '7,0 %', 'range' => '4,7 à 5,8', 'central' => '≈ 5,3', 'centralPct' => '4,7 %', 'replaced' => '≈ 1,3', 'net' => '≈ − 4,4'],
         ];
     }
 
     private function costNote(): string
     {
-        return 'En milliards d’euros par an ; pourcentages du PIB 2025. EuroE émis : chiffrage du complément versé aux foyers. Conversions : EuroE émis × taux de fuite de 6 à 11 %, 8 % en estimation centrale, calculé sur des données françaises et appliqué aux quatre pays. Aides remplacées : ordres de grandeur du document de travail pour la France ; pour les trois autres pays, prestations en espèces Eurostat (SESPROS 2024) de chômage, d’exclusion sociale et de famille, plus l’ensemble de l’aide au logement.';
+        return 'En milliards d’euros par an ; pourcentages du PIB 2025. EuroE émis : chiffrage du complément versé aux foyers. Convertis en euros : EuroE émis × part convertie, de 50 % à 0 % des salaires et bénéfices versés en EuroE, 25 % en hypothèse centrale. Solde : aides remplacées, moins les conversions, moins les impôts encaissés en EuroE au lieu d’euros. Aides remplacées : ordres de grandeur du document de travail pour la France ; pour les trois autres pays, prestations en espèces Eurostat (SESPROS 2024) de chômage, d’exclusion sociale et de famille, plus l’ensemble de l’aide au logement.';
     }
 
     /** @return list<string> */
@@ -496,9 +506,10 @@ final class CivitalismeContentProvider
             'Nombre d’adultes × 60 % sous le seuil de sortie × complément moyen égal à 40 % du panier × 12 mois. Adultes : environ 52 millions en France ; Eurostat au 1er janvier 2025 pour les autres pays (69,6 M, 8,8 M et 5,3 M).',
             'Les 60 % et les 40 % sont des hypothèses, identiques dans les quatre pays. Il faut les données de revenus par décile pour les remplacer par des mesures.',
             'La taille des foyers n’est pas modélisée : chaque adulte est compté avec un panier entier et les enfants ne sont pas comptés.',
-            'Coût réel : seule la part des EuroE convertie en euros pèse sur le budget. Taux de fuite : contenu en importations indirectes d’un panier essentiel produit en Europe (≈ 16 %, Insee Première n° 1756, données 2015), multiplié par la part des importations venant de hors de l’Union (45 à 55 %, douanes 2024). Résultat : ≈ 8 %, entre 6 et 11 % avec les incertitudes sur le panier et l’ancienneté des données. Les achats directs hors Union sont exclus, puisqu’ils ne se paient pas en EuroE.',
-            'Le bilan suppose que les EuroE non convertis restent dans le circuit. S’ils devaient un jour être convertis, le coût se rapprocherait des EuroE émis.',
-            'Non compris : retraites et transition entre générations, compléments handicap, aide aux entreprises, effets de comportement, effets sur les prix, retours de TVA et d’activité.',
+            'Part convertie : sur 1 EuroE dépensé, ≈ 8 % d’importations hors Union (contenu importé d’un panier essentiel, Insee Première n° 1756, données 2015, × part hors Union des importations, douanes 2024), puis les prélèvements obligatoires au taux national (Eurostat 2024 : 45,3 % en France, 40,3 % en Allemagne, 30,5 % en Bulgarie ; 34,0 % en Tchéquie en 2023), le reste en salaires et bénéfices nets.',
+            'Les impôts payés en EuroE reviennent à l’Agence. Les importations et les revenus versés en euros sont convertis. La part des revenus versée en EuroE est redépensée et repasse dans le cercle.',
+            'Impôts perdus en euros : les dépenses autrefois payées par les aides en euros rapportaient des impôts en euros ; payées en EuroE, elles rapportent des impôts en EuroE.',
+            'Non compris : impôt sur le patrimoine immobilier et taxe sur les conversions en devises étrangères, baisse des cotisations sur les salaires en EuroE, retraites et retour progressif à 60 ans, compléments handicap, aide aux entreprises, effets de comportement, effets sur les prix, retours de TVA et d’activité.',
         ];
     }
 }

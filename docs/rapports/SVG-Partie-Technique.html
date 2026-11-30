@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Civitalisme — Rapport technique</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="rapport.css">
+</head>
+<body>
+<header class="cover">
+    <p class="kicker">Projet Civitalisme · Rapport technique</p>
+    <h1>La plateforme EuroE et le compte CDC</h1>
+    <p class="sub">Émission, paiement, éligibilité, retour par les impôts, conversion et traçabilité</p>
+    <p class="meta">Version du 30 novembre 2026 · remplace la version d’avril 2026 · document de travail d’un projet personnel, ouvert à la critique</p>
+</header>
+
+<div class="thesis">
+    <p><strong>Positionnement.</strong> L’EuroE est un moyen de paiement numérique non spéculatif, émis par une agence publique européenne sur un registre permissionné et entièrement traçable, distribué par les banques et réglé sur les rails de paiement européens. La plateforme gère cinq flux : émission, dépense, circulation entre entreprises, retour par les impôts, conversion en euros.</p>
+</div>
+
+<!--MODELE-->
+
+<h2>1. Architecture</h2>
+<table>
+    <tr><th>Couche</th><th>Fonction</th><th>Composants</th></tr>
+    <tr><td>Calcul des droits</td><td>Appliquer la formule chaque mois aux ressources du mois précédent</td><td>Moteur de règles hors registre, résultat scellé sur le registre, contrôle humain des cas contestés</td></tr>
+    <tr><td>Émission</td><td>Créer les EuroE du mois et les affecter aux comptes CDC</td><td>Ordre d’émission signé par l’Agence, horodaté, réconcilié avec les banques</td></tr>
+    <tr><td>Registre</td><td>Tenir l’état de chaque EuroE, de l’émission à la conversion ou à l’expiration</td><td>Registre permissionné, validateurs publics autorisés, journal inaltérable</td></tr>
+    <tr><td>Distribution</td><td>Ouvrir et gérer les comptes, servir les usagers</td><td>Banques et prestataires de paiement agréés, portefeuilles gérés pour le compte des usagers</td></tr>
+    <tr><td>Éligibilité</td><td>Dire si un produit ou service peut être payé en EuroE</td><td>Registre public des produits éligibles, lu par code-barres en caisse</td></tr>
+    <tr><td>Retour fiscal</td><td>Recevoir impôts et cotisations payés en EuroE</td><td>Interfaces avec les administrations fiscales et sociales, transfert à l’Agence</td></tr>
+    <tr><td>Conversion</td><td>Échanger des EuroE contre des euros pour les entreprises et les salariés</td><td>Guichet bancaire, financement budgétaire, destruction des EuroE convertis</td></tr>
+    <tr><td>Supervision</td><td>Détecter la fraude, suivre les volumes, publier les indicateurs</td><td>Tableaux de bord agrégés, alertes, audits</td></tr>
+</table>
+
+<h2>2. Émission et compte CDC</h2>
+<p>Le 1<sup>er</sup> du mois, l’Agence transmet à chaque banque un ordre d’émission global et la liste des comptes à créditer, sans le détail du calcul. Chaque compte CDC est rattaché à un compte bancaire ordinaire. Le solde non dépensé des foyers est détruit en fin de mois. Les entreprises, elles, conservent leurs EuroE sans limite de durée.</p>
+<p>Le registre permet de suivre chaque EuroE de son émission à sa conversion. Cette traçabilité est voulue pour empêcher les détournements ; elle impose en contrepartie une séparation stricte des données (section 6).</p>
+
+<h2>3. Éligibilité par code-barres</h2>
+<p>Une dépense est éligible si elle répond à deux critères : un besoin essentiel de la Charte, et une production dans l’Union, régions ultrapériphériques comprises. Pour les produits, le code-barres (GTIN) renvoie à une fiche du registre d’éligibilité : catégorie, pays de production, éligibilité. Pour les services (loyer, assurance, électricité, transport, téléphone), c’est le prestataire qui est agréé.</p>
+<ul>
+    <li>En caisse, un même panier peut contenir des produits éligibles et non éligibles : le terminal sépare automatiquement la part payée en EuroE et la part payée en euros.</li>
+    <li>Un magasin peut choisir de n’accepter que l’EuroE et de ne vendre que des produits éligibles.</li>
+    <li>La fiche produit est déclarée par le fabricant, contrôlée par sondage, et sanctionnée en cas de fausse déclaration d’origine.</li>
+    <li>La liste des catégories est publique et révisée chaque année.</li>
+</ul>
+
+<h2>4. Circulation entre entreprises et salaires</h2>
+<p>Une entreprise paie ses fournisseurs européens agréés en EuroE, par virement instantané sur les rails européens (SCT Inst, TIPS, TARGET, EPI/Wero). Les logiciels de paie doivent permettre de verser une part du salaire en EuroE aux salariés volontaires. Cette part est créditée sur un compte de l’employé distinct du CDC : elle n’expire pas, reste limitée aux dépenses éligibles, et peut être convertie en épargne en euros (plan d’épargne ou de retraite).</p>
+
+<h2>5. Retour par les impôts et conversion</h2>
+<h3>5.1 Retour</h3>
+<p>Les administrations fiscales et sociales acceptent le paiement en EuroE. Les montants reçus sont transférés à l’Agence, qui les compte en déduction de l’émission du mois suivant. Ce flux est le cœur du cercle fermé : chaque EuroE qui revient ainsi ne coûte rien en euros.</p>
+<h3>5.2 Conversion</h3>
+<p>Une entreprise ou un salarié peut convertir des EuroE en euros auprès de sa banque, à parité. La banque reçoit les euros d’un compte budgétaire dédié ; les EuroE convertis sont détruits. En période de tension (vague de conversions lors d’une récession), des délais et des plafonds temporaires évitent une crise de liquidité ; ils doivent être publics et prévisibles.</p>
+<p>Les conversions d’euros ou d’EuroE vers des devises étrangères sont soumises à une taxe, qui contribue au financement du socle.</p>
+
+<h2>6. Données personnelles</h2>
+<table>
+    <tr><th>Données</th><th>Contenu</th><th>Accès</th></tr>
+    <tr><td>Identité</td><td>État civil, résidence, foyer, coordonnées bancaires</td><td>Banque, Agence pour le calcul</td></tr>
+    <tr><td>Droit</td><td>Ressources, patrimoine, composition du foyer, montant</td><td>Agence uniquement</td></tr>
+    <tr><td>Paiements</td><td>Identifiants pseudonymes, montants, catégories, horodatage</td><td>Registre ; levée du pseudonyme sur décision motivée en cas de fraude</td></tr>
+    <tr><td>Supervision</td><td>Agrégats, alertes, statistiques</td><td>Agence, autorités de contrôle, publication agrégée</td></tr>
+</table>
+<p>La traçabilité de chaque EuroE et la protection de la vie privée sont en tension. La règle proposée : l’Agence connaît les droits, les banques connaissent les identités, le registre connaît les flux sous pseudonyme ; aucune entité ne réunit les trois sans décision motivée et contrôlée. Aucun profilage des achats n’est autorisé.</p>
+
+<h2>7. IA, sécurité et résilience</h2>
+<ul>
+    <li><strong>Règlement européen sur l’IA.</strong> Le moteur de calcul détermine l’accès à une prestation essentielle : il relève vraisemblablement du haut risque. Règles explicables, documentation, contrôle humain de toute décision défavorable, droit de contester.</li>
+    <li><strong>Détection de fraude.</strong> Modèles supervisés, recours humain pour les cas signalés, taux de faux positifs suivi.</li>
+    <li><strong>Résilience (règlement DORA).</strong> Clés dans des modules matériels de sécurité européens, authentification forte, sites de secours, tests d’intrusion, procédure de gel d’urgence.</li>
+    <li><strong>Mode hors ligne.</strong> Paiement de petits montants sans réseau, à étudier.</li>
+</ul>
+
+<h2>8. Feuille de route technique</h2>
+<table>
+    <tr><th>Phase</th><th>Objectif</th><th>Livrables</th></tr>
+    <tr><td>2026 · Cadrage</td><td>Fixer le modèle</td><td>Spécifications, modèle de données, exigences de sécurité, format du registre d’éligibilité</td></tr>
+    <tr><td>2027 · Bac à sable</td><td>Tester les briques</td><td>Prototype de registre, moteur de calcul, interfaces bancaires, lecture du code-barres en caisse</td></tr>
+    <tr><td>2028 · Pilote</td><td>Paiements réels sur deux territoires</td><td>Paiement en EuroE, salaires volontaires, retour par les impôts locaux, conversion, audit externe</td></tr>
+    <tr><td>2029 · Décision</td><td>Évaluer avant toute extension</td><td>Rapport d’évaluation public</td></tr>
+</table>
+
+<h2>9. Décisions à arbitrer</h2>
+<ul>
+    <li>Statut juridique de l’Agence émettrice et articulation avec la BCE.</li>
+    <li>Quels impôts et cotisations sont payables en EuroE, et dans quelle limite.</li>
+    <li>Qui porte le risque de conversion : l’Agence, les banques, ou les deux.</li>
+    <li>Règles de la part salariale en EuroE : plafond, durée de validité, conversion en épargne.</li>
+    <li>Gouvernance du registre d’éligibilité et contrôle de l’origine des produits.</li>
+    <li>Rémunération des banques et des commerçants.</li>
+</ul>
+
+<footer class="end">
+    <ol class="refs">
+        <li>Règlement (UE) 2024/886 sur les virements instantanés ; BCE, documentation TIPS et TARGET.</li>
+        <li>Règlement (UE) 2022/2554 (DORA) ; règlement (UE) 2016/679 (RGPD), article 25.</li>
+        <li>Règlement (UE) 2024/1689 sur l’intelligence artificielle, annexe III.</li>
+        <li>Règlement (UE) 2023/1114 (MiCA).</li>
+        <li>Commission européenne, proposition de règlement sur l’euro numérique, COM(2023) 369.</li>
+        <li>GS1, norme GTIN (codes-barres).</li>
+    </ol>
+</footer>
+</body>
+</html>
