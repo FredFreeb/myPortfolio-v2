@@ -1,0 +1,102 @@
+{#
+  Version verticale du schéma, pour les écrans étroits : mêmes étapes que _circuit.html.twig,
+  de haut en bas (Agence, banques, foyers, cercle, salariés, banque, marché en euros).
+  Coordonnées des arcs calculées pour cx=230, cy=610, r=115.
+#}
+<svg class="cv-sketch cv-sketch--m" viewBox="0 0 460 1094" role="img" aria-labelledby="cv-sketch-m-title cv-sketch-m-desc">
+    <title id="cv-sketch-m-title">Le circuit de l’EuroE</title>
+    <desc id="cv-sketch-m-desc">De haut en bas : l’Agence calcule le droit et émet les EuroE, les banques créditent le compte des foyers, les foyers dépensent chez les commerçants. Les EuroE circulent ensuite entre commerçants, fournisseurs et producteurs européens. Les impôts et cotisations payés en EuroE remontent à l’Agence : le cercle se ferme. Un salarié volontaire peut recevoir une part de son salaire en EuroE. Le reste est converti en euros par la banque pour le marché en euros : salaires en euros, essence, importations. Ces conversions, environ la moitié des EuroE, font le coût réel.</desc>
+    <defs>
+        <filter id="cv-feutre-m" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
+            <feDisplacementMap in="SourceGraphic" scale="4"/>
+        </filter>
+        <marker id="cv-head-m" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1 L9,6 L1,11" class="cv-sketch__head"/></marker>
+        <marker id="cv-head-m-red" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1 L9,6 L1,11" class="cv-sketch__head cv-sketch__head--red"/></marker>
+    </defs>
+
+    <g filter="url(#cv-feutre-m)">
+        <rect class="cv-sketch__zone" x="8" y="8" width="444" height="912" rx="22"/>
+        <rect class="cv-sketch__zone cv-sketch__zone--euro" x="8" y="955" width="444" height="130" rx="20"/>
+
+        <circle class="cv-sketch__road cv-sketch__road--m" cx="230" cy="610" r="115"/>
+        <circle class="cv-sketch__edge" cx="230" cy="610" r="90"/>
+        <circle class="cv-sketch__edge" cx="230" cy="610" r="140"/>
+        <circle class="cv-sketch__lane" cx="230" cy="610" r="115"/>
+        <path class="cv-sketch__flow" d="M120.0,576.4 A115,115 0 0 1 255.9,497.9" marker-end="url(#cv-head-m)"/>
+        <path class="cv-sketch__flow" d="M287.5,510.4 A115,115 0 0 1 342.1,584.1" marker-end="url(#cv-head-m)"/>
+        <path class="cv-sketch__flow" d="M342.1,635.9 A115,115 0 0 1 287.5,709.6" marker-end="url(#cv-head-m)"/>
+        <path class="cv-sketch__flow" d="M255.9,722.1 A115,115 0 0 1 120.0,643.6" marker-end="url(#cv-head-m)"/>
+
+        {# Amont #}
+        <path class="cv-sketch__flow" d="M230,154 L230,184" marker-end="url(#cv-head-m)"/>
+        <path class="cv-sketch__flow" d="M230,254 L230,284" marker-end="url(#cv-head-m)"/>
+        <path class="cv-sketch__flow" d="M230,354 C236,390 224,425 230,462" marker-end="url(#cv-head-m)"/>
+
+        {# Retour par les impôts, le long du bord gauche #}
+        <path class="cv-sketch__flow cv-sketch__flow--back" d="M88,610 C58,610 40,596 40,560 L40,150 C40,128 60,120 108,120" marker-end="url(#cv-head-m)"/>
+
+        {# Salariés volontaires #}
+        <path class="cv-sketch__flow" d="M131,712 C118,760 104,800 96,842" marker-end="url(#cv-head-m)"/>
+
+        {# Sortie vers la banque puis le marché en euros #}
+        <path class="cv-sketch__flow cv-sketch__flow--red" d="M372,622 C396,650 398,680 392,708" marker-end="url(#cv-head-m-red)"/>
+        <path class="cv-sketch__flow cv-sketch__flow--red" d="M382,852 L382,952" marker-end="url(#cv-head-m-red)"/>
+
+        {# Panneaux #}
+        {% for sign in [
+            {x: 120, y: 90, w: 220, kind: 'blue'},
+            {x: 120, y: 190, w: 220, kind: 'blue'},
+            {x: 120, y: 290, w: 220, kind: 'gold'},
+            {x: 58, y: 398, w: 144, kind: 'gold'},
+            {x: 258, y: 398, w: 150, kind: 'gold'},
+            {x: 140, y: 770, w: 180, kind: 'gold'},
+            {x: 15, y: 848, w: 150, kind: 'blue'},
+            {x: 312, y: 712, w: 136, kind: 'red'}
+        ] %}
+            <rect class="cv-sketch__sign" x="{{ sign.x }}" y="{{ sign.y }}" width="{{ sign.w }}" height="56" rx="7"/>
+            <rect class="cv-sketch__sign-inner cv-sketch__sign-inner--{{ sign.kind }}" x="{{ sign.x + 5 }}" y="{{ sign.y + 5 }}" width="{{ sign.w - 10 }}" height="46" rx="4"/>
+        {% endfor %}
+        <path class="cv-sketch__pole" d="M150,454 L149,515 M318,454 L311,515 M230,770 L230,741"/>
+        <circle class="cv-sketch__stop" cx="148.7" cy="528.7" r="13"/>
+        <circle class="cv-sketch__stop" cx="311.3" cy="528.7" r="13"/>
+        <circle class="cv-sketch__stop" cx="230.0" cy="725.0" r="13"/>
+    </g>
+
+    <g class="cv-sketch__coins cv-sketch__coins--m" aria-hidden="true">
+        {% for angle in [20, 110, 200, 290] %}
+            <g transform="rotate({{ angle }} 230 610)"><circle class="cv-sketch__coin" cx="345" cy="610" r="9"/></g>
+        {% endfor %}
+    </g>
+
+    <g class="cv-sketch__text cv-sketch__text--m">
+        <text x="230" y="46" class="cv-sketch__zone-title">LE CIRCUIT EuroE</text>
+        <text x="230" y="72" class="cv-sketch__small">les aides, à part du marché</text>
+        <text x="230" y="118" class="cv-sketch__big">L’AGENCE</text><text x="230" y="138">calcule et émet</text>
+        <text x="230" y="218" class="cv-sketch__big">LES BANQUES</text><text x="230" y="238">créditent le compte</text>
+        <text x="230" y="318" class="cv-sketch__big">LES FOYERS</text><text x="230" y="338">reçoivent les aides</text>
+        <text x="130" y="425" class="cv-sketch__big cv-sketch__fit">COMMERÇANTS</text><text x="130" y="443">agréés</text>
+        <text x="333" y="425" class="cv-sketch__big cv-sketch__fit">FOURNISSEURS</text><text x="333" y="443">européens</text>
+        <text x="230" y="797" class="cv-sketch__big">PRODUCTEURS</text><text x="230" y="815">européens</text>
+        <text x="90" y="875" class="cv-sketch__big">SALARIÉS</text><text x="90" y="893">volontaires</text>
+        <text x="380" y="740" class="cv-sketch__big cv-sketch__red">LA BANQUE</text><text x="380" y="758" class="cv-sketch__small">convertit en euros</text>
+        <text x="230" y="1000" class="cv-sketch__big">LE MARCHÉ EN EUROS</text>
+        <text x="230" y="1030">ce qui se paie en euros :</text>
+        <text x="230" y="1060" class="cv-sketch__red">salaires en euros, essence, importations</text>
+    </g>
+    <g class="cv-sketch__text cv-sketch__text--m">
+        <text x="230" y="572" class="cv-sketch__boost">Le cercle</text>
+        <text x="230" y="602" class="cv-sketch__mid">se ferme</text>
+        <text x="230" y="628" class="cv-sketch__small">les impôts en EuroE</text>
+        <text x="230" y="648" class="cv-sketch__small">reviennent à l’Agence</text>
+        <text x="28" y="380" class="cv-sketch__note" transform="rotate(-90 28 380)">impôts, cotisations payés en EuroE</text>
+        <text x="14" y="735" class="cv-sketch__note cv-sketch__left">une part</text>
+        <text x="14" y="755" class="cv-sketch__note cv-sketch__left">du salaire</text>
+        <text x="14" y="775" class="cv-sketch__note cv-sketch__left">en EuroE</text>
+        <text x="180" y="874" class="cv-sketch__note cv-sketch__left">Fin du mois : le solde</text>
+        <text x="180" y="894" class="cv-sketch__note cv-sketch__left">des foyers expire</text>
+        <text x="386" y="800" class="cv-sketch__red cv-sketch__big">conversions</text>
+        <text x="384" y="824" class="cv-sketch__red">≈ la moitié</text>
+        <text x="384" y="846" class="cv-sketch__red">= le coût réel</text>
+    </g>
+</svg>

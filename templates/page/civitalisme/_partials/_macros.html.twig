@@ -7,12 +7,12 @@
 {% endmacro %}
 
 {% macro countries(rows, source) %}
-    <div class="cv-table" role="region" aria-label="Montants par pays" tabindex="0">
+    <div class="cv-table cv-table--cards" role="region" aria-label="Montants par pays" tabindex="0">
         <table>
             <thead><tr><th scope="col">Pays</th><th scope="col">Seuil de pauvreté</th><th scope="col">Panier vital</th><th scope="col">Franchise</th><th scope="col">Seuil de sortie</th></tr></thead>
             <tbody>
                 {% for row in rows %}
-                    <tr><th scope="row">{{ row.name }}</th><td>{{ row.threshold }}</td><td>{{ row.basket }}</td><td>{{ row.allowance }}</td><td>{{ row.exit }}</td></tr>
+                    <tr><th scope="row">{{ row.name }}</th><td data-label="Seuil de pauvreté">{{ row.threshold }}</td><td data-label="Panier vital">{{ row.basket }}</td><td data-label="Franchise">{{ row.allowance }}</td><td data-label="Seuil de sortie">{{ row.exit }}</td></tr>
                 {% endfor %}
             </tbody>
         </table>
@@ -21,12 +21,12 @@
 {% endmacro %}
 
 {% macro costs(rows, note, method) %}
-    <div class="cv-table" role="region" aria-label="Coût estimé par pays" tabindex="0">
+    <div class="cv-table cv-table--cards" role="region" aria-label="Coût estimé par pays" tabindex="0">
         <table>
             <thead><tr><th scope="col">Pays</th><th scope="col">EuroE émis</th><th scope="col">% PIB</th><th scope="col">Convertis en euros</th><th scope="col">Coût central</th><th scope="col">% PIB</th><th scope="col">Aides remplacées</th><th scope="col">Solde net</th></tr></thead>
             <tbody>
                 {% for row in rows %}
-                    <tr><th scope="row">{{ row.name }}</th><td>{{ row.gross }}</td><td>{{ row.grossPct }}</td><td>{{ row.range }}</td><td><strong>{{ row.central }}</strong></td><td><strong>{{ row.centralPct }}</strong></td><td>{{ row.replaced }}</td><td>{{ row.net }}</td></tr>
+                    <tr><th scope="row">{{ row.name }}</th><td data-label="EuroE émis">{{ row.gross }}</td><td data-label="Émis, en % du PIB">{{ row.grossPct }}</td><td data-label="Convertis en euros">{{ row.range }}</td><td data-label="Coût central"><strong>{{ row.central }}</strong></td><td data-label="Coût, en % du PIB"><strong>{{ row.centralPct }}</strong></td><td data-label="Aides remplacées">{{ row.replaced }}</td><td data-label="Solde net"><strong>{{ row.net }}</strong></td></tr>
                 {% endfor %}
             </tbody>
         </table>

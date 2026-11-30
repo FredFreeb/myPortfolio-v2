@@ -54,6 +54,7 @@
 .cv-table { overflow-x: auto; background: var(--p-surface); border: 1px solid var(--p-line); border-radius: 18px; margin: 1rem 0 .8rem; }
 .cv-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .93rem; }
 .cv-table th, .cv-table td { padding: .85rem 1.1rem; text-align: right; border-bottom: 1px solid var(--p-line); color: var(--p-ink); }
+.cv-table td { white-space: nowrap; }
 .cv-table th:first-child { text-align: left; }
 .cv-table thead th { font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--p-muted); font-weight: 600; }
 .cv-table tbody tr:last-child > * { border-bottom: 0; }
@@ -179,6 +180,16 @@ html:not([data-color-scheme="a11y"]) body[class] .cv-cta .button--ghost { backgr
 .cv-sketch__text .cv-sketch__left { text-anchor: start; }
 
 .cv-sketch__coins { transform-box: view-box; transform-origin: 560px 380px; animation: cv-orbit 26s linear infinite; }
+.cv-sketch__coins--m { transform-origin: 230px 610px; }
+.cv-sketch--m { display: none; min-width: 0; }
+.cv-sketch__road--m { stroke-width: 50; }
+.cv-sketch__text--m text { font-size: 19px; }
+.cv-sketch__text--m .cv-sketch__big { font-size: 25px; }
+.cv-sketch__text--m .cv-sketch__fit { font-size: 20px; }
+.cv-sketch__text--m .cv-sketch__small { font-size: 16px; }
+.cv-sketch__text--m .cv-sketch__boost { font-size: 40px; }
+.cv-sketch__text--m .cv-sketch__mid { font-size: 26px; }
+.cv-sketch__text--m .cv-sketch__zone-title { font-size: 30px; }
 .cv-sketch__coin--out { animation: cv-leak 5s ease-in infinite; }
 @keyframes cv-orbit { to { rotate: 360deg; } }
 @keyframes cv-leak { 0%, 55% { translate: 0 0; opacity: 0; } 60% { opacity: 1; } 100% { translate: 300px 0; opacity: 0; } }
@@ -198,5 +209,15 @@ html:not([data-color-scheme="a11y"]) body[class] .cv-cta .button--ghost { backgr
 .cv-shield__list strong { color: var(--p-ink); }
 
 @media (max-width: 720px) {
-    .cv-sketch-wrap::before { content: "← Faites glisser le schéma →"; position: sticky; left: 0; display: block; margin-bottom: .4rem; font-size: .8rem; color: var(--p-muted); }
+    .cv-table--cards { overflow: visible; }
+    .cv-table--cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .cv-table--cards table, .cv-table--cards tbody, .cv-table--cards tr, .cv-table--cards th, .cv-table--cards td { display: block; }
+    .cv-table--cards tr { padding: .9rem 1rem; border-bottom: 1px solid var(--p-line); }
+    .cv-table--cards tbody tr:last-child { border-bottom: 0; }
+    .cv-table--cards th[scope="row"] { padding: 0 0 .4rem; border: 0; font-size: 1.02rem; }
+    .cv-table--cards td { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border: 0; }
+    .cv-table--cards td::before { content: attr(data-label); color: var(--p-muted); text-align: left; }
+    .cv-sketch-wrap { overflow: visible; padding: .4rem; }
+    .cv-sketch--d { display: none; }
+    .cv-sketch--m { display: block; }
 }

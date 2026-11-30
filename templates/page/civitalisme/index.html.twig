@@ -33,8 +33,9 @@
 
     <section class="cv-section" id="fonctionnement">
         {{ cv.heading(content.how) }}
-        <figure class="cv-sketch-wrap" tabindex="0" aria-label="Schéma du circuit de l’EuroE, faire glisser sur petit écran">
+        <figure class="cv-sketch-wrap" tabindex="0" aria-label="Schéma du circuit de l’EuroE">
             {% include 'page/civitalisme/_partials/_circuit.html.twig' %}
+            {% include 'page/civitalisme/_partials/_circuit_mobile.html.twig' %}
         </figure>
         <ol class="cv-how__steps">
             {% for step in content.how.steps %}
