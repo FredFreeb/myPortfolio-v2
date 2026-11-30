@@ -264,6 +264,7 @@ html[data-color-scheme="a11y"] .page-home :is(.af-frame, .af-frame:last-child) {
 }
 @media (max-width: 640px) {
     .af-strip { grid-auto-columns: 78vw; }
+    body[class] .card-grid--three { grid-template-columns: 1fr; }
     body[class] .brand__text { font-size: 1.15rem; }
     body[class] .button { width: auto; }
 }

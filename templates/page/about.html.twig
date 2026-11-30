@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}About me | Frédéric Fribel{% endblock %}
+{% block title %}{{ 'nav.about'|trans }} | Frédéric Fribel{% endblock %}
 {% block meta_description %}Parcours, environnement de travail, passions et approche métier autour du web, de l'IA et de la poésie.{% endblock %}
 {% block body_class %}theme-portfolio page-about{% endblock %}
 
@@ -63,8 +63,8 @@
                         </div>
 
                         <div class="experience-card__meta">
-                            <span>{{ item.location }}</span>
-                            <span>{{ item.status }}</span>
+                            {% if item.location %}<span>{{ item.location }}</span>{% endif %}
+                            {% if item.status %}<span>{{ item.status }}</span>{% endif %}
                         </div>
                     </div>
                     <h3 class="experience-card__title">{{ item.companyName }}</h3>
@@ -216,7 +216,7 @@
             <article class="surface-card link-card link-card--project">
                 <p class="panel-label">Projet</p>
                 <h3>Civitalisme</h3>
-                <p>Une doctrine prospective européenne articulant sécurité économique, souveraineté numérique et redistribution du dividende technologique.</p>
+                <p>Un projet personnel de socle vital européen : un complément versé en EuroE pour les dépenses essentielles produites en Europe.</p>
                 <a class="button button--ghost" href="{{ path('app_civitalisme') }}">Explorer</a>
             </article>
 
