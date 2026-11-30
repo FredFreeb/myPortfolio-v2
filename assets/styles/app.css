@@ -8552,7 +8552,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .gp-solution__diagram circ
 
 /* Problem section SVG text labels */
 html[data-color-scheme="dark"] body.theme-civitalisme .gp-problem-card__illustration text,
-html[data-color-scheme="dark"] body.theme-civitalisme svg text {
+html[data-color-scheme="dark"] body.theme-civitalisme svg:not(.cv-sketch) text {
     fill: var(--text);
 }
 
@@ -8739,7 +8739,7 @@ html[data-color-scheme="dark"] body.theme-civitalisme .vita-hero__visual [fill="
 html[data-color-scheme="dark"] body.theme-civitalisme .vita-hero__visual [stroke="#003399"] { stroke: var(--forest); }
 
 /* ── Texte SVG universel (déjà partiel, renforcer) ───────────────────── */
-html[data-color-scheme="dark"] body.theme-civitalisme svg text { fill: var(--text); }
+html[data-color-scheme="dark"] body.theme-civitalisme svg:not(.cv-sketch) text { fill: var(--text); }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    A11Y CIVITALISME — SVG fills → couleurs haute visibilité

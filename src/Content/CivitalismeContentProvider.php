@@ -245,7 +245,7 @@ final class CivitalismeContentProvider
                 ['href' => '#cout', 'label' => 'Coût et risques'],
                 ['href' => '#droit', 'label' => 'Droit'],
                 ['href' => '#dialogue-social', 'label' => 'Dialogue social'],
-                ['href' => '#feuille-de-route', 'label' => 'Calendrier'],
+                ['href' => '#feuille-de-route', 'label' => 'Étapes'],
                 ['href' => '#telechargements', 'label' => 'Rapports'],
             ],
 
@@ -373,14 +373,14 @@ final class CivitalismeContentProvider
             ],
 
             'roadmap' => [
-                'eyebrow' => 'Calendrier de travail',
-                'title'   => 'Quatre phases, évaluées et réversibles',
-                'lead'    => 'Calendrier indicatif proposé par le projet, sans engagement d’aucune institution.',
+                'eyebrow' => 'Étapes de travail',
+                'title'   => 'Avancer par étapes, sans calendrier fixé',
+                'lead'    => 'Un ordre de travail, pas un calendrier : chaque étape ne commence que si la précédente a convaincu. Rien n’est engagé par aucune institution.',
                 'phases' => [
-                    ['year' => '2026', 'title' => 'Documenter', 'body' => 'Publier la doctrine, ouvrir le simulateur, soumettre le droit et le chiffrage à la critique.'],
-                    ['year' => '2027', 'title' => 'Expérimenter', 'body' => 'Pilote limité sur deux territoires : logement et alimentation, 20 000 foyers, 24 mois.'],
-                    ['year' => '2028', 'title' => 'Tester le circuit', 'body' => 'EuroE et prestataires agréés dans le cadre du pilote, avec audit de la plateforme.'],
-                    ['year' => '2029', 'title' => 'Décider', 'body' => 'Évaluer les résultats avant toute extension.'],
+                    ['year' => 'Étape 1', 'title' => 'Documenter', 'body' => 'Publier la doctrine, ouvrir le simulateur, soumettre le droit et le chiffrage à la critique.'],
+                    ['year' => 'Étape 2', 'title' => 'Expérimenter', 'body' => 'Un pilote limité sur quelques territoires volontaires, d’abord pour le logement et l’alimentation. Taille et durée à définir avec les partenaires.'],
+                    ['year' => 'Étape 3', 'title' => 'Tester le circuit', 'body' => 'L’EuroE, les commerçants agréés, les impôts locaux en EuroE et la conversion, dans le cadre du pilote, avec un audit de la plateforme.'],
+                    ['year' => 'Étape 4', 'title' => 'Décider', 'body' => 'Évaluer les résultats avant toute extension, ou arrêter.'],
                 ],
             ],
 
