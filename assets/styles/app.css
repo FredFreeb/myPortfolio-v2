@@ -6470,7 +6470,7 @@ h3 {
 .page-civitalisme--institution .inst-contact-form__field--consent label {
     font-size: 0.85rem;
     font-weight: 400;
-    color: var(--muted);
+    color: #4a5775; /* formulaire toujours sur fond blanc, même en mode sombre */
     cursor: pointer;
     margin: 0;
 }
@@ -6542,7 +6542,7 @@ h3 {
 .page-civitalisme--institution .inst-contact-form__rgpd {
     margin: 0;
     font-size: 0.78rem;
-    color: var(--muted);
+    color: #4a5775; /* formulaire toujours sur fond blanc, même en mode sombre */
     line-height: 1.5;
     max-width: 50ch;
 }
