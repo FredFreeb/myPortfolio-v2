@@ -9,6 +9,12 @@
 .cv-hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); max-width: 16ch; margin: .6rem auto 1.2rem; letter-spacing: -0.045em; line-height: 1.04; }
 .cv .cv-hero__subtitle { font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; color: var(--p-ink); }
 .cv-hero .cv-lead { max-width: 62ch; margin-inline: auto; }
+.cv-hero__more { margin: 1.4rem 0 0; font-weight: 600; }
+.cv-hero__more a { color: var(--p-accent); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.cv-hero__more a:hover { text-decoration-thickness: 2px; }
+.cv-intro-figure .cv-figure { font-size: 2.1rem; margin-bottom: .5rem; }
+.cv-intro-figure p:not(.cv-figure):not(.cv-small) { color: var(--p-muted); line-height: 1.55; margin: 0 0 .6rem; }
+.cv-intro-keeps li { color: var(--p-ink); }
 .cv-lead { color: var(--p-muted); font-size: 1.05rem; }
 .cv-actions { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; margin-top: 1.8rem; }
 .cv-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 3.5rem 0 0; border-top: 1px solid var(--p-line); }

@@ -225,6 +225,101 @@ final class CivitalismeContentProvider
     }
 
     /**
+     * Introduction : capitalisme, inégalités, et ce que le Civitalisme change ou garde.
+     * Chiffres : Insee Première n° 2063 (pauvreté 2023), Insee enquête Histoire de vie et Patrimoine 2020-2021,
+     * DREES Études et Résultats n° 1370 (non-recours au RSA fin 2021), Eurostat (AROPE 2024).
+     *
+     * @return array<string, mixed>
+     */
+    public function introPage(): array
+    {
+        return [
+            'hero' => [
+                'eyebrow' => 'Civitalisme · Pourquoi ce projet',
+                'title'   => 'Garder le marché, retirer le manque',
+                'lead'    => 'Le capitalisme produit beaucoup de richesse, mais ne garantit à personne le minimum pour vivre. Le Civitalisme ne remplace pas l’économie de marché : il retire de l’inégalité la part qui touche aux besoins vitaux.',
+            ],
+
+            'strengths' => [
+                'eyebrow' => 'Ce qui fonctionne',
+                'title'   => 'Ce que le marché fait bien',
+                'lead'    => 'Le point de départ n’est pas un rejet du capitalisme.',
+                'items'   => [
+                    ['title' => 'Produire et innover', 'body' => 'La concurrence pousse à produire mieux et moins cher, et à inventer.'],
+                    ['title' => 'Coordonner', 'body' => 'Les prix orientent chaque jour des millions de décisions sans plan central.'],
+                    ['title' => 'Récompenser l’initiative', 'body' => 'Créer, entreprendre, prendre un risque peut rapporter.'],
+                    ['title' => 'Élever le niveau de vie', 'body' => 'Sur le long terme, la richesse produite par habitant a fortement augmenté en Europe.'],
+                ],
+            ],
+
+            'gaps' => [
+                'eyebrow' => 'Ce qui coince',
+                'title'   => 'Où se forment les inégalités',
+                'lead'    => 'La richesse produite ne se répartit pas d’elle-même de façon à couvrir les besoins de tous.',
+                'figures' => [
+                    ['value' => '15,4 %', 'label' => 'de la population sous le seuil de pauvreté en France métropolitaine en 2023, soit 9,8 millions de personnes : le niveau le plus haut depuis 1996.', 'source' => 'Insee'],
+                    ['value' => '47 %', 'label' => 'du patrimoine brut détenu par les 10 % des ménages les mieux dotés, début 2021. Le 1 % le mieux doté en détient 15 %.', 'source' => 'Insee'],
+                    ['value' => '1 sur 3', 'label' => 'des foyers éligibles au RSA ne le perçoivent pas (33 à 37 %, fin 2021).', 'source' => 'DREES'],
+                    ['value' => '93 millions', 'label' => 'de personnes en risque de pauvreté ou d’exclusion sociale dans l’Union en 2024, soit 21 % de la population.', 'source' => 'Eurostat'],
+                ],
+                'mechanisms' => [
+                    ['title' => 'Le revenu suit l’emploi', 'body' => 'Une perte d’emploi, un temps partiel subi, une maladie ou une séparation font chuter le revenu, parfois sous le minimum vital.'],
+                    ['title' => 'Le patrimoine se concentre', 'body' => 'Il est bien plus inégal que les revenus et se transmet. En vingt ans, la hausse des prix de l’immobilier a creusé l’écart entre propriétaires et non-propriétaires.'],
+                    ['title' => 'L’essentiel pèse plus lourd en bas', 'body' => 'Loyer, énergie et alimentation absorbent une part bien plus grande du budget des ménages modestes.'],
+                    ['title' => 'Les aides réparent mal', 'body' => 'Conditions multiples, démarches, délais : une partie des personnes éligibles ne reçoit rien.'],
+                    ['title' => 'L’IA peut accélérer', 'body' => 'Si l’automatisation remplace des emplois plus vite qu’elle n’en crée, le lien entre travail et revenu se fragilise encore.'],
+                ],
+                'children' => 'Les enfants sont les plus exposés : 21,9 % des moins de 18 ans vivaient sous le seuil de pauvreté en France en 2023, et 34,3 % des personnes en famille monoparentale.',
+            ],
+
+            'keeps' => [
+                'eyebrow' => 'Ce qui ne change pas',
+                'title'   => 'Le Civitalisme garde le marché',
+                'lead'    => 'Ce n’est ni une économie planifiée, ni un revenu universel.',
+                'items'   => [
+                    'Le marché, la concurrence et les prix.',
+                    'La propriété, l’épargne et l’investissement.',
+                    'L’entreprise et le profit.',
+                    'Les salaires, le salaire minimum et les conventions collectives.',
+                    'L’euro pour tout ce qui n’est pas essentiel : loisirs, voyages, épargne, actions.',
+                ],
+            ],
+
+            'breaks' => [
+                'eyebrow' => 'Ce qui change',
+                'title'   => 'La part de l’inégalité qu’il casse',
+                'lead'    => 'Il ne réduit pas tous les écarts. Il supprime ceux qui privent quelqu’un de l’essentiel.',
+                'items'   => [
+                    ['title' => 'Plus personne sous le plancher', 'body' => 'Chaque foyer est assuré de couvrir ses besoins essentiels : 1 530 € par mois pour un adulte seul en France, sans autre ressource.'],
+                    ['title' => 'La chute amortie', 'body' => 'Une baisse de revenu est compensée à 70 % dès le mois suivant, quel que soit le contrat ou le statut.'],
+                    ['title' => 'Plus de non-recours', 'body' => 'Le droit est calculé et versé automatiquement, sans dossier ni guichet.'],
+                    ['title' => 'Le patrimoine contribue', 'body' => 'Le socle serait financé en partie par un impôt sur le patrimoine immobilier et par une taxe sur les sorties de capitaux vers l’étranger.'],
+                    ['title' => 'Le travail rapporte toujours', 'body' => 'Chaque euro gagné au-delà de la franchise augmente le total du foyer.'],
+                    ['title' => 'La dépense vitale reste en Europe', 'body' => 'L’EuroE paie des biens et services produits dans l’Union : la solidarité soutient aussi l’emploi européen.'],
+                ],
+            ],
+
+            'limits' => [
+                'eyebrow' => 'Ce qu’il ne fait pas',
+                'title'   => 'Les limites, dites clairement',
+                'items'   => [
+                    'Il n’égalise pas les revenus ni les patrimoines au-dessus du plancher : les écarts restent.',
+                    'Il ne remplace ni l’école, ni la santé publique, ni les services publics.',
+                    'Il peut faire monter certains prix, d’abord les loyers, si l’offre ne suit pas.',
+                    'C’est une proposition à chiffrer, à soumettre au droit et à expérimenter, pas un dispositif existant.',
+                ],
+            ],
+
+            'cta' => [
+                'title' => 'Comment ça marche ?',
+                'body'  => 'Le montant, le circuit de l’EuroE et le coût sont détaillés sur la page du Civitalisme.',
+            ],
+
+            'sources' => 'Sources : Insee Première n° 2063 (juillet 2025), pauvreté monétaire en 2023, France métropolitaine, seuil à 60 % du niveau de vie médian ; Insee, enquête Histoire de vie et Patrimoine 2020-2021 et « En vingt ans, les inégalités de patrimoine se sont accrues » (2024) ; DREES, Études et Résultats n° 1370 (2026), non-recours au RSA fin 2021 ; Eurostat, personnes en risque de pauvreté ou d’exclusion sociale, 2024.',
+        ];
+    }
+
+    /**
      * Cadre institutionnel : le détail pour les décideurs, juristes et économistes.
      *
      * @return array<string, mixed>

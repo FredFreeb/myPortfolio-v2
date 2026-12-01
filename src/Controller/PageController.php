@@ -205,6 +205,15 @@ class PageController extends AbstractController
     }
 
 
+    #[Route('/civitalisme/pourquoi', name: 'app_civitalisme_intro', methods: ['GET'])]
+    public function civitalismeIntro(
+        CivitalismeContentProvider $contentProvider,
+    ): Response {
+        return $this->render('page/civitalisme/intro.html.twig', [
+            'content' => $contentProvider->introPage(),
+        ]);
+    }
+
     #[Route('/civitalisme/vita', name: 'app_civitalisme_vita', methods: ['GET'])]
     public function civitalismeVita(
         CivitalismeContentProvider $contentProvider,

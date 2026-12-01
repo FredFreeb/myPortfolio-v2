@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Capitalisme et inégalités : pourquoi le Civitalisme | Civitalisme{% endblock %}
+{% block meta_description %}Le Civitalisme ne remplace pas l’économie de marché : il retire de l’inégalité la part qui touche aux besoins vitaux. Chiffres, mécanismes et limites.{% endblock %}
+{% block body_class %}theme-civitalisme page-civitalisme page-civitalisme--intro{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{{ asset('styles/civitalisme.css') }}">
+{% endblock %}
+
+{% block body %}
+{% import 'page/civitalisme/_partials/_macros.html.twig' as cv %}
+<div class="cv">
+
+    <section class="cv-hero">
+        <p class="eyebrow">{{ content.hero.eyebrow }}</p>
+        <h1>{{ content.hero.title }}</h1>
+        <p class="cv-lead">{{ content.hero.lead }}</p>
+    </section>
+
+    <section class="cv-section" id="marche">
+        {{ cv.heading(content.strengths) }}
+        <div class="cv-grid cv-grid--4">
+            {% for item in content.strengths.items %}
+                <article class="cv-card"><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="cv-section" id="inegalites">
+        {{ cv.heading(content.gaps) }}
+        <div class="cv-grid cv-grid--4">
+            {% for figure in content.gaps.figures %}
+                <article class="cv-card cv-intro-figure">
+                    <p class="cv-figure">{{ figure.value }}</p>
+                    <p>{{ figure.label }}</p>
+                    <p class="cv-small">{{ figure.source }}</p>
+                </article>
+            {% endfor %}
+        </div>
+        <ol class="cv-how__steps cv-block">
+            {% for item in content.gaps.mechanisms %}
+                <li><strong>{{ item.title }}</strong><span>{{ item.body }}</span></li>
+            {% endfor %}
+        </ol>
+        <p class="cv-note">{{ content.gaps.children }}</p>
+    </section>
+
+    <section class="cv-section" id="garde">
+        {{ cv.heading(content.keeps) }}
+        <ul class="cv-bullets cv-intro-keeps">{% for item in content.keeps.items %}<li>{{ item }}</li>{% endfor %}</ul>
+    </section>
+
+    <section class="cv-section" id="change">
+        {{ cv.heading(content.breaks) }}
+        <div class="cv-grid cv-grid--3">
+            {% for item in content.breaks.items %}
+                <article class="cv-card"><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="cv-section" id="limites">
+        {{ cv.heading(content.limits) }}
+        <ul class="cv-bullets">{% for item in content.limits.items %}<li>{{ item }}</li>{% endfor %}</ul>
+        <p class="cv-small cv-more">{{ content.sources }}</p>
+    </section>
+
+    <section class="cv-cta">
+        <h2>{{ content.cta.title }}</h2>
+        <p>{{ content.cta.body }}</p>
+        <div class="cv-actions">
+            <a class="button" href="{{ path('app_civitalisme') }}">Découvrir le Civitalisme</a>
+            <a class="button button--ghost" href="{{ path('app_civitalisme_technical') }}">Lire le cadre institutionnel</a>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
